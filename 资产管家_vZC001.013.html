@@ -2116,7 +2116,7 @@ body.theme-cute .ibx-why{border-radius:14px}
         <button onclick="key('1')">1</button><button onclick="key('2')">2</button><button onclick="key('3')">3</button>
         <button onclick="key('.')">.</button><button onclick="key('0')">0</button><button onclick="key('del')">⌫</button>
       </div>
-      <button class="save" onclick="save()">保存</button>
+      <button class="save" onclick="saveEntry()">保存</button>
     </div>
   </div>
 
@@ -2357,6 +2357,13 @@ const NET_PREV = (ARCHIVE['2026-10'] || {}).net || 0;   // [vZC001.013] 空数�
         把一个人改成「只读」,他名下所有账户的记账权立刻失效,不用逐个收回。 */
 const MEMBERS = [];   // [vZC001.013] 家庭成员已清空
 const ROLE_TXT = {owner:'管理员', edit:'可记', read:'只读'};
+/* [vZC001.014 修复] 干净账本（清空演示数据后）没有任何成员时，把本机使用者补成管理员。
+   这不是演示数据，而是「这台设备的使用者本人」—— 否则 canWrite() 会因查不到成员而一律
+   按「只读」处理，记一笔会被「你没有可记账的账户」拦住，导入也成了唯一入账途径。 */
+function ensureOwner(){
+  if(MEMBERS.length) return;
+  MEMBERS.push({id:'joe', n:'我', e:'🙂', role:'owner', note:'本机管理员', since:'—'});
+}
 
 /* vis: joint 共同可见 / private 仅本人可见
    w:   这一张账户上,谁有记账权(仍要过角色这一关) */
@@ -5493,7 +5500,10 @@ function key(k){
   fxPreview();
 }
 
-function save(){
+/* [vZC001.014 修复] 记一笔弹层的保存入口。原名 save() 与持久化防抖 save() 重名，
+   后者声明在后把前者覆盖，导致「保存」按钮点了没有任何反应（不记账、不关弹层）。
+   改名为 saveEntry()，只由弹层保存按钮调用。 */
+function saveEntry(){
   const v = parseFloat(amt || '0');
   if(!v){ toast('先输入金额'); return; }
   const chip = document.querySelector('#chips .chip.on');
@@ -6253,6 +6263,7 @@ function openAcctForm(){
       const n = (v.n || '').trim();
       if(!n){ toast('先给账户起个名字'); return; }
       const icon = cls === 'liability' ? '💳' : (cls === 'prepaid' ? '🎫' : '🏦');
+      ensureOwner();
       ACCTS.push({ id: 'a' + (++acctSeq), n: n, e: icon, kind: v.kind || '储蓄卡',
                    cls: cls, bal: Math.abs(parseFloat(v.bal) || 0) });
       renderAll(); renderStats();
@@ -9380,6 +9391,7 @@ function applyTheme(t, rerender){
 /* ============ 引导:先读盘,再渲染 ============ */
 if(location.search.indexOf('reset=1') >= 0){ try{ localStorage.removeItem(PKEY); }catch(e){} }
 loadState();
+ensureOwner();   // [vZC001.014] 旧快照 / 干净账本没有成员时补上本机管理员，保证可记账
 applyTheme(getTheme(), false);   // 先套主题 class，再首屏渲染，图表取色才正确
 
 buildCal();
