@@ -1268,6 +1268,53 @@ body.theme-night .tabbar,body.theme-night .actionbar,body.theme-night .impbar{
 body.theme-night .sheet .panel{box-shadow:0 -10px 40px rgba(0,0,0,.5)}
 body.theme-night .fab{box-shadow:0 8px 20px rgba(0,0,0,.55)}
 body.theme-night .sw{background:#2a3244}
+/* =====================================================================
+   [vZC001.014] 净支出标签 / 关联回款编辑区 / 收件箱 / 商户合并 / 每日可花
+   ===================================================================== */
+.tagx{display:inline-block;font-size:9px;padding:0 5px;border-radius:var(--r-xs);margin-left:5px;
+  vertical-align:1px;line-height:1.6;white-space:nowrap;border:1px solid transparent}
+.tagx.aa{color:var(--violet);border-color:rgba(var(--violet-rgb),.42)}
+.tagx.rf{color:var(--down);border-color:rgba(var(--down-rgb),.42)}
+.shop-mg{flex:0 0 auto;background:transparent;border:1px solid var(--line2);color:var(--muted);
+  border-radius:var(--r-pill);font-family:inherit;font-size:10px;padding:3px 9px;cursor:pointer}
+.shop-mg:active{background:var(--surface2)}
+.imp-row .m .why{font-size:10px;color:var(--amber);margin-top:3px;line-height:1.55}
+.edx{margin-top:12px;background:var(--surface2);border-radius:var(--r-sm);padding:11px 12px}
+.edx-t{font-size:11.5px;color:var(--muted);line-height:1.6}
+.edx-t b{color:var(--text);font-weight:var(--fw-strong);font-variant-numeric:tabular-nums}
+.edx-s{font-size:10.5px;color:var(--dim);line-height:1.75;margin-top:5px}
+.edx-block{margin-top:10px;border-top:1px dashed var(--line);padding-top:11px}
+.edx-h{font-size:11px;color:var(--muted);margin-bottom:6px}
+.edx-row{display:flex;align-items:center;gap:8px;padding:4px 0;flex-wrap:wrap}
+.edx-i{flex:1;min-width:0;font-size:11.5px;color:var(--text);line-height:1.5;word-break:break-all}
+.edx-acts{margin-top:6px}
+.edx-b,.edx-add{font-family:inherit;font-size:11px;border-radius:var(--r-xs);padding:6px 10px;
+  cursor:pointer;border:1px solid var(--line2);background:transparent;color:var(--muted)}
+.edx-add{color:var(--gold);border-color:rgba(var(--gold-rgb),.4)}
+.edx-b{color:var(--up);border-color:rgba(var(--up-rgb),.35)}
+.edx-b:active,.edx-add:active{background:var(--surface3)}
+.ibx{padding:12px 0;border-bottom:1px solid var(--line)}
+.ibx:first-child{padding-top:4px}
+.ibx:last-child{border-bottom:none;padding-bottom:2px}
+.ibx-top{display:flex;align-items:baseline;gap:10px}
+.ibx-m{flex:1;min-width:0}
+.ibx-m .n{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ibx-m .s{font-size:10.5px;color:var(--dim);margin-top:3px}
+.ibx .amt{font-size:14px;font-variant-numeric:tabular-nums;flex:0 0 auto}
+.ibx .amt.in{color:var(--down)}
+.ibx-why{font-size:10.5px;color:var(--amber);line-height:1.65;margin-top:7px;
+  background:rgba(var(--amber-rgb),.08);border-radius:var(--r-xs);padding:6px 8px}
+.ibx-ops{display:flex;gap:8px;margin-top:9px}
+.ibx-ops button{flex:1;height:34px;border-radius:var(--r-sm);font-family:inherit;font-size:12px;cursor:pointer}
+.ibx-ign{background:transparent;border:1px solid var(--line2);color:var(--muted)}
+.ibx-ok{background:var(--gold);border:1px solid transparent;color:var(--on-accent);font-weight:var(--fw-strong)}
+body.theme-memphis .edx-b,body.theme-memphis .edx-add,body.theme-memphis .shop-mg,
+body.theme-memphis .ibx-ops button{border:2px solid #000;box-shadow:2px 2px 0 #000}
+body.theme-memphis .tagx{border-width:2px;border-color:#000}
+body.theme-memphis .edx{background:#fff4d6;border:2px solid #000;border-radius:0}
+body.theme-cute .edx-add,body.theme-cute .edx-b,body.theme-cute .shop-mg,
+body.theme-cute .ibx-ops button,body.theme-cute .ibx-why{border-radius:999px}
+body.theme-cute .ibx-why{border-radius:14px}
 </style>
 </head>
 <body>
@@ -1307,6 +1354,17 @@ body.theme-night .sw{background:#2a3244}
           <div class="mini" id="monthMini"><span>还剩 5 天</span><b>日均可用 ¥343</b></div>
         </div>
 
+        <div class="card" id="dailyCard" style="margin-top:10px;display:none;cursor:pointer" onclick="go('budget')">
+          <div style="display:flex;justify-content:space-between;align-items:baseline">
+            <span style="font-size:12px;color:var(--muted)">每日可花</span>
+            <span style="font-size:10.5px;color:var(--dim)" id="dailySub"></span>
+          </div>
+          <div style="display:flex;align-items:baseline;gap:8px;margin-top:3px">
+            <span style="font-size:24px;font-weight:var(--fw-strong);font-variant-numeric:tabular-nums" id="dailyVal">¥0</span>
+            <span style="font-size:11px;color:var(--dim)" id="dailyNote"></span>
+          </div>
+        </div>
+
         <div class="card" id="homePlanCard" style="margin-top:10px;display:none;cursor:pointer" onclick="go('budget')">
           <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px">
             <span style="color:var(--muted)">保底收入 <b id="homePlanNeed" style="color:var(--text);font-weight:500;font-variant-numeric:tabular-nums"></b></span>
@@ -1314,6 +1372,24 @@ body.theme-night .sw{background:#2a3244}
           </div>
           <div class="bar"><i id="homePlanBar" style="width:0%;background:var(--down)"></i></div>
           <div class="mini" id="homePlanMini"></div>
+        </div>
+
+        <div class="card" id="backupCard" style="margin-top:10px;display:none;cursor:pointer" onclick="openData()">
+          <div style="display:flex;align-items:center;gap:11px">
+            <div style="font-size:18px">🛡</div>
+            <div style="flex:1"><div style="font-size:13px" id="backupTitle">还没备份过</div>
+              <div style="font-size:10.5px;color:var(--dim);margin-top:3px" id="backupSub">数据只在这台设备上</div></div>
+            <div style="font-size:12px;color:var(--gold)">去备份 ›</div>
+          </div>
+        </div>
+
+        <div class="card" id="inboxCard" style="margin-top:10px;display:none;cursor:pointer;border-color:rgba(var(--amber-rgb),.32)" onclick="openInbox()">
+          <div style="display:flex;align-items:center;gap:11px">
+            <div style="font-size:18px">📥</div>
+            <div style="flex:1"><div style="font-size:13px" id="inboxTitle">收件箱</div>
+              <div style="font-size:10.5px;color:var(--dim);margin-top:3px">存疑流水先放这儿，确认后才入账、才动余额</div></div>
+            <div style="font-size:12px;color:var(--amber)">去确认 ›</div>
+          </div>
         </div>
 
         <div class="sec-title"><h2>记一笔</h2><span>长按语音</span></div>
@@ -1726,6 +1802,8 @@ body.theme-night .sw{background:#2a3244}
         </div>
         <div class="card" style="margin-top:10px">
           <div class="rowline" onclick="openImport()" style="cursor:pointer"><div class="ic">📥</div><div class="mid"><div class="n">导入账单</div><div class="s">微信 / 支付宝 / 银行 CSV，自动归类去重</div></div><div class="v" style="font-size:12px;color:var(--gold)">›</div></div>
+          <div class="rowline" onclick="openInbox()" style="cursor:pointer"><div class="ic">📮</div><div class="mid"><div class="n">收件箱</div><div class="s" id="profInbox">空 · 存疑流水确认后才入账</div></div><div class="v" style="font-size:12px;color:var(--amber)">›</div></div>
+          <div class="rowline" onclick="openData()" style="cursor:pointer"><div class="ic">🛡</div><div class="mid"><div class="n">数据与隐私</div><div class="s" id="profData">还没备份过 · 本机存储说明 / 加密备份 / 恢复</div></div><div class="v" style="font-size:12px;color:var(--gold)">›</div></div>
           <div class="rowline" onclick="openSearch()" style="cursor:pointer"><div class="ic">🔍</div><div class="mid"><div class="n">搜索流水</div><div class="s" id="profSearch">跨月搜商户 / 分类 / 金额，也能看合计</div></div><div class="v" style="font-size:12px;color:var(--gold)">›</div></div>
           <div class="rowline" onclick="openRecon()" style="cursor:pointer"><div class="ic">🧮</div><div class="mid"><div class="n">对账</div><div class="s">账面余额 vs 银行余额，差的每一分都说得清</div></div><div class="v" style="font-size:12px;color:var(--dim)">›</div></div>
           <div class="rowline" onclick="openPlans()" style="cursor:pointer"><div class="ic">📅</div><div class="mid"><div class="n">分期与账期</div><div class="s" id="profPlan">一笔购买拆成 N 笔支出 · 预算不被总价砸穿</div></div><div class="v" style="font-size:12px;color:var(--gold)">›</div></div>
@@ -1744,6 +1822,21 @@ body.theme-night .sw{background:#2a3244}
         <div style="height:44px"></div>
       </div>
     </section>
+    <!-- ================= 收件箱：存疑流水待确认 ================= -->
+    <section class="screen detail" id="inbox">
+      <div class="dhd">
+        <div class="back" onclick="back()">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>
+        </div>
+        <div style="font-size:12px;color:var(--dim)">收件箱</div>
+        <div style="margin-left:auto;font-size:11px;color:var(--dim)" id="inboxCount"></div>
+      </div>
+      <div class="wrap" style="padding-top:2px">
+        <div id="inboxBody"></div>
+        <div style="height:44px"></div>
+      </div>
+    </section>
+
     <!-- ================= 预算 ================= -->
     <section class="screen" id="budget">
       <div class="hd">
@@ -2191,6 +2284,23 @@ function incomeCheck(k){
   return { exp, income, spent, diffReal, diffPlan, need };
 }
 
+/* [vZC001.014] 每日可花：剩余预算（含结转）÷ 剩余天数（含今天），再减今天已花。
+   今天花超了，不会把额度锁死 —— 明天起的那一栏会自动变小（超支自然从后面几天扣）。 */
+function dailyInfo(){
+  const limit = budgetWithRoll(TODAY_MK);
+  if(!limit) return null;
+  const spent = monthTotalM(TODAY_MK, 'main');
+  const todaySpent = daySum(TODAY, TODAY_MK);
+  const daysAll = daysIn(TODAY_MK);
+  const daysLeft = Math.max(1, daysAll - TODAY + 1);
+  const remain = r2(limit - spent);
+  const perDay = r2((limit - spent + todaySpent) / daysLeft);
+  const todayLeft = r2(perDay - todaySpent);
+  const nextPerDay = (daysLeft > 1 && remain > 0) ? r2(remain / (daysLeft - 1)) : 0;
+  return {limit: r2(limit), spent: spent, todaySpent: todaySpent, daysAll: daysAll, daysLeft: daysLeft,
+    remain: remain, perDay: perDay, todayLeft: todayLeft, nextPerDay: nextPerDay};
+}
+
 /* ---------- 月份:整站的时间轴 ----------
    月份不是界面上的一个标签,它是账的单位。所以:
      · 每条流水带 ym(如 2026-11),所有合计都按 ym 过滤,不存在「11 月的钱算进 10 月」
@@ -2397,17 +2507,153 @@ function planRows(k){
    所有取数都从这里过一道,于是「小雅看到的支出」天然就少了那几笔。
    第三个参数是账本:不传就跟当前 BK 走,传 'all' 就是全量(搜索、审计用)。 */
 const canSeeTx = (t, who) => canSee(t.aid, who || viewAs);
-const flowOf = (k, bk) => inMonth(k).concat(planRows(k))
+const flowOf = (k, bk) => inMonth(k).concat(planRows(k), prepayRows(k))
   .filter(t => inBk(t, bk === undefined ? BK : bk))
   .filter(t => canSeeTx(t))
   .sort((a, b) => b.d - a.d);
+
+/* ============================================================================
+   [vZC001.014] 净支出口径：退款/报销关联 · AA 代付 · 预付均摊
+   —— 三条规则只在这里写一遍，预算 / 流水 / 搜索 / 结算 / 收入测算全部从 netOut 取数：
+     1) 支出默认按票面金额计入；AA/代付（tx.self = 我承担）只计自己那份，
+        多出来的是「代付应收」，等回款核销。
+     2) 收入流水若带 linkTo（指向某笔支出），它就是「回款核销」：
+        不再计入收入；先冲抵那笔支出的代付应收，超过代付的部分（退款、报销）
+        再减净支出。账户余额照常动 —— 钱确实到账了，只是口径上不算收入。
+     3) 预付费用（tx.prepay = 月数）按整月直线均摊：付款当月只计 1/N，
+        其余月份由 prepayRows 生成派生行（不存进 TX，不再动余额）。
+   分期派生流水（planRows）不参与 AA/退款计算，原样按票面计。
+   ============================================================================ */
+const isOutTx = t => t.type === 'out' || !t.type;
+const isLinkIn = t => t.type === 'in' && !!t.linkTo && TX.some(x => x.id === t.linkTo);
+function linkedInOf(id){
+  let sum = 0;
+  for(let i = 0; i < TX.length; i++){
+    const x = TX[i];
+    if(x && x.type === 'in' && x.linkTo === id) sum += x.amt;
+  }
+  return r2(sum);
+}
+function linkedInList(id){ return TX.filter(x => x && x.type === 'in' && x.linkTo === id); }
+function prepayN(t){
+  if(!isOutTx(t) || t.plan) return 0;
+  const n = Math.round(+(t.prepay || 0));
+  return (n > 1 && n <= 120) ? n : 0;
+}
+/* 我承担的份额：AA 时是 tx.self，否则整笔 */
+function selfShareOf(t){
+  const v = +t.self;
+  return (isOutTx(t) && isFinite(v) && v > 0 && v < t.amt) ? r2(v) : t.amt;
+}
+/* 一笔支出全生命周期计入的净额（AA 后、扣掉可减支出的回款后，不摊预付） */
+function netTotalOf(t){
+  const self = selfShareOf(t);
+  const daifu = r2(t.amt - self);
+  const linked = linkedInOf(t.id);
+  const refund = Math.max(0, r2(linked - daifu));
+  return Math.max(0, r2(self - refund));
+}
+/* 某个月看到的净支出：预付在付款月只算 1/N，其余月由派生行各自承担 */
+function netOut(t){
+  if(!isOutTx(t) || t.future) return 0;
+  const n = prepayN(t);
+  return n ? r2(netTotalOf(t) / n) : netTotalOf(t);
+}
+/* 预付派生行：与分期派生流水同一套做法 —— 不改余额，只决定成本算在哪个月 */
+function prepayRows(k){
+  const out = [];
+  if(NAV_KEYS.indexOf(k) < 0) return out;
+  TX.forEach(t => {
+    const n = prepayN(t);
+    if(!n) return;
+    const per = r2(netTotalOf(t) / n);
+    for(let i = 1; i < n; i++){
+      if(ymAdd(t.ym, i) !== k) continue;
+      out.push({id:'pp-' + t.id + '-' + i, ym:k, d:t.d, name:t.name,
+        pnote:'预付摊销 ' + (i + 1) + '/' + n, cat:t.cat, aid:t.aid, amt:per, type:'out',
+        bk:t.bk || 'main', by:t.by, prepayOf:t.id, vi:1});
+    }
+  });
+  return out;
+}
+/* 有预付的月份也要算「有明细」，否则归档逻辑会把它当成只有汇总的旧月份 */
+function rebuildLiveMonths(){
+  LIVE_MONTHS.clear();
+  TX.forEach(t => { if(t && t.ym) LIVE_MONTHS.add(t.ym); });
+  TX.forEach(t => {
+    const n = prepayN(t);
+    if(!n) return;
+    for(let i = 1; i < n; i++){
+      const k = ymAdd(t.ym, i);
+      if(MONTH_KEYS.indexOf(k) > -1 || NAV_KEYS.indexOf(k) > -1) LIVE_MONTHS.add(k);
+    }
+  });
+}
 
 /* =====================================================================
    搜索:一年 300 笔之后,「那笔 386 是给谁的」
    不建索引、不做分词,直接线性扫。300 笔的扫描比任何索引都快,
    而且索引会过期 —— 这张表在你改完一笔账之后就已经是错的了。
    ===================================================================== */
-let Q = { s:'', scope:'all', type:'all', view:'tx', from:'flow' };
+let Q = { s:'', scope:'all', type:'all', view:'tx', from:'flow', shopSort:'sum' };
+/* [vZC001.014] 商户合并：变体写法 → 归并后的商户名（链式解析，最多 8 跳防环） */
+let SHOP_ALIAS = {};
+function canonShop(n){
+  let x = String(n == null ? '' : n).trim() || '未命名';
+  const seen = {};
+  let guard = 0;
+  while(SHOP_ALIAS[x] && SHOP_ALIAS[x] !== x && !seen[x] && guard++ < 8){ seen[x] = 1; x = SHOP_ALIAS[x]; }
+  return x;
+}
+function setShopSort(v){
+  Q.shopSort = (v === 'n' || v === 'avg') ? v : 'sum';
+  renderSearch();
+}
+function attrEsc(v){ return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+function openShopMerge(name){
+  const cur = canonShop(name);
+  const names = [...new Set(allFlow().filter(t => !t.future && isOutTx(t)).map(t => canonShop(t.name)))];
+  const others = names.filter(x => x !== cur).slice(0, 14);
+  const mergedIn = Object.keys(SHOP_ALIAS).filter(k => k !== cur && canonShop(k) === cur);
+  const canSplit = mergedIn.length > 0 || !!SHOP_ALIAS[cur];
+  openForm({
+    title: '合并商户',
+    body:
+      '<div class="card" style="padding:14px 16px">' +
+        '<div style="font-size:12px;line-height:1.85">把 <b style="font-weight:var(--fw-strong)">' + qEsc(cur) + '</b>' +
+        (mergedIn.length ? '（已并入 ' + mergedIn.length + ' 个写法：' + mergedIn.map(qEsc).join('、') + '）' : '') +
+        ' 并到哪一家？</div></div>' +
+      '<div class="fblock"><div class="flab">合并到已有商户</div>' +
+        (others.length
+          ? '<div class="fchips" data-k="target" style="grid-template-columns:repeat(2,1fr)">' +
+              others.map(x => '<button data-v="' + attrEsc(x) + '">' + qEsc(x) + '</button>').join('') + '</div>'
+          : '<div style="font-size:11px;color:var(--dim)">还没有别的商户可以并。</div>') +
+      '</div>' +
+      '<div class="card" style="padding:2px 16px"><div class="frow"><label>或新名称</label>' +
+        '<input data-k="newname" placeholder="留空就用上面选中的" autocomplete="off"><span class="suf">并成</span></div></div>' +
+      (canSplit ? '<div class="fblock"><div class="flab">或者</div><div class="fchips" data-k="split" style="grid-template-columns:1fr">' +
+        '<button data-v="1">拆回原名（取消合并）</button></div></div>' : '') +
+      '<div class="card" style="margin-top:12px;padding:12px 16px;font-size:11px;color:var(--dim);line-height:1.85">' +
+        '合并只改统计的归类：流水里的原始名称一个字都不动，搜索也照旧能按原名或合并后的名字搜到。' +
+        '只会把支出一起算，不会合并金额本身。</div>',
+    okTxt: '合并',
+    onOk(v){
+      if(v.split === '1'){
+        const del = Object.keys(SHOP_ALIAS).filter(k => k === cur || canonShop(k) === cur);
+        del.forEach(k => delete SHOP_ALIAS[k]);
+        save(); renderSearch();
+        toast('已拆回原名 · 共取消 ' + del.length + ' 处合并');
+        return;
+      }
+      const tg = ((v.newname || '').trim()) || (v.target || '');
+      if(!tg){ toast('先选一家要并进去的商户，或填个新名称'); return; }
+      if(tg === cur){ toast('还是同一家，没有改动'); return; }
+      SHOP_ALIAS[cur] = tg;
+      save(); renderSearch();
+      toast('已合并：' + cur + ' → ' + tg);
+    }
+  });
+}
 /* 常用词:搜过一次就记住。历史词不持久化,但排序按「这个月你点过几次」 */
 let Q_HIST = [];   // [vZC001.013] 搜索历史已清空
 
@@ -2445,6 +2691,11 @@ function planUpcoming(){
 /* 有流水的月份:TX 里出现过的 + 计划覆盖到的(含明年) */
 function searchMonths(){
   const s = new Set(TX.map(t => t.ym));
+  TX.forEach(t => {
+    const n = prepayN(t);
+    if(!n) return;
+    for(let i = 1; i < n; i++){ const k = ymAdd(t.ym, i); if(NAV_KEYS.indexOf(k) > -1) s.add(k); }
+  });
   PLANS.forEach(p => {
     if(p.mode === 'full'){ s.add(p.bought.slice(0, 7)); return; }
     s.add(p.first.slice(0, 7));
@@ -2480,7 +2731,7 @@ function hitField(t, kw){
   if(!kw) return '';
   const cat = t.type === 'move' ? '转账' : (t.cat || '');
   const route = acctName(t.aid) + (t.to ? ' ' + acctName(t.to) : '');
-  const pool = [['n', t.name], ['c', cat], ['a', route], ['m', money(t.amt) + ' ' + t.amt]];
+  const pool = [['n', t.name], ['n', canonShop(t.name)], ['c', cat], ['a', route], ['m', money(t.amt) + ' ' + t.amt]];
   for(const f of pool){
     if(String(f[1]).toLowerCase().indexOf(kw) > -1) return f[0];
   }
@@ -2558,8 +2809,9 @@ function hitHTML(t, kw, field){
   const sub = [mdLabel(t.ym, t.d), t.pnote || cat, route, bb ? bb.e + ' ' + bb.n : ''].filter(Boolean).join(' · ');
   const f = t.future ? '<small>未入账</small>' : '';
   /* 搜的是金额,就得在金额上高亮 —— 不然结果里明明有 386,你却看不出哪里对上了 */
-  const side = sign + '¥' + fmt(t.amt);
-  return '<div class="hit' + (t.future ? ' fut' : '') + '" onclick="locateTx(\'' + t.ym + '\',' + t.id + ')">' +
+  const shown = (!t.future && isOutTx(t)) ? netOut(t) : t.amt;
+  const side = sign + '¥' + fmt(shown);
+  return '<div class="hit' + (t.future ? ' fut' : '') + '" onclick="locateTx(\'' + t.ym + '\',\'' + String(t.id).replace(/'/g, '') + '\')">' +
     '<div class="av">' + icon + '</div>' +
     '<div class="mid"><div class="n">' + mark(t.name, kw) + '</div>' +
     '<div class="s">' + (kw ? mark(sub, kw) : qEsc(sub)) + '</div></div>' +
@@ -2570,7 +2822,7 @@ function hitHTML(t, kw, field){
 /* 点一条结果 = 回到它所在的月份,把它顶到屏幕中间闪一下。
    搜索的目的不是「看到」,是「定位」—— 看见之后就该去改它了。 */
 function locateTx(ym, id){
-  const t = allFlow().find(x => x.id === id && x.ym === ym);
+  const t = allFlow().find(x => String(x.id) === String(id) && x.ym === ym);
   if(t && t.plan){ closeAllSwipes(); openPlan(t.plan); return; }
   VIEW = ym;
   renderAll(); renderTrendCard();
@@ -2587,9 +2839,10 @@ function locateTx(ym, id){
 
 function topShops(n){
   const m = {};
-  allFlow().filter(t => !t.future && (t.type === 'out' || !t.type)).forEach(t => {
-    const o = m[t.name] = m[t.name] || {name:t.name, n:0, sum:0, last:'', cat:t.cat};
-    o.n++; o.sum = r2(o.sum + t.amt);
+  allFlow().filter(t => !t.future && isOutTx(t)).forEach(t => {
+    const cn = canonShop(t.name);
+    const o = m[cn] = m[cn] || {name:cn, n:0, sum:0, last:'', cat:t.cat};
+    o.n++; o.sum = r2(o.sum + netOut(t));
     const k = t.ym + pad2(t.d);
     if(k > o.last) o.last = k;
   });
@@ -2660,8 +2913,8 @@ function renderSearch(){
 
   /* 汇总只算已发生的:未入账的期次是「以后要还」,不是「已经花了」 */
   const real = list.filter(t => !t.future);
-  const outSum = r2(real.filter(t => t.type === 'out' || !t.type).reduce((a, t) => a + t.amt, 0));
-  const inSum  = r2(real.filter(t => t.type === 'in').reduce((a, t) => a + t.amt, 0));
+  const outSum = r2(real.filter(t => isOutTx(t)).reduce((a, t) => a + netOut(t), 0));
+  const inSum  = r2(real.filter(t => t.type === 'in' && !isLinkIn(t)).reduce((a, t) => a + t.amt, 0));
   const futSum = r2(list.filter(t => t.future).reduce((a, t) => a + t.amt, 0));
   const shops  = [...new Set(real.map(t => t.name))].length;
   const accts  = [...new Set(real.map(t => t.aid))].length;
@@ -2684,14 +2937,25 @@ function renderSearch(){
   if(Q.view === 'shop'){
     const agg = {};
     real.forEach(t => {
-      if(t.type === 'in') return;
-      const o = agg[t.name] = agg[t.name] || {name:t.name, n:0, sum:0, last:'', cat:t.cat};
-      o.n++; o.sum = r2(o.sum + t.amt);
+      if(!isOutTx(t)) return;
+      const cn = canonShop(t.name);
+      const o = agg[cn] = agg[cn] || {name:cn, n:0, sum:0, last:'', cat:t.cat, alias:{}};
+      const v = netOut(t);
+      o.n++; o.sum = r2(o.sum + v);
+      if(t.name !== cn) o.alias[t.name] = 1;
       const k = t.ym + pad2(t.d);
       if(k > o.last) o.last = k;
     });
-    const arr = Object.keys(agg).map(k => agg[k]).sort((a, b) => b.sum - a.sum);
+    const arr = Object.keys(agg).map(k => agg[k]);
+    const key = Q.shopSort === 'n' ? 'n' : (Q.shopSort === 'avg' ? 'avg' : 'sum');
+    arr.forEach(x => x.avg = x.n ? r2(x.sum / x.n) : 0);
+    arr.sort((a, b) => (b[key] - a[key]) || (b.sum - a.sum));
     body += '<div class="sec-title"><h2>按商户</h2><span>' + arr.length + ' 个 · 合计 ¥' + money(outSum) + '</span></div>' +
+      '<div class="chiprow" style="margin:-4px 0 8px">' +
+        '<button data-ss="sum" class="' + (Q.shopSort === 'sum' ? 'on' : '') + '" onclick="setShopSort(\'sum\')">按金额</button>' +
+        '<button data-ss="n" class="' + (Q.shopSort === 'n' ? 'on' : '') + '" onclick="setShopSort(\'n\')">按次数</button>' +
+        '<button data-ss="avg" class="' + (Q.shopSort === 'avg' ? 'on' : '') + '" onclick="setShopSort(\'avg\')">按客单价</button>' +
+      '</div>' +
       shopHTML(arr, outSum, true);
   } else {
     const byM = {};
@@ -2718,17 +2982,23 @@ function renderSearch(){
 function shopHTML(arr, total, clickable){
   if(!arr.length) return '<div class="card"><div class="qempty"><div class="e">🧾</div><div class="t">这一类里还没有支出</div></div></div>';
   const max = arr.reduce((a, x) => Math.max(a, x.sum), 1);
-  return '<div class="card">' + arr.map(x =>
-    '<div class="shop"' + (clickable ? ' onclick="openSearch(\'' + x.name.replace(/'/g, "\\'") + '\')"' : '') + '>' +
+  return '<div class="card">' + arr.map(x => {
+    const nm = String(x.name).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    const aliN = x.alias ? Object.keys(x.alias).length : 0;
+    return '<div class="shop"' + (clickable ? ' onclick="openSearch(\'' + nm + '\')"' : '') + '>' +
       '<div class="mid">' +
         '<div class="n"><span>' + qEsc(x.name) + '</span><b>¥' + money(x.sum) + '</b></div>' +
         '<div class="s">' + (total ? Math.round(x.sum / total * 100) + '% · ' : '') +
           x.n + ' 笔 · 平均 ¥' + money(r2(x.sum / x.n)) +
+          (aliN ? ' · 已合并 ' + aliN + ' 个写法' : '') +
           (x.last ? ' · 最近 ' + mdLabel(x.last.slice(0, 7), +x.last.slice(7, 9)) : '') + '</div>' +
         (arr.length > 1
           ? '<div class="rb"><i style="width:' + Math.max(2, x.sum / max * 100).toFixed(1) + '%"></i></div>'
           : '') +
-      '</div></div>').join('') + '</div>';
+      '</div>' +
+      (clickable ? '<button class="shop-mg" onclick="event.stopPropagation();openShopMerge(\'' + nm + '\')">合并</button>' : '') +
+      '</div>';
+  }).join('') + '</div>';
 }
 
 /* =====================================================================
@@ -2888,7 +3158,7 @@ function spendByCat(k, bk){
     const base = BASE_BY_MONTH[k] || {};
     Object.keys(base).forEach(c => m[c] = base[c]);          // 本月前 20 天的存量
   }
-  flowOf(k, bk).forEach(t => { if(t.type === 'out' || !t.type) m[t.cat] = r2((m[t.cat] || 0) + t.amt); });
+  flowOf(k, bk).forEach(t => { if(isOutTx(t)){ const v = netOut(t); if(v > 0) m[t.cat] = r2((m[t.cat] || 0) + v); } });
   return m;
 }
 const monthTotalM = (k, bk) => r2(Object.values(spendByCat(k, bk)).reduce((a, b) => a + b, 0));
@@ -2896,11 +3166,11 @@ const monthTotalM = (k, bk) => r2(Object.values(spendByCat(k, bk)).reduce((a, b)
 const baseSum = (k, bk) => baseOn(bk === undefined ? BK : bk)
   ? r2(Object.values(BASE_BY_MONTH[k] || {}).reduce((a, b) => a + b, 0)) : 0;
 const monthTotal  = (k = VIEW) => monthTotalM(k, BK);
-const monthIncome = (k = VIEW) => r2(inMonth(k).filter(t => t.type === 'in' && canSeeTx(t) && inBk(t)).reduce((a, b) => a + b.amt, 0));
+const monthIncome = (k = VIEW) => r2(inMonth(k).filter(t => t.type === 'in' && !isLinkIn(t) && canSeeTx(t) && inBk(t)).reduce((a, b) => a + b.amt, 0));
 /* 按指定账本取收入（收入测算固定看日常账本，不随 BK 切换） */
-const monthIncomeOf = (k, bk) => r2(flowOf(k, bk).filter(t => t.type === 'in').reduce((a, t) => a + t.amt, 0));
-const daySum      = (d, k) => r2(flowOf(k || VIEW).filter(t => t.d === d && (t.type === 'out' || !t.type))
-                                  .reduce((a, b) => a + b.amt, 0));
+const monthIncomeOf = (k, bk) => r2(flowOf(k, bk).filter(t => t.type === 'in' && !isLinkIn(t)).reduce((a, t) => a + t.amt, 0));
+const daySum      = (d, k) => r2(flowOf(k || VIEW).filter(t => t.d === d && isOutTx(t))
+                                  .reduce((a, b) => a + netOut(b), 0));
 
 /* 归档月没有明细,分类按一个稳定比例还原 —— 只用于展示,不参与结算 */
 /* [vZC001.013] 归档还原比例随 13 类支出同步，合计 1.00 */
@@ -2927,9 +3197,9 @@ const monthIncomeAny = (k = VIEW) => hasTx(k) ? monthIncome(k)
    预算进度用「累计」:carry(开账本前花的) + 明细里记下的。
    carry 是一个数,不是伪造的流水 —— 假流水会污染搜索和对账,那是自找麻烦。 */
 const TODAY_S   = () => TODAY_MK + '-' + pad2(TODAY);
-const bkSumOut  = (id, k) => r2((k ? inMonth(k) : TX)
-  .filter(t => inBk(t, id) && canSeeTx(t) && (t.type === 'out' || !t.type))
-  .reduce((a, b) => a + b.amt, 0));
+const bkSumOut  = (id, k) => k
+  ? r2(flowOf(k, id).filter(isOutTx).reduce((a, t) => a + netOut(t), 0))
+  : r2(TX.filter(t => inBk(t, id) && canSeeTx(t) && isOutTx(t)).reduce((a, t) => a + netTotalOf(t), 0));
 const bkSpent   = id => r2((bookOf(id).carry || 0) + bkSumOut(id, null));
 const bkLeft    = id => { const b = bookOf(id); return b.budget ? r2(b.budget - bkSpent(id)) : null; };
 const bkPct     = id => { const b = bookOf(id); return b.budget ? bkSpent(id) / b.budget * 100 : 0; };
@@ -2958,12 +3228,12 @@ const bkFlow    = id => TX.filter(t => inBk(t, id) && canSeeTx(t))
   .slice().sort((a, b) => (a.ym + pad2(a.d)) < (b.ym + pad2(b.d)) ? -1 : 1);
 const bkByCat   = id => {
   const m = {};
-  bkFlow(id).forEach(t => { if(t.type === 'out' || !t.type) m[t.cat] = r2((m[t.cat] || 0) + t.amt); });
+  bkFlow(id).forEach(t => { if(isOutTx(t)){ const v = netTotalOf(t); if(v > 0) m[t.cat] = r2((m[t.cat] || 0) + v); } });
   return Object.keys(m).map(c => ({c: c, v: m[c]})).sort((a, b) => b.v - a.v);
 };
 const bkByAcct  = id => {
   const m = {};
-  bkFlow(id).forEach(t => { if(t.type === 'out' || !t.type) m[t.aid] = r2((m[t.aid] || 0) + t.amt); });
+  bkFlow(id).forEach(t => { if(isOutTx(t)){ const v = netTotalOf(t); if(v > 0) m[t.aid] = r2((m[t.aid] || 0) + v); } });
   return Object.keys(m).map(a => ({aid: a, v: m[a]})).sort((a, b) => b.v - a.v);
 };
 /* 能结算的前提:有结束日,且已经走到最后三天之内(或已过)。
@@ -2976,7 +3246,7 @@ const bkPending = id => {
   bkFlow(id).filter(t => t.reimb).forEach(t => {
     const got = TX.some(x => x.type === 'in' && x.linkTo === t.id);
     if(!got) list.push({k: 'reimb', amt: t.reimb, name: t.name, id: t.id,
-      t: '可报销 ¥' + money(t.reimb) + ' 还没到账', s: '这笔钱已经花了，报销是另一笔收入 —— 不能从总额里先减掉'});
+      t: '可报销 ¥' + money(t.reimb) + ' 还没到账', s: '钱确实先花了，所以总额里先不减；到账后把回款关联到这笔支出，净支出会自动减掉'});
   });
   PLANS.filter(p => (p.bk || 'main') === id && !planSettled(p)).forEach(p => {
     list.push({k: 'plan', amt: planRem(p), name: p.name, id: p.id,
@@ -3052,8 +3322,33 @@ function txHTML(t, tag){
   const b = bkOf(t) !== 'main' ? bookOf(bkOf(t)) : null;
   const btag = (b && (tag || BK === 'all'))
     ? '<span class="bktag" style="color:' + b.color + ';border-color:' + b.color + '55">' + b.e + ' ' + b.n + '</span>' : '';
-  /* 可报销:这笔里有别人的钱,先标出来,别当成自己花掉的 */
-  const reimb = t.reimb ? '<span class="reimbtag">可报 ¥' + money(t.reimb) + '</span>' : '';
+  /* [vZC001.014] 净支出口径的标记与金额：AA 自付 / 已退已报 / 预付 / 回款核销 */
+  let tags = '', shown = t.amt;
+  const bits = [];
+  if(isOutTx(t) && !isMv){
+    shown = t.future ? t.amt : netOut(t);
+    const pn = prepayN(t);
+    if(pn){
+      tags += '<span class="tagx aa">预付 ' + pn + ' 个月</span>';
+      bits.push('一次付 ¥' + money(t.amt) + ' · 本月计 ¥' + money(shown));
+    } else if(!t.future && !t.plan){
+      const self = selfShareOf(t);
+      const linked = linkedInOf(t.id);
+      const daifu = r2(t.amt - self);
+      if(daifu > 0) tags += '<span class="tagx aa">AA 自付 ¥' + money(self) + '</span>';
+      if(linked > daifu) tags += '<span class="tagx rf">已退/已报 ¥' + money(r2(linked - daifu)) + '</span>';
+      else if(linked > 0) tags += '<span class="tagx rf">已回款 ¥' + money(linked) + '</span>';
+      if(daifu > 0 && linked < daifu) bits.push('总价 ¥' + money(t.amt) + ' · 待回款 ¥' + money(r2(daifu - linked)));
+      else if(daifu > 0) bits.push('总价 ¥' + money(t.amt));
+      else if(linked > 0) bits.push('原 ¥' + money(t.amt) + ' · 净计 ¥' + money(shown));
+      if(t.reimb && !(linked > 0)) tags += '<span class="reimbtag">可报 ¥' + money(t.reimb) + '</span>';
+    }
+  }
+  if(isLinkIn(t) && !t.future){
+    const o = TX.find(x => x.id === t.linkTo);
+    tags += '<span class="tagx rf">' + (o ? '抵「' + o.name + '」' : '回款核销') + '</span>';
+    bits.push('已抵扣支出 · 不计收入');
+  }
   /* 分期派生流水的标记:告诉你这笔是摊过来的,不是一个独立消费 */
   const pre = t.pnote ? '<span style="color:var(--gold);opacity:.9">' + t.pnote + '</span> · ' : '';
   /* 对账调整必须长得不一样:它是补的,不是当时记的,三个月后要还认得出来 */
@@ -3068,11 +3363,13 @@ function txHTML(t, tag){
   const owner = other ? '<span class="own' + (byId === 'joe' ? ' j' : '') + '">' + memberOf(byId).n + '</span>' : '';
   /* 有人提了修改还没确认:金额上先不改,但得让你知道这行有争议 */
   const du = (!t.plan && editOfTx(t.id)) ? '<span class="duemark"></span>' : '';
+  const sub = pre + cat + ' · ' + route + fx + from + (bits.length ? ' · ' + bits.join(' · ') : '');
   return '<div class="tx"' + (t.plan ? ' data-plan="' + t.plan + '"' : '') +
+    (t.prepayOf ? ' data-pp="' + t.prepayOf + '"' : '') +
     (other ? ' data-own="1"' : '') + ' data-id="' + t.id +
     '"><div class="av">' + icon +
-    '</div><div class="mid"><div class="n">' + t.name + adj + postT + owner + btag + reimb + '</div><div class="s">' + pre + cat + ' · ' + route + fx + from +
-    '</div></div>' + link + '<div class="amt' + amtCls + '">' + du + sign + '¥' + fmt(t.amt) + '</div></div>';
+    '</div><div class="mid"><div class="n">' + t.name + adj + postT + owner + btag + tags + '</div><div class="s">' + sub +
+    '</div></div>' + link + '<div class="amt' + amtCls + '">' + du + sign + '¥' + fmt(shown) + '</div></div>';
 }
 
 function emptyHTML(title, sub){
@@ -3152,7 +3449,7 @@ function renderFlow(){
     return;
   }
   box.innerHTML = days.map(d => {
-    const inSum = list.filter(t => t.d === d && t.type === 'in').reduce((a, b) => a + b.amt, 0);
+    const inSum = list.filter(t => t.d === d && t.type === 'in' && !isLinkIn(t)).reduce((a, b) => a + b.amt, 0);
     const outSum = daySum(d, k);
     const parts = [];
     if(outSum) parts.push('支出 ¥' + money(outSum));
@@ -3211,6 +3508,43 @@ function renderHome(){
     else mn.innerHTML = '<span>还剩 ' + left + ' 天</span><b>日均可用 ¥' +
       Math.max(0, Math.round((limit - spent) / Math.max(1, left))).toLocaleString('zh-CN') + '</b>';
   }
+  /* [vZC001.014] 每日可花：只对日常账本且已设预算时显示 */
+  const dc = document.getElementById('dailyCard');
+  if(dc){
+    const di = (BK === 'main') ? dailyInfo() : null;
+    dc.style.display = di ? '' : 'none';
+    if(di){
+      const v = document.getElementById('dailyVal'), nt = document.getElementById('dailyNote'), s2 = document.getElementById('dailySub');
+      if(s2) s2.textContent = '剩 ¥' + money(Math.max(0, di.remain)) + ' ÷ ' + di.daysLeft + ' 天（含今天）';
+      if(di.remain < 0){
+        if(v){ v.textContent = '¥0'; v.style.color = 'var(--up)'; }
+        if(nt) nt.textContent = '本月预算已超 ¥' + money(-di.remain);
+      } else if(di.todayLeft < -0.005){
+        if(v){ v.textContent = '¥0'; v.style.color = 'var(--up)'; }
+        if(nt) nt.textContent = '今天已超 ¥' + money(-di.todayLeft) + ' · 明天起日均 ¥' + money(di.nextPerDay);
+      } else {
+        if(v){ v.textContent = '¥' + money(Math.round(di.todayLeft)); v.style.color = 'var(--text)'; }
+        if(nt) nt.textContent = '今天还能花 · 今天已花 ¥' + money(di.todaySpent);
+      }
+    }
+  }
+  /* [vZC001.014] 备份提醒：有数据且 14 天没备份（或从没备份）才提醒，不天天喊 */
+  const bkc = document.getElementById('backupCard');
+  if(bkc){
+    const bd = backupDays();
+    const need = TX.length > 0 && (bd === null || bd >= 14);
+    bkc.style.display = need ? '' : 'none';
+    if(need){
+      const bt = document.getElementById('backupTitle'), bs = document.getElementById('backupSub');
+      if(bt) bt.textContent = bd === null ? '还没备份过' : '上次备份 ' + bd + ' 天前';
+      if(bs) bs.textContent = TX.length + ' 笔流水只存在这台设备 · 导出明文或加密备份';
+    }
+  }
+  const pd = document.getElementById('profData');
+  if(pd){
+    const bd = backupDays();
+    pd.textContent = (bd === null ? '还没备份过' : '上次备份 ' + bd + ' 天前') + ' · 本机存储说明 / 加密备份 / 恢复';
+  }
   /* [vZC001.013] 首页保底收入 / 收入差额摘要：只在日常账本且已设预计支出时出现 */
   const hpc = document.getElementById('homePlanCard');
   if(hpc){
@@ -3234,6 +3568,15 @@ function renderHome(){
         '<b>收入差额 ' + (c.diffReal >= 0 ? '+' : '−') + '¥' + money(Math.abs(c.diffReal)) + '</b>';
     }
   }
+  const ibc = document.getElementById('inboxCard');
+  if(ibc){
+    const ibN = INBOX.length;
+    ibc.style.display = ibN ? '' : 'none';
+    const it = document.getElementById('inboxTitle');
+    if(it) it.textContent = '收件箱 · ' + ibN + ' 笔存疑流水待确认';
+  }
+  const pib = document.getElementById('profInbox');
+  if(pib) pib.textContent = INBOX.length ? INBOX.length + ' 笔存疑待确认 · 不确认不入账' : '空 · 存疑流水确认后才入账';
   const ppe = document.getElementById('profPlanExp');
   if(ppe){
     const e0 = planExpOf(TODAY_MK);
@@ -3690,6 +4033,8 @@ function renderAll(){
   const yre = document.getElementById('year');
   if(yre && yre.classList.contains('active')) renderYear();
   /* 这两页只在开着的时候重算 —— 搜一次扫全量,没必要每次翻月都扫 */
+  const ibx = document.getElementById('inbox');
+  if(ibx && ibx.classList.contains('active')) renderInbox();
   const qs = document.getElementById('search'), rc = document.getElementById('recon'), bs = document.getElementById('books');
   if(qs && qs.classList.contains('active')) renderSearch();
   if(rc && rc.classList.contains('active')) renderRecon();
@@ -5222,6 +5567,12 @@ function wireTx(tx){
     tx.onclick = () => openPlan(tx.dataset.plan);
     return;
   }
+  /* 预付摊销的派生行：没有自己的余额动作，点开看原支出怎么改 */
+  if(tx.dataset.pp){
+    tx.style.cursor = 'pointer';
+    tx.onclick = () => editTx({dataset:{id: tx.dataset.pp}});
+    return;
+  }
   const wrap = document.createElement('div');
   wrap.className = 'swipe';
   tx.parentNode.insertBefore(wrap, tx);
@@ -5311,7 +5662,11 @@ function delTx(wrap){
   const el = wrap.querySelector('.tx');
   const id = el ? +el.dataset.id : 0;
   const i = TX.findIndex(t => t.id === id);
-  if(i > -1){ applyTx(TX[i], -1); TX.splice(i, 1); }
+  if(i > -1){
+    TX.forEach(x => { if(x.linkTo === id) delete x.linkTo; });
+    applyTx(TX[i], -1); TX.splice(i, 1);
+  }
+  rebuildLiveMonths();
   closeAllSwipes();
   renderAll();
   toast('已删除 1 条，账户余额同步退回');
@@ -5603,7 +5958,7 @@ function openEdit(ctx){
     return '<div class="frow"><label>' + f.label + '</label><input data-k="' + f.k + '" value="' +
       (f.value == null ? '' : String(f.value).replace(/"/g, '&quot;')) + '" placeholder="' + (f.ph || '') + '"' +
       (f.type === 'num' ? ' inputmode="decimal"' : '') + '><span class="suf">' + (f.unit || '') + '</span></div>';
-  }).join('');
+  }).join('') + (ctx.extra || '');
   const del = document.getElementById('editDel');
   del.style.display = ctx.onDelete ? 'block' : 'none';
   del.textContent = ctx.delLabel || '删除这一项';
@@ -5660,10 +6015,18 @@ function editTx(el){
   } else {
     fields.push({k:'aid', label:'账户', value:acctName(t.aid), type:'chips', options:names});
     fields.push({k:'cat', label:'分类', value:t.cat, type:'chips', options:catOpts});
+    /* [vZC001.014] 净支出口径：只对支出显示这三项 */
+    if(!isIn){
+      fields.push({k:'self',   label:'AA 自付', value:(t.self ? t.self : ''), type:'num', unit:'元', ph:'留空=全算自己的'});
+      fields.push({k:'reimb',  label:'可报销',  value:(t.reimb ? t.reimb : ''), type:'num', unit:'元', ph:'会还你多少'});
+      fields.push({k:'prepay', label:'预付月数', value:(prepayN(t) || ''), type:'num', unit:'个月', ph:'如 12=按年摊'});
+    }
   }
+  const extra = isMv ? '' : (isIn ? editExtraIn(t) : editExtraOut(t));
   openEdit({
     title: isMv ? '编辑转账' : (isIn ? '编辑收入' : '编辑流水'),
     fields: fields,
+    extra: extra,
     onSave(v){
       applyTx(t, -1);                       // 先把旧账退回去
       t.name = v.name || '未命名';
@@ -5671,15 +6034,165 @@ function editTx(el){
       const na = ACCTS.find(a => a.n === v.aid);
       if(na) t.aid = na.id;
       if(!isMv) t.cat = catOpts.indexOf(v.cat) > -1 ? v.cat : (isIn ? '收入' : '其他');
+      if(!isMv && !isIn){
+        const self = parseFloat(v.self);
+        if(isFinite(self) && self > 0 && self < t.amt) t.self = r2(self); else delete t.self;
+        const rb = parseFloat(v.reimb);
+        if(isFinite(rb) && rb > 0) t.reimb = r2(Math.min(rb, t.amt)); else delete t.reimb;
+        const pn = Math.round(parseFloat(v.prepay) || 0);
+        if(isFinite(pn) && pn > 1 && pn <= 120) t.prepay = pn; else delete t.prepay;
+      }
       applyTx(t, 1);                        // 再按新值记一遍
+      rebuildLiveMonths();
       renderAll();
-      toast('已保存 · ' + (isMv ? '转账不影响收支与净值' : '账户余额已同步'));
+      toast('已保存 · ' + (isMv ? '转账不影响收支与净值' : '账户余额与净支出已重算'));
     },
     onDelete(){
+      const id = t.id;
+      TX.forEach(x => { if(x.linkTo === id) delete x.linkTo; });   // 原支出删了，挂在上面的回款恢复为普通收入
       const i = TX.indexOf(t);
       if(i > -1){ applyTx(t, -1); TX.splice(i, 1); }
+      rebuildLiveMonths();
       renderAll();
       toast('已删除 1 条，账户余额同步退回');
+    }
+  });
+}
+
+/* ================= [vZC001.014] 净支出：关联回款 / AA / 预付 =================
+   退款、报销、AA 回款到账时本身就是一笔收入流水；把它「关联」到原支出后，
+   它不再算收入，而是去冲减那笔支出 —— 钱到账的事实不变，只改口径。 */
+function editExtraOut(t){
+  const linked = linkedInList(t.id);
+  const self = selfShareOf(t);
+  const daifu = r2(t.amt - self);
+  const linkedSum = linkedInOf(t.id);
+  const refundPart = Math.max(0, r2(linkedSum - daifu));
+  const netT = netTotalOf(t);
+  const pn = prepayN(t);
+  let h = '<div class="edx"><div class="edx-t">这笔最终计入支出 <b>¥' + money(netT) + '</b>' +
+    (pn ? '（分 ' + pn + ' 个月，每月 ¥' + money(r2(netT / pn)) + '）' : '') + '</div>';
+  const rows = [];
+  if(daifu > 0) rows.push('票面 ¥' + money(t.amt) + ' · AA 只算自付 ¥' + money(self) + ' · 代付应收 ¥' + money(daifu));
+  if(refundPart > 0) rows.push('退款/报销抵扣 −¥' + money(refundPart));
+  if(rows.length) h += '<div class="edx-s">' + rows.join('<br>') + '</div>';
+  h += '</div>';
+
+  h += '<div class="edx-block"><div class="edx-h">关联的退款 / 报销 / 回款</div>';
+  if(linked.length){
+    linked.forEach(x => {
+      h += '<div class="edx-row"><span class="edx-i">↩ ' + qEsc(x.name) + ' · +¥' + money(x.amt) +
+        ' · ' + mdLabel(x.ym, x.d) + '</span>' +
+        '<button type="button" class="edx-b" onclick="unlinkIn(' + x.id + ',' + t.id + ')">解除</button></div>';
+    });
+  } else {
+    h += '<div class="edx-s">还没有关联。退款、报销、AA 回款到账后关联进来，净支出会自动减掉；不关联的话它只算一笔收入。</div>';
+  }
+  h += '<div class="edx-row edx-acts">' +
+    '<button type="button" class="edx-add" onclick="openLinkPicker(' + t.id + ')">＋ 关联已有的回款</button>' +
+    '<button type="button" class="edx-add" onclick="openRefundForm(' + t.id + ')">＋ 记一笔退款 / 报销</button>' +
+    '</div></div>';
+  return h;
+}
+function editExtraIn(t){
+  let h = '<div class="edx-block"><div class="edx-h">这笔回款抵哪笔支出</div>';
+  if(isLinkIn(t)){
+    const o = TX.find(x => x.id === t.linkTo);
+    h += '<div class="edx-row"><span class="edx-i">已抵「' + qEsc(o.name) + '」−¥' + money(o.amt) + ' · ' + mdLabel(o.ym, o.d) + '</span>' +
+      '<button type="button" class="edx-b" onclick="unlinkIn(' + t.id + ')">解除</button></div>' +
+      '<div class="edx-s">关联后它不再算收入：先冲那笔支出的代付应收，超过代付的部分（退款、报销）直接减净支出。</div>';
+  } else {
+    h += '<div class="edx-s">还没关联。退款、报销、AA 回款关联到原支出后，不再算收入，改为冲减那笔支出。</div>' +
+      '<div class="edx-row edx-acts"><button type="button" class="edx-add" onclick="openInLinkPicker(' + t.id + ')">＋ 选择原支出</button></div>';
+  }
+  h += '</div>';
+  return h;
+}
+function openLinkPicker(outId){
+  const o = TX.find(x => x.id === outId); if(!o) return;
+  closeEdit();
+  const want = o.reimb || (o.self ? r2(o.amt - o.self) : 0) || o.amt;
+  const cands = TX.filter(x => x.type === 'in' && !isLinkIn(x))
+    .sort((a, b) => (Math.abs(a.amt - want) - Math.abs(b.amt - want)) ||
+      ((b.ym + pad2(b.d)).localeCompare(a.ym + pad2(a.d))))
+    .slice(0, 8);
+  const list = cands.map(x => ({
+    label: '<b>' + qEsc(x.name) + ' · +¥' + money(x.amt) + '</b>' +
+      '<span>' + mdLabel(x.ym, x.d) + ' · ' + (x.cat || '收入') + ' · ' + acctName(x.aid) + '</span>',
+    fn(){ linkIncome(x.id, outId); editTx({dataset:{id:String(outId)}}); }
+  }));
+  if(list.length) list.unshift({cls:'tip', label:'选一笔到账的回款，关联到「' + qEsc(o.name) + '」−¥' + money(o.amt) +
+    '。关联后它不再算收入，改为冲减这笔支出。'});
+  else list.push({cls:'tip', label:'还没有未关联的回款。可以点下面「记一笔新的退款 / 报销」。'});
+  list.push({label: '<b>＋ 记一笔新的退款 / 报销</b>', fn(){ openRefundForm(outId); }});
+  list.push({label: '取消', cls: 'cancel'});
+  openAct(list);
+}
+function openInLinkPicker(inId){
+  const x = TX.find(t => t.id === inId); if(!x) return;
+  closeEdit();
+  const cands = TX.filter(t => isOutTx(t) && !t.plan)
+    .sort((a, b) => ((a.amt + 0.001 < x.amt ? 5000 : 0) + Math.abs(a.amt - x.amt)) -
+                    ((b.amt + 0.001 < x.amt ? 5000 : 0) + Math.abs(b.amt - x.amt)) ||
+                    ((b.ym + pad2(b.d)).localeCompare(a.ym + pad2(a.d))))
+    .slice(0, 8);
+  const list = cands.map(o => ({
+    label: '<b>' + qEsc(o.name) + ' · −¥' + money(o.amt) + '</b>' +
+      '<span>' + mdLabel(o.ym, o.d) + ' · ' + (o.cat || '支出') + ' · ' + acctName(o.aid) + '</span>',
+    fn(){ linkIncome(inId, o.id); editTx({dataset:{id:String(inId)}}); }
+  }));
+  if(list.length) list.unshift({cls:'tip', label:'「' + qEsc(x.name) + ' +¥' + money(x.amt) + '」要抵哪一笔支出？关联后它不再算收入。'});
+  else list.push({cls:'tip', label:'还没有支出可以关联。先在首页记一笔支出。'});
+  list.push({label: '取消', cls: 'cancel'});
+  openAct(list);
+}
+function linkIncome(inId, outId){
+  const x = TX.find(t => t.id === inId);
+  const o = TX.find(t => t.id === outId);
+  if(!x || x.type !== 'in' || !o || !isOutTx(o)) return;
+  x.linkTo = outId;
+  renderAll();
+  toast('已关联：「' + x.name + '」不再算收入，直接冲减「' + o.name + '」');
+}
+function unlinkIn(inId, outId){
+  const x = TX.find(t => t.id === inId); if(!x) return;
+  delete x.linkTo;
+  closeEdit();
+  renderAll();
+  toast('已解除关联：回款恢复为普通收入');
+  if(outId) editTx({dataset:{id:String(outId)}});
+}
+function openRefundForm(outId){
+  const o = TX.find(t => t.id === outId); if(!o) return;
+  closeEdit();
+  const def = o.reimb ? Math.min(o.reimb, o.amt) : o.amt;
+  const opt = c => (CAT_NAMES('in').indexOf(c) > -1 ? c : (CAT_NAMES('in').indexOf('其他') > -1 ? '其他' : (CAT_NAMES('in')[0] || '收入')));
+  const c1 = opt('退款'), c2 = opt('报销');
+  const chips = [];
+  if(chips.indexOf(c1) < 0) chips.push(c1);
+  if(chips.indexOf(c2) < 0) chips.push(c2);
+  openForm({
+    title: '记一笔退款 / 报销',
+    body:
+      '<div class="card" style="padding:2px 16px">' +
+        '<div class="frow"><label>关联支出</label><div style="flex:1;text-align:right;font-size:13px">' +
+          qEsc(o.name) + ' · −¥' + money(o.amt) + '</div></div>' +
+        '<div class="frow"><label>回款金额</label><input data-k="amt" inputmode="decimal" value="' + def + '"><span class="suf">元</span></div>' +
+      '</div>' +
+      '<div class="fblock"><div class="flab">回款类型</div><div class="fchips" data-k="cat">' +
+        chips.map((c, i) => '<button data-v="' + c + '"' + (i === 0 ? ' class="on"' : '') + '>' + c + '</button>').join('') +
+      '</div></div>' +
+      '<div class="card" style="margin-top:12px;padding:13px 16px;font-size:11px;color:var(--dim);line-height:1.8">' +
+        '回款记到原账户「' + acctName(o.aid) + '」，日期记为今天，并自动关联到这笔支出：' +
+        '它不算收入，而是直接冲减 —— 退款/报销减净支出，AA 回款先冲代付应收。</div>',
+    okTxt: '记并关联',
+    onOk(v){
+      const a = r2(Math.abs(parseFloat(v.amt) || 0));
+      if(!a){ toast('先填回款金额'); return; }
+      const cat = opt(v.cat || c1);
+      addTx({d: TODAY, name: o.name + ' · ' + cat, cat: cat, aid: o.aid, amt: a, type: 'in', bk: bkOf(o), linkTo: o.id});
+      renderAll(); if(typeof renderStats === 'function') renderStats();
+      toast('已记回款 +¥' + money(a) + ' 并关联「' + o.name + '」');
     }
   });
 }
@@ -5772,6 +6285,23 @@ function openRules(){
         '房贷只把利息记支出，本金是换了个地方放</div>' +
         '<div style="font-size:11px;color:var(--dim);margin-top:6px;line-height:1.7">' +
           '这条如果算错，这个月会凭空多出几千块支出，预算就废了。</div>' +
+      '</div>' +
+      '<div class="card" style="padding:14px 16px;margin-top:12px">' +
+        '<div style="font-size:11px;color:var(--dim);margin-bottom:6px">净支出：退款 / 报销 / AA / 预付</div>' +
+        '<div style="font-size:13px;line-height:1.9">支出按「我真正承担的」计：AA 只算自付，其余是代付应收<br>' +
+        '退款、报销、AA 回款关联到原支出后不再算收入，改为冲减那笔支出<br>' +
+        '预付费用（年费/季费）按整月直线均摊，付款当月只计 1/N</div>' +
+        '<div style="font-size:11px;color:var(--dim);margin-top:6px;line-height:1.7">' +
+          '账户余额永远按真实到账/付出走，一分不改；变的只是「这笔算不算我花的」。' +
+          '余额变动和净支出不是一回事，不要拿它们互相验算。</div>' +
+      '</div>' +
+      '<div class="card" style="padding:14px 16px;margin-top:12px">' +
+        '<div style="font-size:11px;color:var(--dim);margin-bottom:6px">每日可花 · 收件箱 · 商户合并</div>' +
+        '<div style="font-size:13px;line-height:1.9">每日可花 = (剩余预算 + 今天已花) ÷ 剩余天数（含今天）− 今天已花<br>' +
+        '收件箱里的存疑流水不入账、不动余额，确认后才算<br>' +
+        '商户合并只改统计归类，流水原名不动</div>' +
+        '<div style="font-size:11px;color:var(--dim);margin-top:6px;line-height:1.7">' +
+          '存疑 = 金额 ≥ ¥100、同类型同额、3 天内出现过另一笔。合并后的搜索按「合并名或原名」都能命中。</div>' +
       '</div>',
     onOk(){ toast('口径只有一套，页面上每个数字都从它推出来'); }
   });
@@ -6193,7 +6723,7 @@ function openMember(id){
   if(!m) return;
   const isMe = m.id === 'joe';
   const cnt = TX.filter(t => (t.by || 'joe') === id).length;
-  const sum = r2(TX.filter(t => (t.by || 'joe') === id && t.type === 'out').reduce((a, t) => a + t.amt, 0));
+  const sum = r2(TX.filter(t => (t.by || 'joe') === id && isOutTx(t)).reduce((a, t) => a + netTotalOf(t), 0));
   openForm({
     title: m.n,
     body:
@@ -7174,6 +7704,7 @@ CAT_SRC.out.forEach(c => { if(!AUTO_RULES.some(r => r.c === c.n)) AUTO_RULES.pus
 
 let impSrc = 'wechat', impRows = [], impStep = 'pick', impFilter = 'all';
 let lastImport = null, LEARNED = [], impRemindOn = false;
+let INBOX = [], inboxSeq = 0;   // [vZC001.014] 收件箱：存疑流水，不确认不入账
 
 const ACCT_HINT = {wechat:'零钱', alipay:'余额宝', cc:'信用卡', cmb:'储蓄卡'};
 
@@ -7255,6 +7786,22 @@ function findDup(r){
   const ty = r.type === 'in' ? 'in' : (r.type === 'move' ? 'move' : 'out');
   return TX.find(t => (t.type || 'out') === ty && t.ym === r.ym && t.d === r.d && Math.abs(t.amt - r.amt) < 0.02);
 }
+/* [vZC001.014] 近似重复：金额相同、同类型、相隔 1–2 天，且金额 ≥ ¥100。
+   命中的不直接入账，导入后放进收件箱等确认 —— 学 Pebble 的「疑似重复·暂未入账」。 */
+function nearDup(r, extra){
+  if((r.type !== 'out' && r.type !== 'in') || r.amt < 100) return null;
+  const abs = dayAbs(r.ym, r.d);
+  const pool = TX.concat(extra || []);
+  for(let i = 0; i < pool.length; i++){
+    const t = pool[i];
+    if(!t || !t.ym || !t.d) continue;
+    if((t.type || 'out') !== r.type) continue;
+    if(Math.abs(+t.amt - r.amt) > 0.01) continue;
+    const dd = Math.abs(dayAbs(t.ym, t.d) - abs);
+    if(dd >= 1 && dd <= 2) return {t: t, dd: dd};
+  }
+  return null;
+}
 
 function parseBill(text, src){
   const lines = String(text || '').replace(/\uFEFF/g, '').split(/\r?\n/)
@@ -7321,6 +7868,14 @@ function parseBill(text, src){
       cat: cat, hit: auto.hit, dup: false, checked: type !== 'skip', stat: stat};
     row.dup = !!findDup(row);
     if(row.dup){ row.checked = false; dupN++; }
+    if(!row.dup && type !== 'skip' && type !== 'move'){
+      const nd = nearDup(row, rows);
+      if(nd){
+        row.sus = true;
+        row.susWhy = (nd.t.name ? '「' + nd.t.name + '」' : '另一笔') + '在 ' + mdLabel(nd.t.ym, nd.t.d) +
+          ' 有同额 ¥' + money(row.amt) + '，相隔 ' + nd.dd + ' 天';
+      }
+    }
     rows.push(row);
   }
   rows.sort((a, b) => (a.ym === b.ym ? b.d - a.d : (a.ym < b.ym ? 1 : -1)));
@@ -7731,18 +8286,21 @@ function impReviewHTML(){
   const inc = impRows.filter(r => r.type === 'in');
   const mv  = impRows.filter(r => r.type === 'move');
   const dup = impRows.filter(r => r.dup);
+  const sus = impRows.filter(r => r.sus && !r.dup);
   const none = impRows.filter(r => r.hit === 'none');
   const sumOut = out.reduce((a, r) => a + r.amt, 0);
   const sumIn = inc.reduce((a, r) => a + r.amt, 0);
   const f = [
     {k:'all', t:'全部', n:impRows.length},
-    {k:'new', t:'待导入', n:impRows.filter(r => !r.dup && r.type !== 'skip').length},
+    {k:'new', t:'待导入', n:impRows.filter(r => !r.dup && !r.sus && r.type !== 'skip').length},
+    {k:'sus', t:'存疑', n:sus.length},
     {k:'dup', t:'已记过', n:dup.length},
     {k:'move', t:'转账', n:mv.length},
     {k:'none', t:'待归类', n:none.length}
   ];
   const list = impRows.map((r, i) => ({r: r, i: i})).filter(o => {
-    if(impFilter === 'new') return !o.r.dup && o.r.type !== 'skip';
+    if(impFilter === 'new') return !o.r.dup && !o.r.sus && o.r.type !== 'skip';
+    if(impFilter === 'sus') return o.r.sus && !o.r.dup;
     if(impFilter === 'dup') return o.r.dup;
     if(impFilter === 'move') return o.r.type === 'move';
     if(impFilter === 'none') return o.r.hit === 'none';
@@ -7786,16 +8344,18 @@ function impReviewHTML(){
       ? list.map(o => impRowHTML(o.r, o.i)).join('')
       : '<div style="text-align:center;padding:22px 0;font-size:12px;color:var(--dim)">这个筛选下没有条目</div>') + '</div>' +
     '<div style="font-size:10.5px;color:var(--dim);line-height:1.75;padding:12px 4px 0">' +
-      '点行可勾选/取消；点右下角分类可改。「已记过」按同一天同金额判定，默认不导入；转账只动账户余额，不计收支。' +
+      '点行可勾选/取消；点右下角分类可改。「已记过」按同一天同金额判定，默认不导入；' +
+      '「存疑」是大额（≥¥100）且 3 天内出现过同额的另一笔，导入后先进收件箱、不直接动余额；转账只动账户余额，不计收支。' +
     '</div>';
 }
 
 function impRowHTML(r, i){
   const isIn = r.type === 'in', isMv = r.type === 'move', isSkip = r.type === 'skip';
   const badge = r.dup ? '<span class="badge off">已记过</span>'
+    : (r.sus ? '<span class="badge warn">存疑</span>'
     : isSkip ? '<span class="badge off">已退款</span>'
     : isMv ? '<span class="badge off">转账</span>'
-    : (r.hit === 'none' ? '<span class="badge warn">待归类</span>' : '<span class="badge">新</span>');
+    : (r.hit === 'none' ? '<span class="badge warn">待归类</span>' : '<span class="badge">新</span>'));
   const catTxt = isMv ? '转账 · 不进支出' : (isSkip ? '跳过' : r.cat);
   const catCls = isMv || isSkip ? ' dim' : (r.hit === 'none' ? ' miss' : '');
   const amt = isIn ? '+¥' + fmt(r.amt) : (isMv ? '¥' + fmt(r.amt) : '−¥' + fmt(r.amt));
@@ -7806,7 +8366,8 @@ function impRowHTML(r, i){
       '<div class="ck">✓</div>' +
       '<div class="m"><div class="n">' + r.name + '</div>' +
         '<div class="s"><span' + (other ? ' style="color:var(--amber)"' : '') + '>' +
-        mkM(r.ym) + '.' + r.d + '</span><span>' + route + '</span>' + badge + '</div></div>' +
+        mkM(r.ym) + '.' + r.d + '</span><span>' + route + '</span>' + badge + '</div>' +
+        (r.sus && !r.dup ? '<div class="why">' + qEsc(r.susWhy || '') + '</div>' : '') + '</div>' +
       '<div class="r"><div class="a' + (isIn ? ' in' : (isMv ? ' mv' : '')) + '">' + amt + '</div>' +
         '<span class="c' + catCls + '" onclick="event.stopPropagation();impSetCat(' + i + ')">' + catTxt + '</span></div>' +
     '</div>';
@@ -7851,26 +8412,39 @@ function impSetCat(i){
 
 function impUpdateBar(){
   const sel = impRows.filter(r => r.checked && r.type !== 'skip');
-  const out = sel.filter(r => r.type === 'out').reduce((a, r) => a + r.amt, 0);
-  const inc = sel.filter(r => r.type === 'in').reduce((a, r) => a + r.amt, 0);
+  const toTx = sel.filter(r => !r.sus), toIb = sel.filter(r => r.sus);
+  const out = toTx.filter(r => r.type === 'out').reduce((a, r) => a + r.amt, 0);
+  const inc = toTx.filter(r => r.type === 'in').reduce((a, r) => a + r.amt, 0);
   const btn = document.getElementById('impGo');
   const all = impRows.filter(r => r.type !== 'skip');
   btn.disabled = !sel.length;
-  btn.textContent = sel.length
-    ? '导入 ' + sel.length + ' 笔 · 支出 ¥' + money(out) + (inc ? ' · 收入 +¥' + money(inc) : '')
-    : '没有可导入的条目';
+  const parts = [];
+  if(toTx.length) parts.push('导入 ' + toTx.length + ' 笔 · 支出 ¥' + money(out) + (inc ? ' · 收入 +¥' + money(inc) : ''));
+  if(toIb.length) parts.push('存疑 ' + toIb.length + ' 笔进收件箱');
+  btn.textContent = sel.length ? parts.join(' · ') : '没有可导入的条目';
   document.getElementById('impAll').textContent = all.length && all.every(r => r.checked) ? '全不选' : '全选';
 }
 
 function doImport(){
-  const rows = impRows.filter(r => r.checked && r.type !== 'skip');
-  if(!rows.length) return;
+  const sel = impRows.filter(r => r.checked && r.type !== 'skip');
+  if(!sel.length) return;
+  const rows = sel.filter(r => !r.sus);
+  const sus  = sel.filter(r => r.sus);
   const before = {}; ACCTS.forEach(a => before[a.id] = a.bal);
   /* 每笔按自己的日期归月 —— 这是「跨月导入」的全部实现,不多一行 */
-  const months = [...new Set(rows.map(r => r.ym))].sort();
+  const months = [...new Set(sel.map(r => r.ym))].sort();
   const spend0By = {}; months.forEach(k => spend0By[k] = monthSpend(k));
-  const ids = [];
-  rows.forEach(r => {
+  const ids = [], inboxIds = [];
+  sel.forEach(r => {
+    if(r.sus){
+      /* 存疑行不进账本、不动余额，先放收件箱 */
+      const it = {id: 'ib' + (++inboxSeq), ym: r.ym, d: r.d, name: r.name, aid: r.aid, amt: r.amt,
+        type: r.type, cat: r.type === 'move' ? '转账' : safeCat(r.cat),
+        why: r.susWhy || '疑似重复', src: impSrc, at: Date.now()};
+      if(r.type === 'move') it.to = r.to;
+      INBOX.push(it); inboxIds.push(it.id);
+      return;
+    }
     const t = {id: ++seq, ym: r.ym, d: r.d, name: r.name, aid: r.aid, amt: r.amt, type: r.type, imp: 1, src: impSrc};
     t.cat = r.type === 'move' ? '转账' : safeCat(r.cat);
     if(r.type === 'move') t.to = r.to;
@@ -7886,9 +8460,10 @@ function doImport(){
     inc: r2(rows.filter(r => r.ym === k && r.type === 'in').reduce((a, r) => a + r.amt, 0)),
     spend0: spend0By[k], spend1: monthSpend(k)
   })).sort((a, b) => b.n - a.n);
-  const main = byMonth[0];
+  const main = byMonth[0] || {ym: (sus[0] && sus[0].ym) || TODAY_MK, spend0: 0, spend1: 0};
   lastImport = {
-    ids: ids, before: before, n: rows.length, byMonth: byMonth, main: main.ym,
+    ids: ids, inboxIds: inboxIds, before: before, n: rows.length, sus: sus.length,
+    byMonth: byMonth, main: main.ym,
     out: rows.filter(r => r.type === 'out').reduce((a, r) => a + r.amt, 0),
     inc: rows.filter(r => r.type === 'in').reduce((a, r) => a + r.amt, 0),
     mv: rows.filter(r => r.type === 'move').length,
@@ -7896,9 +8471,11 @@ function doImport(){
     total: impRows.length, spend0: main.spend0, spend1: main.spend1
   };
   impStep = 'done';
-  if(VIEW !== main.ym) VIEW = main.ym;
+  if(rows.length && VIEW !== main.ym) VIEW = main.ym;
   renderAll(); renderStats(); renderImport();
-  toast('已导入 ' + rows.length + ' 笔');
+  toast(rows.length
+    ? ('已入账 ' + rows.length + ' 笔' + (sus.length ? ' · 存疑 ' + sus.length + ' 笔进了收件箱' : ''))
+    : (sus.length + ' 笔存疑已放进收件箱，等你确认'));
 }
 
 function toggleImpRemind(){
@@ -7913,11 +8490,14 @@ function undoImport(){
     const i = TX.findIndex(t => t.id === id);
     if(i > -1){ applyTx(TX[i], -1); TX.splice(i, 1); }
   });
+  (lastImport.inboxIds || []).forEach(id => {
+    const i = INBOX.findIndex(x => x.id === id);
+    if(i > -1) INBOX.splice(i, 1);
+  });
   lastImport = null; impRows = []; impStep = 'pick';
   renderAll(); renderStats(); renderImport();
   toast('已撤销这次导入');
 }
-
 function impDoneHTML(){
   const I = lastImport;
   if(!I) return '<div class="card">没有可回看的导入记录</div>';
@@ -7928,11 +8508,18 @@ function impDoneHTML(){
   const spendLine = mlab + ' ¥' + money(I.spend0) + ' <span style="color:var(--dim)">→</span> ' +
     '<b style="color:' + (over ? 'var(--up)' : 'var(--text)') + '">¥' + money(I.spend1) + '</b>';
   const multi = I.byMonth && I.byMonth.length > 1;
+  const susN = I.sus || 0;
   return '<div class="imp-hero">' +
       '<div class="ring">✓</div>' +
-      '<div class="h">导入完成</div>' +
-      '<div class="s">补上 ' + I.n + ' 笔流水，' + spendLine + '</div>' +
+      '<div class="h">' + (I.n ? '导入完成' : '已放进收件箱') + '</div>' +
+      '<div class="s">' + (I.n ? '补上 ' + I.n + ' 笔流水，' + spendLine : '这批都是存疑流水，还没有入账 —— 确认后余额和支出才会动') +
+        (susN ? (I.n ? '<br>' : '') + susN + ' 笔存疑流水放进了收件箱，等你确认' : '') + '</div>' +
     '</div>' +
+    (susN ? '<div class="card" onclick="openInbox()" style="cursor:pointer;margin-top:10px;border-color:rgba(var(--amber-rgb),.35);padding:13px 16px;display:flex;align-items:center;gap:11px">' +
+      '<div style="font-size:18px">📥</div>' +
+      '<div style="flex:1"><div style="font-size:12.5px">收件箱 · ' + susN + ' 笔存疑待确认</div>' +
+      '<div style="font-size:10.5px;color:var(--dim);margin-top:3px">不确认就不入账，也不会动余额</div></div>' +
+      '<div style="font-size:12px;color:var(--amber)">去确认 ›</div></div>' : '') +
     (multi ? '<div class="card" style="padding:12px 16px">' +
       '<div style="font-size:10.5px;color:var(--dim);margin-bottom:8px">按日期归月，没有全塞进一个月</div>' +
       I.byMonth.map(m =>
@@ -7944,6 +8531,7 @@ function impDoneHTML(){
       '<div class="stat2"><div class="l">新增流水</div><div class="v">' + I.n + ' 笔</div></div>' +
       '<div class="stat2"><div class="l">支出合计</div><div class="v">¥' + money(I.out) + '</div></div>' +
       '<div class="stat2"><div class="l">跳过重复</div><div class="v" style="color:var(--dim)">' + I.dup + ' 笔</div></div>' +
+      '<div class="stat2"><div class="l">存疑进收件箱</div><div class="v" style="color:var(--amber)">' + susN + ' 笔</div></div>' +
       '<div class="stat2"><div class="l">转账不计收支</div><div class="v" style="color:var(--dim)">' + I.mv + ' 笔</div></div>' +
     '</div>' +
     '<div class="sec-title"><h2>账户余额已经跟着动了</h2><span>' + deltas.length + ' 个账户</span></div>' +
@@ -7968,7 +8556,7 @@ function impDoneHTML(){
       '<div class="sw' + (impRemindOn ? ' on' : '') + '"></div>' +
     '</div>' +
     '<button class="imp-gold" onclick="go(\'flow\');toast(\'这批流水的「导入」标记会保留\')">去流水里看看</button>' +
-    '<div class="imp-undo" onclick="undoImport()">撤销这次导入（' + I.n + ' 笔全部移除）</div>' +
+    '<div class="imp-undo" onclick="undoImport()">撤销这次导入（' + I.n + ' 笔入账移除' + (susN ? '，收件箱 ' + susN + ' 笔也撤回' : '') + '）</div>' +
     '<div style="height:16px"></div>';
 }
 
@@ -7995,6 +8583,74 @@ function delRule(kw){
   LEARNED = LEARNED.filter(r => r.kw !== kw);
   openImpRules(); renderImport();
   toast('规则已删除');
+}
+
+/* =====================================================================
+   [vZC001.014] 收件箱：存疑流水先放这儿，不确认就不入账（学 Pebble 的「疑似重复·暂未入账」）
+   —— 收件箱里的条目不是流水：不参与余额、预算、收入测算，也不进搜索；
+      只有「确认入账」才会写进 TX 并动余额，「忽略」直接丢掉。
+   ===================================================================== */
+function openInbox(){ renderInbox(); go('inbox'); }
+function renderInbox(){
+  const box = document.getElementById('inboxBody');
+  if(!box) return;
+  const cnt = document.getElementById('inboxCount');
+  if(cnt) cnt.textContent = INBOX.length ? INBOX.length + ' 笔待确认' : '空';
+  if(!INBOX.length){
+    box.innerHTML = '<div class="card"><div class="qempty"><div class="e">📥</div>' +
+      '<div class="t">收件箱是空的</div>' +
+      '<div class="s">导入账单时，大额（≥¥100）且 3 天内出现过同额的另一笔，会先放进这里（标为「存疑」）——<br>' +
+      '不确认就不入账，也不动余额。确认后才写进账本。</div>' +
+      '<div class="try"><button onclick="openImport()">去导入账单</button></div></div></div>';
+    return;
+  }
+  box.innerHTML =
+    '<div class="card" style="padding:14px 16px;border-color:rgba(var(--amber-rgb),.3)">' +
+      '<div style="font-size:12.5px;color:var(--amber)">' + INBOX.length + ' 笔存疑流水，还没进账本</div>' +
+      '<div style="font-size:11px;color:var(--dim);line-height:1.8;margin-top:6px">' +
+        '它们不影响余额、预算和收入测算。确认一笔才入账一笔；确认错了可以在流水里删掉。' +
+        '「疑似重复」的判定：同类型、金额相同、3 天内有另一笔、金额 ≥ ¥100。</div>' +
+    '</div>' +
+    '<div class="sec-title"><h2>待确认</h2><span>' + INBOX.length + ' 笔</span></div>' +
+    '<div class="card" id="inboxList">' + INBOX.map(inboxItemHTML).join('') + '</div>';
+}
+function inboxItemHTML(x){
+  const isIn = x.type === 'in', isMv = x.type === 'move';
+  const amt = isMv ? '¥' + fmt(x.amt) : (isIn ? '+¥' : '−¥') + fmt(x.amt);
+  const route = isMv ? (acctName(x.aid) + ' → ' + acctName(x.to)) : acctName(x.aid);
+  return '<div class="ibx" data-id="' + x.id + '">' +
+    '<div class="ibx-top">' +
+      '<div class="ibx-m"><div class="n">' + qEsc(x.name) + '</div>' +
+        '<div class="s">' + mdLabel(x.ym, x.d) + ' · ' + (isMv ? '转账' : (x.cat || '其他')) + ' · ' + route + '</div></div>' +
+      '<div class="amt' + (isIn ? ' in' : '') + '">' + amt + '</div>' +
+    '</div>' +
+    '<div class="ibx-why">⚠ ' + qEsc(x.why || '疑似重复') + '。确认不是重复再入账。</div>' +
+    '<div class="ibx-ops">' +
+      '<button class="ibx-ign" onclick="inboxIgnore(\'' + x.id + '\')">忽略</button>' +
+      '<button class="ibx-ok" onclick="inboxConfirm(\'' + x.id + '\')">确认入账</button>' +
+    '</div></div>';
+}
+function inboxConfirm(id){
+  const i = INBOX.findIndex(x => x.id === id);
+  if(i < 0) return;
+  const x = INBOX[i];
+  if(!ACCTS.some(a => a.id === x.aid)){ toast('原账户已不存在，这笔入不了账'); return; }
+  const t = {id: ++seq, ym: x.ym, d: x.d, name: x.name, aid: x.aid, amt: x.amt, type: x.type,
+    cat: x.type === 'move' ? '转账' : safeCat(x.cat), imp: 1, src: x.src, inbox: 1};
+  if(x.type === 'move') t.to = x.to;
+  INBOX.splice(i, 1);
+  applyTx(t, 1);
+  TX.push(t);
+  LIVE_MONTHS.add(t.ym);
+  renderAll(); if(typeof renderStats === 'function') renderStats(); renderInbox();
+  toast('已入账：' + t.name + ' · 余额已同步 · 收件箱剩 ' + INBOX.length + ' 笔');
+}
+function inboxIgnore(id){
+  const i = INBOX.findIndex(x => x.id === id);
+  if(i < 0) return;
+  const x = INBOX.splice(i, 1)[0];
+  renderAll(); renderInbox();
+  toast('已忽略：' + x.name + '（没有入账）');
 }
 
 /* ---------- 统一委托:页面上每一行都能点开改 ---------- */
@@ -8070,6 +8726,7 @@ let pTimer = null, pAt = 0;
 let REMIND = { on:true, time:'08:00', budget:true, due:true, weekly:false };
 let CRYPT  = { on:true, bio:true };
 let ROLL   = { on:false };        // 预算结转默认关:开了就改口径,得你自己点头
+let META   = { backupAt: 0 };     // [vZC001.014] 上次备份时间戳（毫秒）
 let CAT_EXTRA = [];               // 自己加的分类
 
 function pSnap(){
@@ -8080,7 +8737,7 @@ function pSnap(){
     learned:LEARNED, evs:EVS, done:DONE, edits:EDITS, audit:AUDIT, hist:Q_HIST,
     remind:REMIND, crypt:CRYPT, roll:ROLL, extra:CAT_EXTRA,
     catSrc:CAT_SRC, archMix:ARCH_MIX, maintCats:MAINT_CATS, members:MEMBERS, vis:VIS,
-    planExp:PLAN_EXP };
+    planExp:PLAN_EXP, inbox:INBOX, s5:inboxSeq, shopAlias:SHOP_ALIAS, meta:META };
 }
 function pJson(){ try{ return JSON.stringify(pSnap()); }catch(e){ return ''; } }
 function saveNow(){
@@ -8103,6 +8760,7 @@ function loadState(){
     pArr(ACCTS, s.accts); pArr(BOOKS, s.books); pArr(PLANS, s.plans); pArr(ITEMS, s.items);
     pArr(EDITS, s.edits); pArr(AUDIT, s.audit); pArr(Q_HIST, s.hist); pArr(CAT_EXTRA, s.extra);
     pArr(LEARNED, s.learned);
+    pArr(INBOX, s.inbox); if(s.s5) inboxSeq = s.s5;
     /* [vZC001.013] 恢复分类真源与派生清单，刷新后不改名的分类不会回退 */
     if(s.catSrc && Array.isArray(s.catSrc.out) && Array.isArray(s.catSrc.in)){
       CAT_SRC.out.length = 0; s.catSrc.out.forEach(x => CAT_SRC.out.push(x));
@@ -8118,13 +8776,14 @@ function loadState(){
     pObj(ARCHIVE, s.arch); pObj(BUDGET_HIST, s.bhist); pObj(BASE_BY_MONTH, s.base);
     pObj(BUDGET, s.bud); pObj(EVS, s.evs); pObj(DONE, s.done);
     pObj(REMIND, s.remind); pObj(CRYPT, s.crypt); pObj(ROLL, s.roll);
+    if(s.shopAlias && typeof s.shopAlias === 'object') pObj(SHOP_ALIAS, s.shopAlias);
+    META.backupAt = (s.meta && isFinite(+s.meta.backupAt)) ? +s.meta.backupAt : 0;
     /* [vZC001.013] 成员与权限持久化：老快照无这两字段时保持当前空态，不清空 */
     if(s.members) pArr(MEMBERS, s.members);
     if(s.vis) pObj(VIS, s.vis);
     /* [vZC001.013] 刷新后重建「有明细月份」集合；否则已记账月份会被当成无明细，
        预算页 / 收入测算会把实际收支算成 0 */
-    LIVE_MONTHS.clear();
-    TX.forEach(t => { if(t && t.ym) LIVE_MONTHS.add(t.ym); });
+    rebuildLiveMonths();
     /* [vZC001.013] 每月预计支出持久化；旧快照没有该字段时保持空设置 */
     if(s.planExp && typeof s.planExp === 'object'){
       const pd = +s.planExp.def;
@@ -8152,13 +8811,186 @@ function pTime(){
 }
 function exportJson(){
   const s = pJson(); if(!s){ toast('没有可导出的数据'); return; }
+  downloadText('有底备份-' + TODAY_MK + '.json', s, 'application/json');
+  META.backupAt = Date.now(); saveNow();
+  if(typeof renderAll === 'function') renderAll();
+  toast('明文备份已导出 · ' + pSize() + ' KB（谁拿到都能读）');
+}
+
+/* =====================================================================
+   [vZC001.014] 数据与隐私 / 备份（明文 · 密码加密） / 恢复
+   —— 学 Pebble 把「数据在哪、怎么会丢、备份是明文」讲在前面；
+      学 Ferry 的加密迁移包：导出用密码加密的 .ydbk，换机/恢复时解密导入（覆盖式）。
+      加密用浏览器 WebCrypto（PBKDF2-SHA256 → AES-256-GCM），全程在本机，密码不上传也不保存在文件里。
+   ===================================================================== */
+function backupDays(){
+  if(!META || !META.backupAt) return null;
+  const d = Math.floor((Date.now() - META.backupAt) / 86400000);
+  return d < 0 ? 0 : d;
+}
+function downloadText(name, text, type){
   const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([s], {type:'application/json'}));
-  a.download = '有底备份-' + TODAY_MK + '.json';
+  a.href = URL.createObjectURL(new Blob([text], {type: type || 'application/json'}));
+  a.download = name;
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-  toast('备份已导出 · ' + pSize() + ' KB');
 }
+function hasSubtle(){ return !!(window.crypto && window.crypto.subtle && window.TextEncoder && window.TextDecoder); }
+function _b64(buf){
+  const u = new Uint8Array(buf); let out = '';
+  for(let i = 0; i < u.length; i++) out += String.fromCharCode(u[i]);
+  return btoa(out);
+}
+function _ub64(str){
+  const b = atob(str); const u = new Uint8Array(b.length);
+  for(let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i);
+  return u;
+}
+async function _aesKey(pw, salt, iter, usage){
+  const km = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({name:'PBKDF2', salt: salt, iterations: iter, hash:'SHA-256'}, km,
+    {name:'AES-GCM', length:256}, false, [usage]);
+}
+async function encPack(pw){
+  if(!hasSubtle()) throw new Error('NO_CRYPTO');
+  const text = pJson(); if(!text) throw new Error('没有可导出的数据');
+  const salt = crypto.getRandomValues(new Uint8Array(16));
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const key = await _aesKey(pw, salt, 150000, 'encrypt');
+  const ct = await crypto.subtle.encrypt({name:'AES-GCM', iv: iv}, key, new TextEncoder().encode(text));
+  return JSON.stringify({fmt:'youdi.enc.v1', kdf:'PBKDF2-SHA256', iter:150000,
+    salt:_b64(salt), iv:_b64(iv), ct:_b64(ct), at:Date.now()});
+}
+async function decPack(bundleStr, pw){
+  if(!hasSubtle()) throw new Error('NO_CRYPTO');
+  let b; try{ b = JSON.parse(bundleStr); }catch(e){ throw new Error('这不是有底的备份文件'); }
+  if(!b || b.fmt !== 'youdi.enc.v1') throw new Error('不是加密备份的格式');
+  let plain;
+  try{
+    const key = await _aesKey(pw, _ub64(b.salt), b.iter || 150000, 'decrypt');
+    plain = await crypto.subtle.decrypt({name:'AES-GCM', iv:_ub64(b.iv)}, key, _ub64(b.ct));
+  }catch(e){ throw new Error('密码不对，或文件被改过'); }
+  return new TextDecoder().decode(plain);
+}
+function openData(){
+  const bd = backupDays();
+  openForm({
+    title: '数据与隐私',
+    body:
+      '<div class="card" style="padding:14px 16px;margin-bottom:10px">' +
+        '<div style="font-size:11px;color:var(--gold);margin-bottom:6px">数据在哪</div>' +
+        '<div style="font-size:12.5px;line-height:1.9">只存在这台设备的浏览器存储（localStorage）里，键名 youdi.zc001；' +
+        '主题偏好另存在 youdi.theme.v1。没有账号、没有云端、本应用 0 次网络请求。</div>' +
+        '<div style="font-size:10.5px;color:var(--dim);margin-top:6px;line-height:1.7">' +
+        '换浏览器、换手机、清网站数据或卸载，账就没了 —— 所以才有下面这件事。</div>' +
+      '</div>' +
+      '<div class="card" style="padding:14px 16px;margin-bottom:10px">' +
+        '<div style="font-size:11px;color:var(--gold);margin-bottom:6px">备份</div>' +
+        '<div style="font-size:12.5px;line-height:1.9">' +
+        (bd === null ? '还没备份过。' : '上次备份：' + bd + ' 天前。') +
+        ' 明文 JSON 谁拿到都能读；加密备份用你设的密码做 AES-GCM 加密，忘了密码就打不开 —— 没有找回。</div>' +
+        '<div style="font-size:10.5px;color:var(--dim);margin-top:6px;line-height:1.7">' +
+        '加密/解密都在本机完成（浏览器 WebCrypto），密码不会离开这台设备，也不会写进文件。</div>' +
+      '</div>' +
+      '<div style="display:flex;gap:8px;margin-bottom:8px">' +
+        '<button class="btn2" style="flex:1;padding:12px 0" onclick="exportJson()">导出明文</button>' +
+        '<button class="btn2" style="flex:1;padding:12px 0;color:var(--gold)" onclick="openEncExport()">导出加密备份</button>' +
+        '<button class="btn2" style="flex:1;padding:12px 0" onclick="document.getElementById(\'bkpFile\').click()">恢复备份</button>' +
+      '</div>' +
+      '<input type="file" id="bkpFile" accept=".json,.ydbk,application/json,text/plain" style="display:none" onchange="readBackupFile(this)">' +
+      '<div class="card" style="padding:12px 16px;margin-top:4px;font-size:10.5px;color:var(--dim);line-height:1.8">' +
+        '「恢复备份」支持明文 JSON 和加密备份（.ydbk），会<b style="color:var(--up);font-weight:var(--fw-strong)">覆盖本机现有数据</b>，' +
+        '操作前会先让你确认。想先留一份本机的，先点导出。</div>',
+    okTxt: '关闭',
+    onOk(){}
+  });
+}
+function openEncExport(){
+  closeForm();
+  openForm({
+    title: '导出加密备份',
+    body:
+      '<div class="card" style="padding:2px 16px">' +
+        '<div class="frow"><label>密码</label><input data-k="pw1" type="password" autocomplete="new-password" placeholder="至少 6 位"><span class="suf">想好</span></div>' +
+        '<div class="frow"><label>再输一次</label><input data-k="pw2" type="password" autocomplete="new-password" placeholder="确认"><span class="suf">记住</span></div>' +
+      '</div>' +
+      '<div class="card" style="margin-top:12px;padding:13px 16px;font-size:11px;color:var(--dim);line-height:1.85">' +
+        '用这个密码把整份账本加密成 .ydbk 文件（PBKDF2-SHA256 150,000 轮 → AES-256-GCM）。' +
+        '<b style="color:var(--gold);font-weight:var(--fw-strong)">密码不在文件里</b>：忘了就只能重记。' +
+        (hasSubtle() ? '' : '<br><b style="color:var(--up);font-weight:var(--fw-strong)">当前环境不支持 WebCrypto（需要 HTTPS 或 localhost），无法加密导出。</b>') +
+      '</div>',
+    okTxt: '导出',
+    onOk(v){
+      const p1 = (v.pw1 || ''), p2 = (v.pw2 || '');
+      if(p1.length < 6){ toast('密码至少 6 位'); return; }
+      if(p1 !== p2){ toast('两次输入的密码不一样'); return; }
+      encPack(p1).then(txt => {
+        downloadText('有底加密备份-' + TODAY_MK + '.ydbk', txt, 'application/json');
+        META.backupAt = Date.now(); saveNow(); renderAll();
+        toast('加密备份已导出 · 只有这个密码能恢复');
+      }).catch(err => toast(err && err.message === 'NO_CRYPTO' ? '当前环境不支持加密'
+        : '导出失败：' + ((err && err.message) || '未知错误')));
+    }
+  });
+}
+function readBackupFile(input){
+  const f = input && input.files && input.files[0];
+  if(!f) return;
+  const rd = new FileReader();
+  rd.onload = () => {
+    const txt = String(rd.result || '');
+    input.value = '';
+    let obj = null;
+    try{ obj = JSON.parse(txt); }catch(e){ toast('这个文件不是备份（读不出 JSON）'); return; }
+    if(obj && obj.fmt === 'youdi.enc.v1'){
+      openForm({
+        title: '加密备份 · 输入密码',
+        body:
+          '<div class="card" style="padding:2px 16px"><div class="frow"><label>密码</label>' +
+          '<input data-k="pw" type="password" autocomplete="off" placeholder="导出时设的密码"><span class="suf">解开</span></div></div>' +
+          '<div class="card" style="margin-top:12px;padding:13px 16px;font-size:11px;color:var(--dim);line-height:1.8">' +
+          '文件：' + qEsc(f.name) + '。密码只在这台设备上用来解密，不会上传。</div>',
+        okTxt: '解密',
+        onOk(v){
+          if(!(v.pw || '')){ toast('先输入密码'); return; }
+          decPack(txt, v.pw).then(plain => {
+            let o2 = null;
+            try{ o2 = JSON.parse(plain); }catch(e){ toast('解密后的内容不是备份'); return; }
+            confirmRestore(o2);
+          }).catch(err => toast((err && err.message) || '解密失败'));
+        }
+      });
+      return;
+    }
+    confirmRestore(obj);
+  };
+  rd.onerror = () => toast('读文件失败');
+  rd.readAsText(f, 'utf-8');
+}
+function confirmRestore(obj){
+  if(!obj || typeof obj !== 'object' || obj.v !== P_VER || !Array.isArray(obj.tx)){
+    toast('这不是 v' + P_VER + ' 的备份文件，或者文件不完整'); return;
+  }
+  const nb = obj.meta && obj.meta.backupAt ? new Date(obj.meta.backupAt).toLocaleString('zh-CN') : '—';
+  openAct([
+    {cls:'tip', label:
+      '<b style="display:block;font-size:13px">检测到备份</b>' +
+      '<span>' + obj.tx.length + ' 笔流水 · ' + (Array.isArray(obj.accts) ? obj.accts.length : 0) + ' 个账户 · ' +
+      (Array.isArray(obj.books) ? obj.books.length : 0) + ' 个账本 · ' + (Array.isArray(obj.inbox) ? obj.inbox.length : 0) + ' 笔收件箱<br>' +
+      '备份时间：' + nb + '。恢复会覆盖本机现在的数据，且不能撤销。</span>'},
+    {label: '<b style="color:var(--up)">覆盖本机 · 用这份备份恢复</b><span>现在这台设备上的数据会被替换</span>',
+      fn(){ doRestore(obj); }},
+    {label: '取消', cls: 'cancel'}
+  ]);
+}
+function doRestore(obj){
+  try{
+    localStorage.setItem(PKEY, JSON.stringify(obj));
+    toast('正在恢复…');
+    setTimeout(() => { location.hash = ''; location.reload(); }, 150);
+  }catch(e){ toast('恢复失败：这台设备存不下（存储空间不足？）'); }
+}
+
 /* 清空所有数据不可逆:第一下只上膛,第二下才响 */
 let resetArm = 0;
 function resetDemo(btn){
@@ -8468,7 +9300,7 @@ function openAbout(){
     body:
       '<div class="card" style="padding:16px">' +
         '<div style="font-size:15px">有底 · 资产管家</div>' +
-        '<div style="font-size:11px;color:var(--dim);margin-top:4px">vZC001.013 · 2026.11 · 测试版</div>' +
+        '<div style="font-size:11px;color:var(--dim);margin-top:4px">vZC001.014 · 2026.12 · 测试版 · 净支出 / 收件箱 / 加密备份</div>' +
         '<div style="font-size:12px;color:var(--muted);margin-top:10px;line-height:1.8">' +
           '钱花在哪、东西值多少、下个月还不还得上 —— 心里有底。</div>' +
       '</div>' +
@@ -8488,7 +9320,7 @@ function openAbout(){
       '<div style="font-size:11px;color:var(--dim);padding:12px 4px 0;line-height:1.8">' +
         '本应用没有任何网络请求:所有数字由本地这一份数据算出来,' +
         '刷新、关页面、明天再开,都是同一份账。</div>',
-    onOk(){ toast('有底 vZC001.013'); }
+    onOk(){ toast('有底 vZC001.014'); }
   });
   const ok = document.querySelector('#formSheet .form-top .ok');
   if(ok) ok.textContent = '知道了';
@@ -8632,6 +9464,8 @@ else if(h0 === 'bkdel'){ openBooks(); askDelBook('jp'); }
 else if(h0 === 'bkarch'){ openBooks(); archiveBook('biz'); bkArchOpen = true; bkEdit = true; renderBooks();
   setTimeout(()=>{ document.getElementById('books').scrollTop = 3000; }, 80); }
 else if(h0 === 'bookhint'){ openBooks(); bkHint(); }
+else if(h0 === 'inbox'){ openInbox(); }
+else if(h0 === 'data'){ go('profile'); openData(); }
 else if(h0 === 'about'){ go('profile'); openAbout(); }
 else if(h0 === 'remind'){ go('profile'); openRemind(); }
 else if(h0 === 'crypt'){ go('profile'); openCrypt(); }
