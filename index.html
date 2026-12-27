@@ -335,6 +335,24 @@ main{position:absolute;inset:0}
 
 /* 预算 */
 #budget .brow{padding:11px 0;border-bottom:1px solid var(--line)}
+/* [vZC001.013] 每月预计支出 / 收入测算 */
+.pe-head{display:flex;justify-content:space-between;align-items:center}
+.pe-set{font-size:12px;color:var(--gold);cursor:pointer}
+.pe-big{display:flex;align-items:baseline;gap:8px;margin-top:6px;flex-wrap:wrap}
+.pe-num{font-size:24px;font-weight:500;font-variant-numeric:tabular-nums}
+.pe-tag{font-size:10px;color:var(--gold);border:1px solid rgba(240,194,78,.3);border-radius:999px;padding:1px 7px}
+.pe-rows{margin-top:8px}
+.pe-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:12px}
+.pe-row:last-child{border-bottom:none}
+.pe-row .k{color:var(--muted);flex:0 0 auto}
+.pe-row .k em{font-style:normal;color:var(--dim);font-size:10px;margin-left:4px}
+.pe-row .v{font-weight:500;font-variant-numeric:tabular-nums;text-align:right}
+.pe-base{margin-top:4px;padding-top:10px;border-top:1px solid var(--line)}
+.pe-base .top{display:flex;justify-content:space-between;align-items:center;font-size:12px}
+.pe-base .top b{font-size:16px;font-weight:500;color:var(--gold);font-variant-numeric:tabular-nums}
+.pe-note{font-size:11px;color:var(--dim);line-height:1.75;margin-top:6px}
+.pe-link{color:var(--gold);cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.pe-in{width:100%;flex:1}
 #budget .brow:last-child{border-bottom:none;padding-bottom:2px}
 #budget .brow .bt{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
 #budget .brow .bt b{color:var(--text);font-weight:500;font-variant-numeric:tabular-nums}
@@ -985,6 +1003,15 @@ mark{background:rgba(240,194,78,.22);color:var(--gold);border-radius:2px;padding
           <div class="mini" id="monthMini"><span>还剩 5 天</span><b>日均可用 ¥343</b></div>
         </div>
 
+        <div class="card" id="homePlanCard" style="margin-top:10px;display:none;cursor:pointer" onclick="go('budget')">
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px">
+            <span style="color:var(--muted)">保底收入 <b id="homePlanNeed" style="color:var(--text);font-weight:500;font-variant-numeric:tabular-nums"></b></span>
+            <span id="homePlanState" style="font-size:11px;font-weight:500"></span>
+          </div>
+          <div class="bar"><i id="homePlanBar" style="width:0%;background:var(--down)"></i></div>
+          <div class="mini" id="homePlanMini"></div>
+        </div>
+
         <div class="sec-title"><h2>记一笔</h2><span>长按语音</span></div>
         <div class="quick">
           <div class="q" onclick="openSheet('早餐')"><div class="e">🥐</div><div class="n">早餐</div></div>
@@ -1383,6 +1410,7 @@ mark{background:rgba(240,194,78,.22);color:var(--gold);border-radius:2px;padding
           <div class="rowline" onclick="openSearch()" style="cursor:pointer"><div class="ic">🔍</div><div class="mid"><div class="n">搜索流水</div><div class="s" id="profSearch">跨月搜商户 / 分类 / 金额，也能看合计</div></div><div class="v" style="font-size:12px;color:var(--gold)">›</div></div>
           <div class="rowline" onclick="openRecon()" style="cursor:pointer"><div class="ic">🧮</div><div class="mid"><div class="n">对账</div><div class="s">账面余额 vs 银行余额，差的每一分都说得清</div></div><div class="v" style="font-size:12px;color:var(--dim)">›</div></div>
           <div class="rowline" onclick="openPlans()" style="cursor:pointer"><div class="ic">📅</div><div class="mid"><div class="n">分期与账期</div><div class="s" id="profPlan">一笔购买拆成 N 笔支出 · 预算不被总价砸穿</div></div><div class="v" style="font-size:12px;color:var(--gold)">›</div></div>
+          <div class="rowline" onclick="openPlanExp()" style="cursor:pointer"><div class="ic">🧾</div><div class="mid"><div class="n">每月预计支出</div><div class="s" id="profPlanExp">未设置 · 设定后算保底收入与收入差额</div></div><div class="v" style="font-size:12px;color:var(--gold)">›</div></div>
           <div class="rowline" onclick="openRates()" style="cursor:pointer"><div class="ic">💱</div><div class="mid"><div class="n">汇率</div><div class="s">外币记账按当时汇率锁定，改表不动旧账</div></div><div class="v" style="font-size:12px;color:var(--dim)">›</div></div>
           <div class="rowline" onclick="openArchive()" style="cursor:pointer"><div class="ic">🗂</div><div class="mid"><div class="n">月度归档</div><div class="s">每月 1 号自动落一份 · 只留汇总，逐笔不入库</div></div><div class="v" style="font-size:12px;color:var(--dim)" id="archN">›</div></div>
           <div class="rowline" onclick="openYear()" style="cursor:pointer"><div class="ic">📊</div><div class="mid"><div class="n">年度报告</div><div class="s" id="profYear">10 个月连起来看 · 花了多少、剩下多少</div></div><div class="v" style="font-size:12px;color:var(--gold)">›</div></div>
@@ -1412,7 +1440,8 @@ mark{background:rgba(240,194,78,.22);color:var(--gold);border-radius:2px;padding
       </div>
       <div class="wrap">
         <div class="budnote" id="budBkNote" style="display:none"></div>
-        <div class="card" style="padding:18px">
+        <div class="card" id="planExpCard" style="padding:16px 18px"></div>
+        <div class="card" style="padding:18px;margin-top:10px">
           <div style="font-size:12px;color:var(--muted)">已花</div>
           <div style="font-size:28px;font-weight:500;margin-top:4px;font-variant-numeric:tabular-nums">¥<span id="budTotal">1,284</span><span style="font-size:13px;color:var(--dim);font-weight:400" id="budLimit"> / ¥3,000</span></div>
           <div class="bar" style="margin-top:12px"><i id="budBar" style="width:43%"></i></div>
@@ -1807,6 +1836,33 @@ function safeCat(c){
 }
 /* 预算：支出分类各占一行，额度均为 0 —— 分类名作为配置保留，金额仍是空的 */
 const BUDGET = {}; CAT_SRC.out.forEach(x => BUDGET[x.n] = x.b);
+
+/* [vZC001.013] 每月预计支出：独立于分类预算的月度总额，用来测算「当前收入差额」与「保底需要多少收入」。
+   def = 通用每月预计；by = 按月单独设置（覆盖通用）。默认全空，空账本不造假数据。 */
+let PLAN_EXP = { def: 0, by: {} };
+const planExpIsCustom = k => Object.prototype.hasOwnProperty.call(PLAN_EXP.by || {}, k);
+function planExpOf(k){
+  k = k || TODAY_MK;
+  let v;
+  if(planExpIsCustom(k)) v = +PLAN_EXP.by[k];
+  else v = +PLAN_EXP.def;
+  return (isFinite(v) && v > 0) ? r2(v) : 0;
+}
+/* 收入测算（固定「日常」账本口径，与预算页一致；转账不计入收支）：
+   diffReal = 当前收入差额（实际收入 − 实际支出）
+   diffPlan = 实际收入 − 预计支出（≥0 已覆盖，<0 还差）
+   need     = 保底还需补的收入（预计支出 − 实际收入，最低 0） */
+function incomeCheck(k){
+  k = k || TODAY_MK;
+  const exp = planExpOf(k);
+  const live = hasTx(k);
+  const income = live ? monthIncomeOf(k, 'main') : (ARCHIVE[k] ? (+ARCHIVE[k].income || 0) : 0);
+  const spent  = live ? monthTotalM(k, 'main')  : (ARCHIVE[k] ? (+ARCHIVE[k].spend  || 0) : 0);
+  const diffReal = r2(income - spent);
+  const diffPlan = exp > 0 ? r2(income - exp) : null;
+  const need = exp > 0 ? Math.max(0, r2(exp - income)) : 0;
+  return { exp, income, spent, diffReal, diffPlan, need };
+}
 
 /* ---------- 月份:整站的时间轴 ----------
    月份不是界面上的一个标签,它是账的单位。所以:
@@ -2514,6 +2570,8 @@ const baseSum = (k, bk) => baseOn(bk === undefined ? BK : bk)
   ? r2(Object.values(BASE_BY_MONTH[k] || {}).reduce((a, b) => a + b, 0)) : 0;
 const monthTotal  = (k = VIEW) => monthTotalM(k, BK);
 const monthIncome = (k = VIEW) => r2(inMonth(k).filter(t => t.type === 'in' && canSeeTx(t) && inBk(t)).reduce((a, b) => a + b.amt, 0));
+/* 按指定账本取收入（收入测算固定看日常账本，不随 BK 切换） */
+const monthIncomeOf = (k, bk) => r2(flowOf(k, bk).filter(t => t.type === 'in').reduce((a, t) => a + t.amt, 0));
 const daySum      = (d, k) => r2(flowOf(k || VIEW).filter(t => t.d === d && (t.type === 'out' || !t.type))
                                   .reduce((a, b) => a + b.amt, 0));
 
@@ -2825,6 +2883,34 @@ function renderHome(){
     else if(spent > limit) mn.innerHTML = '<span>已超 ¥' + money(r2(spent - limit)) + '</span><b>这个本自己扛，不占日常</b>';
     else mn.innerHTML = '<span>还剩 ' + left + ' 天</span><b>日均可用 ¥' +
       Math.max(0, Math.round((limit - spent) / Math.max(1, left))).toLocaleString('zh-CN') + '</b>';
+  }
+  /* [vZC001.013] 首页保底收入 / 收入差额摘要：只在日常账本且已设预计支出时出现 */
+  const hpc = document.getElementById('homePlanCard');
+  if(hpc){
+    const pe = planExpOf(TODAY_MK);
+    const showPe = BK === 'main' && pe > 0;
+    hpc.style.display = showPe ? '' : 'none';
+    if(showPe){
+      const c = incomeCheck(TODAY_MK);
+      const ok = c.diffPlan >= 0;
+      const hn = document.getElementById('homePlanNeed');
+      if(hn) hn.textContent = '¥' + money(c.exp);
+      const hs = document.getElementById('homePlanState');
+      if(hs){
+        hs.textContent = ok ? '已覆盖 +¥' + money(c.diffPlan) : '还差 ¥' + money(c.need);
+        hs.style.color = ok ? 'var(--down)' : 'var(--up)';
+      }
+      const hb = document.getElementById('homePlanBar');
+      if(hb) hb.style.width = Math.min(100, c.income / c.exp * 100).toFixed(0) + '%';
+      const hm = document.getElementById('homePlanMini');
+      if(hm) hm.innerHTML = '<span>已收 ¥' + money(c.income) + ' · 已花 ¥' + money(c.spent) + '</span>' +
+        '<b>收入差额 ' + (c.diffReal >= 0 ? '+' : '−') + '¥' + money(Math.abs(c.diffReal)) + '</b>';
+    }
+  }
+  const ppe = document.getElementById('profPlanExp');
+  if(ppe){
+    const e0 = planExpOf(TODAY_MK);
+    ppe.textContent = e0 > 0 ? '本月 ¥' + money(e0) + ' · 算保底收入与收入差额' : '未设置 · 设定后算保底收入与收入差额';
   }
   const pbk = document.getElementById('profBk');
   if(pbk) pbk.textContent = myBooks().map(b => b.n).join(' / ') + ' · 一笔只归一个本';
@@ -4247,7 +4333,134 @@ function toggleRoll(){
   toast(ROLL.on ? '已开启：上月正结余带到本月，只带一个月' : '已关闭：预算回到每月重置');
 }
 
+/* =====================================================================
+   [vZC001.013] 每月预计支出 · 收入差额 · 保底收入
+   —— 预计支出是「计划口径」的月度总额，独立于分类预算（分类预算管每一类花多少，
+      预计支出管这个月总共要花多少、因此收入至少要有多少）。
+   —— 三个数都由 incomeCheck() 派生，页面只展示、不自己算：
+        · 当前收入差额 = 本月实际收入 − 本月实际支出
+        · 对照预计支出 = 本月实际收入 − 每月预计支出（负数 = 还差的收入）
+        · 保底需要收入 = 每月预计支出（收入到这条线才不动用存量）
+   ===================================================================== */
+function openPlanExp(){
+  const k = (VIEW && VIEW >= TODAY_MK) ? VIEW : TODAY_MK;
+  const custom = planExpIsCustom(k);
+  const chk = incomeCheck(k);
+  const budSum = r2(Object.values(BUDGET).reduce((a, x) => a + (+x || 0), 0));
+  openEdit({
+    title: '每月预计支出',
+    fields: [
+      {k:'def', label:'通用每月', value: PLAN_EXP.def > 0 ? PLAN_EXP.def : '', type:'num', unit:'元', ph:'留空或 0 为不设'},
+      {k:'now', label:'单月覆盖', value: custom ? PLAN_EXP.by[k] : '', type:'num', unit:'元', ph:mkShort(k) + ' 留空跟随通用'},
+      {k:'bud', label:'预算合计', value: budSum > 0 ? '¥' + money(budSum) : '还没给分类定额度', type:'read'},
+      {k:'need', label:'保底收入', value: chk.exp > 0 ? '¥' + money(chk.exp) : '设置后自动计算', type:'read'},
+      {k:'rule', label:'口径', value:'保底收入 = 预计支出', type:'read'}
+    ],
+    onSave(v){
+      const def = parseFloat(v.def);
+      PLAN_EXP.def = (isFinite(def) && def > 0) ? r2(def) : 0;
+      const now = parseFloat(v.now);
+      if(isFinite(now) && now > 0) PLAN_EXP.by[k] = r2(now);
+      else delete PLAN_EXP.by[k];
+      renderAll();
+      const e = planExpOf(k);
+      toast(e > 0 ? '已保存：' + mkShort(k) + '预计支出 ¥' + money(e) : '已清除预计支出设置');
+    },
+    delLabel: '清空全部预计支出',
+    onDelete(){
+      PLAN_EXP.def = 0; PLAN_EXP.by = {};
+      renderAll();
+      toast('已清空每月预计支出设置');
+    }
+  });
+}
+
+function planExpFromBudget(){
+  const sum = r2(Object.values(BUDGET).reduce((a, x) => a + (+x || 0), 0));
+  if(!(sum > 0)){ toast('分类预算合计还是 0，先给分类定额度'); return; }
+  PLAN_EXP.def = sum;
+  delete PLAN_EXP.by[TODAY_MK];
+  renderAll();
+  toast('已按分类预算合计带入：每月 ¥' + money(sum));
+}
+
+function renderPlanExpCard(){
+  const box = document.getElementById('planExpCard');
+  if(!box) return;
+  const k = VIEW, isNow = k === TODAY_MK, fut = isFutureM(k);
+  const c = incomeCheck(k);
+  const custom = planExpIsCustom(k);
+  const budSum = r2(Object.values(BUDGET).reduce((a, x) => a + (+x || 0), 0));
+  const head = '<div class="pe-head">' +
+    '<div style="font-size:12px;color:var(--muted)">每月预计支出</div>' +
+    '<div class="pe-set" onclick="openPlanExp()">' + (c.exp > 0 ? '设置 ›' : '去设置 ›') + '</div></div>';
+
+  if(c.exp <= 0){
+    box.innerHTML = head +
+      '<div class="pe-big"><div class="pe-num" style="color:var(--dim)">还没设置</div></div>' +
+      '<div class="pe-note">设一个每月预计支出，这里就会自动算出：当前收入差额、保底需要多少收入、本月还差多少。</div>' +
+      (budSum > 0
+        ? '<div class="rollrow" style="margin-top:12px;padding:10px 12px;cursor:pointer" onclick="planExpFromBudget()">' +
+            '<div style="flex:1"><div class="rn">按分类预算合计带入</div><div class="rs">分类预算已填 ¥' + money(budSum) + '</div></div>' +
+            '<div class="v" style="font-size:12px;color:var(--gold)">带入 ›</div></div>'
+        : '');
+    return;
+  }
+
+  const tag = custom ? mkShort(k) + '单独设置' : '通用每月';
+  const realCls = c.diffReal >= 0 ? 'var(--down)' : 'var(--up)';
+  const realTxt = (c.diffReal >= 0 ? '+' : '−') + '¥' + money(Math.abs(c.diffReal));
+  const coverTxt = c.diffPlan >= 0 ? '已覆盖，多 ¥' + money(c.diffPlan) : '还差 ¥' + money(Math.abs(c.diffPlan));
+  const coverCls = c.diffPlan >= 0 ? 'var(--down)' : 'var(--up)';
+
+  let body = '';
+  if(fut){
+    body = '<div class="pe-rows"><div class="pe-row"><span class="k">保底需要收入</span><span class="v" style="color:var(--gold)">¥' + money(c.exp) + '</span></div></div>' +
+      '<div class="pe-note">' + mkShort(k) + '还没到。保底收入按计划是 ¥' + money(c.exp) + '，到月后这里会用实际收入对照。</div>';
+  } else {
+    const leftDays = Math.max(0, daysIn(k) - TODAY);
+    let needRow;
+    if(c.need > 0){
+      const tail = isNow && leftDays > 0
+        ? '剩 ' + leftDays + ' 天，日均需补 ¥' + money(Math.ceil(c.need / leftDays))
+        : (isNow ? '本月只剩今天' : '当月已结束');
+      needRow = '<div class="pe-row"><span class="k">还差多少收入<em>' + tail + '</em></span>' +
+        '<span class="v" style="color:var(--up)">¥' + money(c.need) + '</span></div>';
+    } else {
+      needRow = '<div class="pe-row"><span class="k">还差多少收入</span>' +
+        '<span class="v" style="color:var(--down)">已够保底，多 ¥' + money(r2(c.income - c.exp)) + '</span></div>';
+    }
+    const overSpend = c.spent > c.exp
+      ? '<div class="pe-note" style="color:var(--up)">实际支出已比预计多 ¥' + money(r2(c.spent - c.exp)) + '，要么补收入，要么压支出。</div>'
+      : '';
+    body =
+      '<div class="pe-rows">' +
+        '<div class="pe-row"><span class="k">本月实际收入</span><span class="v">¥' + money(c.income) + '</span></div>' +
+        '<div class="pe-row"><span class="k">本月实际支出</span><span class="v">¥' + money(c.spent) + '</span></div>' +
+        '<div class="pe-row"><span class="k">当前收入差额<em>收入−支出</em></span><span class="v" style="color:' + realCls + '">' + realTxt + '</span></div>' +
+        '<div class="pe-row"><span class="k">对照预计支出</span><span class="v" style="color:' + coverCls + '">' + coverTxt + '</span></div>' +
+        needRow +
+      '</div>' +
+      overSpend +
+      '<div class="pe-base">' +
+        '<div class="top"><span style="color:var(--muted)">保底需要收入</span><b>¥' + money(c.exp) + '</b></div>' +
+        '<div class="pe-note">保底收入 = 每月预计支出：收入至少到这个数，当月才不用动用存量。' +
+          (c.need > 0 && isNow ? '当前还差 <b style="color:var(--up);font-weight:500">¥' + money(c.need) + '</b>。' : '') +
+          '口径固定为日常账本，转账不计入收支。</div>' +
+      '</div>';
+  }
+
+  box.innerHTML = head +
+    '<div class="pe-big"><div class="pe-num">¥' + money(c.exp) + '</div>' +
+      '<span class="pe-tag">' + tag + '</span>' +
+      (!custom && budSum > 0 && PLAN_EXP.def !== budSum
+        ? '<span class="pe-link" style="font-size:11px" onclick="planExpFromBudget()">按分类预算 ¥' + money(budSum) + ' 带入</span>'
+        : '') +
+    '</div>' + body;
+}
+
 function renderBudget(){
+  renderPlanExpCard();
   const k = VIEW, isNow = k === TODAY_MK;
   const bud = budgetOf(k);
 
@@ -4313,7 +4526,14 @@ function renderBudget(){
   const card = rt ? rt.parentNode : null;
   if(rt && rx && card){
     if(isNow){
-      if(spendPct <= timePct){
+      if(!limit){
+        /* 没设分类预算就不谈「省下/超支」：没有额度可比，硬算会得出「省下 ¥-1,200」这种假话 */
+        rt.textContent = '还没设分类预算，节奏无从对比';
+        rx.textContent = '本月已花 ¥' + money(spent) + '。想按分类限额，去下面给分类定额度；想算保底收入，看上面的每月预计支出。';
+        card.style.background = 'var(--surface)';
+        card.style.borderColor = 'var(--line)';
+        rt.style.color = 'var(--muted)';
+      } else if(spendPct <= timePct){
         rt.textContent = '按现在的节奏，这个月能省下 ¥' + money(limit - spent);
         rx.textContent = '本月已过 ' + timePct + '%，支出只走了 ' + spendPct + '%。比时间进度慢 ' + (timePct - spendPct) + ' 个百分点。';
         card.style.background = 'linear-gradient(180deg,rgba(52,192,138,.08),transparent)';
@@ -7531,7 +7751,8 @@ function pSnap(){
     arch:ARCHIVE, bhist:BUDGET_HIST, base:BASE_BY_MONTH, bud:BUDGET,
     learned:LEARNED, evs:EVS, done:DONE, edits:EDITS, audit:AUDIT, hist:Q_HIST,
     remind:REMIND, crypt:CRYPT, roll:ROLL, extra:CAT_EXTRA,
-    catSrc:CAT_SRC, archMix:ARCH_MIX, maintCats:MAINT_CATS, members:MEMBERS, vis:VIS };
+    catSrc:CAT_SRC, archMix:ARCH_MIX, maintCats:MAINT_CATS, members:MEMBERS, vis:VIS,
+    planExp:PLAN_EXP };
 }
 function pJson(){ try{ return JSON.stringify(pSnap()); }catch(e){ return ''; } }
 function saveNow(){
@@ -7572,6 +7793,22 @@ function loadState(){
     /* [vZC001.013] 成员与权限持久化：老快照无这两字段时保持当前空态，不清空 */
     if(s.members) pArr(MEMBERS, s.members);
     if(s.vis) pObj(VIS, s.vis);
+    /* [vZC001.013] 刷新后重建「有明细月份」集合；否则已记账月份会被当成无明细，
+       预算页 / 收入测算会把实际收支算成 0 */
+    LIVE_MONTHS.clear();
+    TX.forEach(t => { if(t && t.ym) LIVE_MONTHS.add(t.ym); });
+    /* [vZC001.013] 每月预计支出持久化；旧快照没有该字段时保持空设置 */
+    if(s.planExp && typeof s.planExp === 'object'){
+      const pd = +s.planExp.def;
+      PLAN_EXP.def = (isFinite(pd) && pd > 0) ? Math.round(pd * 100) / 100 : 0;
+      PLAN_EXP.by = {};
+      if(s.planExp.by && typeof s.planExp.by === 'object'){
+        Object.keys(s.planExp.by).forEach(k => {
+          const v = +s.planExp.by[k];
+          if(isFinite(v) && v > 0) PLAN_EXP.by[k] = Math.round(v * 100) / 100;
+        });
+      }
+    }
     pAt = s.at || 0;
     return true;
   }catch(e){ return false; }
