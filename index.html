@@ -31,7 +31,7 @@
   --track:rgba(var(--line-rgb),.08); --bar-muted:#1e2f4d; --seg-on:rgba(var(--line-rgb),.14); --btn-off:#1b2a44; --sw-knob:#ffffff;
   --r-card:24px; --r-md:16px; --r-sm:12px; --r-xs:10px; --r-pill:999px; --r-sheet:28px;
   --font-sans:'Inter',ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;
-  --fw-light:400; --fw-normal:400; --fw-strong:500; --icon-sw:1.75;
+  --fw-light:400; --fw-normal:400; --fw-strong:500; --icon-sw:1.75; --icon-cap:round; --icon-join:round;
 }
 *{box-sizing:border-box;-webkit-font-smoothing:antialiased}
 html,body{margin:0;height:100%;overflow:hidden}
@@ -58,7 +58,7 @@ main{position:absolute;inset:0}
 .hd{display:flex;align-items:center;justify-content:space-between;padding:10px 18px 14px}
 .hd h1{font-size:23px;font-weight:var(--fw-strong);margin:0;letter-spacing:.01em}
 .hd .acts{display:flex;gap:14px;align-items:center;color:var(--muted)}
-.icon{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:var(--icon-sw,1.6);stroke-linecap:round;stroke-linejoin:round}
+.icon{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:var(--icon-sw,1.6);stroke-linecap:var(--icon-cap,round);stroke-linejoin:var(--icon-join,round)}
 
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);padding:16px}
 .card+.card{margin-top:10px}
@@ -1050,7 +1050,7 @@ body.theme-soft{
   --todo-text:#475569; --todo-strong:#b45309;
   --track:rgba(148,163,184,.20); --bar-muted:#dbe3ee; --seg-on:#ffffff; --btn-off:#e2e8f0; --sw-knob:#ffffff;
   --r-card:24px; --r-md:16px; --r-sm:12px; --r-xs:10px; --r-pill:999px; --r-sheet:28px;
-  --fw-light:400; --fw-normal:400; --fw-strong:600; --icon-sw:1.8;
+  --fw-light:400; --fw-normal:400; --fw-strong:600; --icon-sw:1.8; --icon-cap:round; --icon-join:round;
   background:#f1f5f9; color:var(--text);
 }
 body.theme-soft .card,body.theme-soft .q,body.theme-soft .it,body.theme-soft .stat2,body.theme-soft .mem,
@@ -1087,7 +1087,7 @@ body.theme-memphis{
   --todo-text:#000000; --todo-strong:#000000;
   --track:rgba(0,0,0,.10); --bar-muted:#fde9b4; --seg-on:#feca57; --btn-off:#e6dcc2; --sw-knob:#ffffff;
   --r-card:0px; --r-md:0px; --r-sm:0px; --r-xs:0px; --r-pill:0px; --r-sheet:0px;
-  --fw-light:700; --fw-normal:700; --fw-strong:900; --icon-sw:2.4;
+  --fw-light:700; --fw-normal:700; --fw-strong:900; --icon-sw:2.4; --icon-cap:square; --icon-join:miter;
   background:#fdf6e3; color:#000000;
 }
 body.theme-memphis .icon,body.theme-memphis .tabbar button .icon{stroke-linecap:square;stroke-linejoin:miter}
@@ -1180,7 +1180,7 @@ body.theme-korean{
   --todo-text:#3d4a5c; --todo-strong:#8a5a5a;
   --track:rgba(61,74,92,.08); --bar-muted:#e9e3d8; --seg-on:#ffffff; --btn-off:#e8e2d8; --sw-knob:#ffffff;
   --r-card:24px; --r-md:16px; --r-sm:14px; --r-xs:10px; --r-pill:999px; --r-sheet:28px;
-  --fw-light:300; --fw-normal:400; --fw-strong:500; --icon-sw:1.55;
+  --fw-light:300; --fw-normal:400; --fw-strong:500; --icon-sw:1.55; --icon-cap:round; --icon-join:round;
   background:#faf9f7; color:var(--text);
 }
 body.theme-korean .card,body.theme-korean .q,body.theme-korean .it,body.theme-korean .stat2,
@@ -1217,7 +1217,7 @@ body.theme-cute{
   --todo-text:#57534e; --todo-strong:#db2777;
   --track:rgba(87,83,78,.10); --bar-muted:#fde8d4; --seg-on:#ffffff; --btn-off:#f5e6d8; --sw-knob:#ffffff;
   --r-card:24px; --r-md:999px; --r-sm:16px; --r-xs:12px; --r-pill:999px; --r-sheet:32px;
-  --fw-light:400; --fw-normal:500; --fw-strong:700; --icon-sw:2.15;
+  --fw-light:400; --fw-normal:500; --fw-strong:700; --icon-sw:2.15; --icon-cap:round; --icon-join:round;
   background:#fff7ed; color:var(--text);
 }
 body.theme-cute .card,body.theme-cute .q,body.theme-cute .it,body.theme-cute .stat2,body.theme-cute .mem,
@@ -1257,7 +1257,7 @@ body.theme-night{
   --todo-text:#dfe4ec; --todo-strong:#e8a94f;
   --track:#1c2230; --bar-muted:#232b3b; --seg-on:#232b3b; --btn-off:#1a202c; --sw-knob:#e6e9f0;
   --r-card:20px; --r-md:14px; --r-sm:10px; --r-xs:9px; --r-pill:999px; --r-sheet:24px;
-  --fw-light:400; --fw-normal:400; --fw-strong:600; --icon-sw:1.75;
+  --fw-light:400; --fw-normal:400; --fw-strong:600; --icon-sw:1.75; --icon-cap:round; --icon-join:round;
   background:#0a0c10; color:var(--text);
 }
 body.theme-night .card,body.theme-night .q,body.theme-night .it,body.theme-night .stat2,body.theme-night .mem,
@@ -1315,6 +1315,43 @@ body.theme-memphis .edx{background:#fff4d6;border:2px solid #000;border-radius:0
 body.theme-cute .edx-add,body.theme-cute .edx-b,body.theme-cute .shop-mg,
 body.theme-cute .ibx-ops button,body.theme-cute .ibx-why{border-radius:999px}
 body.theme-cute .ibx-why{border-radius:14px}
+
+/* ================= [vZC001.015] 内联 SVG 图标（Lucide 风格）尺寸 ================= */
+.ico-i{display:inline-block;width:14px;height:14px;vertical-align:-2.5px;flex:none}
+.ic-18{width:22px;height:22px;display:flex;align-items:center;justify-content:center;flex:none}
+.ic-18 .icon{width:20px;height:20px}
+.av-me{width:52px;height:52px;border-radius:50%;background:var(--surface3);display:flex;align-items:center;justify-content:center;flex:none}
+.av-me .icon{width:24px;height:24px}
+.ic .icon{width:19px;height:19px}
+.q .e .icon{width:23px;height:23px}
+.tx .av .icon,.hit .av .icon{width:19px;height:19px}
+.it .e .icon{width:26px;height:26px}
+.hero .e .icon{width:46px;height:46px}
+.qempty .e .icon{width:28px;height:28px}
+.empty .ei .icon{width:32px;height:32px}
+.catgrid .cat .e .icon{width:20px;height:20px;margin:0 auto}
+.chip .icon{width:13px;height:13px;vertical-align:-2px;margin-right:2px}
+.bktag .icon{width:11px;height:11px;vertical-align:-1.5px;margin-right:1px}
+.ce .icon{width:18px;height:18px;vertical-align:-3.5px}
+.be .icon{width:19px;height:19px}
+.cl-ic .icon{width:14px;height:14px}
+.yr-rank .rc .icon{width:12px;height:12px;vertical-align:-2px}
+.mem .me .icon{width:24px;height:24px}
+.pend .pa .icon{width:16px;height:16px}
+.perm .pe .icon{width:16px;height:16px}
+.viewbar .vb-i .icon{width:14px;height:14px;vertical-align:-2px}
+.imp-src button .e .icon{width:22px;height:22px}
+.imp-drop .e .icon{width:28px;height:28px}
+.imp-row .ck .icon{width:12px;height:12px}
+.imp-hero .ring .icon{width:30px;height:30px}
+.close .icon,.clr .icon{width:15px;height:15px}
+.keys button .icon{width:20px;height:20px}
+.fab .icon{width:24px;height:24px}
+.fchips button .icon{width:14px;height:14px;vertical-align:-2px;margin-right:2px}
+.ico-grid button{padding:8px 0;display:flex;align-items:center;justify-content:center}
+.ico-grid button .icon{width:19px;height:19px;margin:0;vertical-align:0}
+.emoji-pick .fchips{grid-template-columns:repeat(6,1fr);gap:6px}
+body.theme-memphis .ico-i,body.theme-memphis .icon{stroke-linecap:square;stroke-linejoin:miter}
 </style>
 </head>
 <body>
@@ -1376,7 +1413,7 @@ body.theme-cute .ibx-why{border-radius:14px}
 
         <div class="card" id="backupCard" style="margin-top:10px;display:none;cursor:pointer" onclick="openData()">
           <div style="display:flex;align-items:center;gap:11px">
-            <div style="font-size:18px">🛡</div>
+            <div class="ic-18" data-ico="shield"></div>
             <div style="flex:1"><div style="font-size:13px" id="backupTitle">还没备份过</div>
               <div style="font-size:10.5px;color:var(--dim);margin-top:3px" id="backupSub">数据只在这台设备上</div></div>
             <div style="font-size:12px;color:var(--gold)">去备份 ›</div>
@@ -1385,7 +1422,7 @@ body.theme-cute .ibx-why{border-radius:14px}
 
         <div class="card" id="inboxCard" style="margin-top:10px;display:none;cursor:pointer;border-color:rgba(var(--amber-rgb),.32)" onclick="openInbox()">
           <div style="display:flex;align-items:center;gap:11px">
-            <div style="font-size:18px">📥</div>
+            <div class="ic-18" data-ico="inbox"></div>
             <div style="flex:1"><div style="font-size:13px" id="inboxTitle">收件箱</div>
               <div style="font-size:10.5px;color:var(--dim);margin-top:3px">存疑流水先放这儿，确认后才入账、才动余额</div></div>
             <div style="font-size:12px;color:var(--amber)">去确认 ›</div>
@@ -1394,11 +1431,11 @@ body.theme-cute .ibx-why{border-radius:14px}
 
         <div class="sec-title"><h2>记一笔</h2><span>长按语音</span></div>
         <div class="quick">
-          <div class="q" onclick="openSheet('早餐')"><div class="e">🥐</div><div class="n">早餐</div></div>
-          <div class="q" onclick="openSheet('通勤')"><div class="e">🚌</div><div class="n">通勤</div></div>
-          <div class="q" onclick="openSheet('咖啡')"><div class="e">☕️</div><div class="n">咖啡</div></div>
-          <div class="q" onclick="openSheet('停车')"><div class="e">🅿️</div><div class="n">停车</div></div>
-          <div class="q" onclick="openSheet('')" style="border-color:rgba(var(--gold-rgb),.3)"><div class="e" style="color:var(--gold)">＋</div><div class="n" style="color:var(--gold)">更多</div></div>
+          <div class="q" onclick="openSheet('早餐')"><div class="e" data-ico="sunrise"></div><div class="n">早餐</div></div>
+          <div class="q" onclick="openSheet('通勤')"><div class="e" data-ico="bus"></div><div class="n">通勤</div></div>
+          <div class="q" onclick="openSheet('咖啡')"><div class="e" data-ico="coffee"></div><div class="n">咖啡</div></div>
+          <div class="q" onclick="openSheet('停车')"><div class="e" data-ico="parking"></div><div class="n">停车</div></div>
+          <div class="q" onclick="openSheet('')" style="border-color:rgba(var(--gold-rgb),.3)"><div class="e" style="color:var(--gold)" data-ico="plus"></div><div class="n" style="color:var(--gold)">更多</div></div>
         </div>
 
         <div class="sec-title"><h2>已付未用</h2><span style="cursor:pointer" onclick="go('accounts')">5 张卡券 ›</span></div>
@@ -1523,7 +1560,7 @@ body.theme-cute .ibx-why{border-radius:14px}
         <div class="sec-title"><h2>对账</h2><span id="rcCount">每月一次就够</span></div>
         <div class="card">
           <div class="rowline" onclick="openRecon()" style="cursor:pointer">
-            <div class="ic">🧮</div>
+            <div class="ic" data-ico="calculator"></div>
             <div class="mid"><div class="n">核对余额</div><div class="s" id="rcSub">账面 vs 银行 App，差在哪</div></div>
             <div class="v" style="font-size:12px;color:var(--gold)">去核</div></div>
         </div>
@@ -1531,11 +1568,11 @@ body.theme-cute .ibx-why{border-radius:14px}
         <div class="sec-title"><h2>分期</h2><span id="planCount">—</span></div>
         <div class="card">
           <div class="rowline" onclick="openPlans()" style="cursor:pointer">
-            <div class="ic">📅</div>
+            <div class="ic" data-ico="calendar"></div>
             <div class="mid"><div class="n">分期与账期</div><div class="s" id="planSub">一笔购买拆成 N 笔支出</div></div>
             <div class="v" style="font-size:12px;color:var(--gold)">›</div></div>
           <div class="rowline" onclick="openRates()" style="cursor:pointer">
-            <div class="ic">💱</div>
+            <div class="ic" data-ico="arrow-left-right"></div>
             <div class="mid"><div class="n">汇率</div><div class="s" id="rateSub">USD 7.18 · HKD 0.92 · JPY 0.0478 · EUR 7.78</div></div>
             <div class="v" style="font-size:12px;color:var(--gold)">›</div></div>
         </div>
@@ -1543,15 +1580,15 @@ body.theme-cute .ibx-why{border-radius:14px}
         <div class="sec-title"><h2>结算</h2><span>三件事都不进支出</span></div>
         <div class="card">
           <div class="rowline" onclick="openMove('cc')" style="cursor:pointer">
-            <div class="ic">💳</div>
+            <div class="ic" data-ico="credit-card"></div>
             <div class="mid"><div class="n">信用卡还款</div><div class="s">储蓄卡 → 信用卡 · 只减负债</div></div>
             <div class="v" style="font-size:12px;color:var(--gold)">去还</div></div>
           <div class="rowline" onclick="openMove('prepaid')" style="cursor:pointer">
-            <div class="ic">☕️</div>
+            <div class="ic" data-ico="coffee"></div>
             <div class="mid"><div class="n">储值卡充值</div><div class="s">左口袋 → 右口袋 · 不叫消费</div></div>
             <div class="v" style="font-size:12px;color:var(--gold)">去充</div></div>
           <div class="rowline" onclick="openMove('mortgage')" style="cursor:pointer">
-            <div class="ic">🏠</div>
+            <div class="ic" data-ico="house"></div>
             <div class="mid"><div class="n">房贷月供</div><div class="s">本金 + 利息 · 只有利息算支出</div></div>
             <div class="v" style="font-size:12px;color:var(--gold)">去还</div></div>
         </div>
@@ -1634,8 +1671,8 @@ body.theme-cute .ibx-why{border-radius:14px}
         <div class="sec-title"><h2>维护支出 · 按分类</h2><span id="maintCatSum">—</span></div>
         <div class="card" style="padding:14px 18px 6px">
           <div id="maintCatRank"></div>
-          <div onclick="addMaintCat()" style="text-align:center;padding:14px 0 10px;font-size:12px;color:var(--gold);cursor:pointer">
-            ＋ 自定义维护分类
+          <div onclick="addMaintCat()" data-ico-pre="plus" style="text-align:center;padding:14px 0 10px;font-size:12px;color:var(--gold);cursor:pointer">
+            自定义维护分类
           </div>
         </div>
         <div class="card" style="margin-top:10px;font-size:11px;color:var(--dim);line-height:1.75">
@@ -1692,7 +1729,7 @@ body.theme-cute .ibx-why{border-radius:14px}
       </div>
 
       <div class="hero" style="padding-bottom:10px">
-        <div class="e">🚙</div>
+        <div class="e" data-ico="car"></div>
         <h2>洗车年卡</h2>
         <div class="sub" style="margin-top:8px">成本 ¥500 · 2027.06.30 到期</div>
       </div>
@@ -1782,7 +1819,7 @@ body.theme-cute .ibx-why{border-radius:14px}
       <div class="hd"><h1>我的</h1></div>
       <div class="wrap">
         <div class="card" id="profCard" style="display:flex;align-items:center;gap:14px;cursor:pointer">
-          <div style="width:52px;height:52px;border-radius:50%;background:var(--surface3);display:flex;align-items:center;justify-content:center;font-size:22px">🐋</div>
+          <div class="av-me" data-ico="user"></div>
           <div><div id="profName" style="font-size:15px">阿 Joe</div><div id="profNote" style="font-size:11px;color:var(--dim);margin-top:3px">已记账 186 天 · 资产 12 项</div></div>
         </div>
         <div class="card" style="margin-top:10px">
@@ -1801,23 +1838,23 @@ body.theme-cute .ibx-why{border-radius:14px}
           <div style="font-size:10.5px;color:var(--dim);line-height:1.7;margin-top:9px">六种风格随时切换，选择会记在这台设备上。</div>
         </div>
         <div class="card" style="margin-top:10px">
-          <div class="rowline" onclick="openImport()" style="cursor:pointer"><div class="ic">📥</div><div class="mid"><div class="n">导入账单</div><div class="s">微信 / 支付宝 / 银行 CSV，自动归类去重</div></div><div class="v" style="font-size:12px;color:var(--gold)">›</div></div>
-          <div class="rowline" onclick="openInbox()" style="cursor:pointer"><div class="ic">📮</div><div class="mid"><div class="n">收件箱</div><div class="s" id="profInbox">空 · 存疑流水确认后才入账</div></div><div class="v" style="font-size:12px;color:var(--amber)">›</div></div>
-          <div class="rowline" onclick="openData()" style="cursor:pointer"><div class="ic">🛡</div><div class="mid"><div class="n">数据与隐私</div><div class="s" id="profData">还没备份过 · 本机存储说明 / 加密备份 / 恢复</div></div><div class="v" style="font-size:12px;color:var(--gold)">›</div></div>
-          <div class="rowline" onclick="openSearch()" style="cursor:pointer"><div class="ic">🔍</div><div class="mid"><div class="n">搜索流水</div><div class="s" id="profSearch">跨月搜商户 / 分类 / 金额，也能看合计</div></div><div class="v" style="font-size:12px;color:var(--gold)">›</div></div>
-          <div class="rowline" onclick="openRecon()" style="cursor:pointer"><div class="ic">🧮</div><div class="mid"><div class="n">对账</div><div class="s">账面余额 vs 银行余额，差的每一分都说得清</div></div><div class="v" style="font-size:12px;color:var(--dim)">›</div></div>
-          <div class="rowline" onclick="openPlans()" style="cursor:pointer"><div class="ic">📅</div><div class="mid"><div class="n">分期与账期</div><div class="s" id="profPlan">一笔购买拆成 N 笔支出 · 预算不被总价砸穿</div></div><div class="v" style="font-size:12px;color:var(--gold)">›</div></div>
-          <div class="rowline" onclick="openPlanExp()" style="cursor:pointer"><div class="ic">🧾</div><div class="mid"><div class="n">每月预计支出</div><div class="s" id="profPlanExp">未设置 · 设定后算保底收入与收入差额</div></div><div class="v" style="font-size:12px;color:var(--gold)">›</div></div>
-          <div class="rowline" onclick="openRates()" style="cursor:pointer"><div class="ic">💱</div><div class="mid"><div class="n">汇率</div><div class="s">外币记账按当时汇率锁定，改表不动旧账</div></div><div class="v" style="font-size:12px;color:var(--dim)">›</div></div>
-          <div class="rowline" onclick="openArchive()" style="cursor:pointer"><div class="ic">🗂</div><div class="mid"><div class="n">月度归档</div><div class="s">每月 1 号自动落一份 · 只留汇总，逐笔不入库</div></div><div class="v" style="font-size:12px;color:var(--dim)" id="archN">›</div></div>
-          <div class="rowline" onclick="openYear()" style="cursor:pointer"><div class="ic">📊</div><div class="mid"><div class="n">年度报告</div><div class="s" id="profYear">10 个月连起来看 · 花了多少、剩下多少</div></div><div class="v" style="font-size:12px;color:var(--gold)">›</div></div>
-          <div class="rowline" onclick="openRules()" style="cursor:pointer"><div class="ic">📐</div><div class="mid"><div class="n">数字口径</div><div class="s">净值、日均成本、转账怎么算</div></div><div class="v" style="font-size:12px;color:var(--dim)">›</div></div>
-          <div class="rowline" onclick="openCats()" style="cursor:pointer"><div class="ic">🗂</div><div class="mid"><div class="n">分类管理</div><div class="s" id="profCats">13 类支出 · 改名会连历史一起改</div></div><div class="v" style="font-size:12px;color:var(--gold)">›</div></div>
-          <div class="rowline" onclick="openRemind()" style="cursor:pointer"><div class="ic">🔔</div><div class="mid"><div class="n">提醒设置</div><div class="s" id="remindS">每天 08:00 一条汇总</div></div><div class="v" style="font-size:12px;color:var(--gold)" id="remindV">已开 ›</div></div>
-          <div class="rowline" onclick="openBooks()" style="cursor:pointer"><div class="ic">📚</div><div class="mid"><div class="n">账本</div><div class="s" id="profBk">日常 / 日本行 / 装修 / 公司报销 · 一笔只归一个本</div></div><div class="v" style="font-size:12px;color:var(--gold)">›</div></div>
-          <div class="rowline" onclick="openFamily()" style="cursor:pointer"><div class="ic">👨‍👩‍👧</div><div class="mid"><div class="n">家庭共享</div><div class="s" id="profFam">3 人 · 2 条改动等你确认</div></div><div class="v" style="font-size:12px;color:var(--gold)">›</div></div>
-          <div class="rowline" onclick="openCrypt()" style="cursor:pointer"><div class="ic">🔐</div><div class="mid"><div class="n">本地加密</div><div class="s" id="cryptS">数据不上云，只有这台设备能读</div></div><div class="v" style="font-size:12px;color:var(--gold)" id="cryptV">已开 ›</div></div>
-          <div class="rowline" onclick="openAbout()" style="cursor:pointer"><div class="ic">🐚</div><div class="mid"><div class="n">关于有底</div><div class="s" id="aboutS">vZC001.013 · 每天扫一眼就够了</div></div><div class="v" style="font-size:12px;color:var(--gold)">›</div></div>
+          <div class="rowline" onclick="openImport()" style="cursor:pointer"><div class="ic" data-ico="download"></div><div class="mid"><div class="n">导入账单</div><div class="s">微信 / 支付宝 / 银行 CSV，自动归类去重</div></div><div class="v" style="font-size:12px;color:var(--gold)">›</div></div>
+          <div class="rowline" onclick="openInbox()" style="cursor:pointer"><div class="ic" data-ico="inbox"></div><div class="mid"><div class="n">收件箱</div><div class="s" id="profInbox">空 · 存疑流水确认后才入账</div></div><div class="v" style="font-size:12px;color:var(--amber)">›</div></div>
+          <div class="rowline" onclick="openData()" style="cursor:pointer"><div class="ic" data-ico="shield"></div><div class="mid"><div class="n">数据与隐私</div><div class="s" id="profData">还没备份过 · 本机存储说明 / 加密备份 / 恢复</div></div><div class="v" style="font-size:12px;color:var(--gold)">›</div></div>
+          <div class="rowline" onclick="openSearch()" style="cursor:pointer"><div class="ic" data-ico="search"></div><div class="mid"><div class="n">搜索流水</div><div class="s" id="profSearch">跨月搜商户 / 分类 / 金额，也能看合计</div></div><div class="v" style="font-size:12px;color:var(--gold)">›</div></div>
+          <div class="rowline" onclick="openRecon()" style="cursor:pointer"><div class="ic" data-ico="calculator"></div><div class="mid"><div class="n">对账</div><div class="s">账面余额 vs 银行余额，差的每一分都说得清</div></div><div class="v" style="font-size:12px;color:var(--dim)">›</div></div>
+          <div class="rowline" onclick="openPlans()" style="cursor:pointer"><div class="ic" data-ico="calendar"></div><div class="mid"><div class="n">分期与账期</div><div class="s" id="profPlan">一笔购买拆成 N 笔支出 · 预算不被总价砸穿</div></div><div class="v" style="font-size:12px;color:var(--gold)">›</div></div>
+          <div class="rowline" onclick="openPlanExp()" style="cursor:pointer"><div class="ic" data-ico="receipt"></div><div class="mid"><div class="n">每月预计支出</div><div class="s" id="profPlanExp">未设置 · 设定后算保底收入与收入差额</div></div><div class="v" style="font-size:12px;color:var(--gold)">›</div></div>
+          <div class="rowline" onclick="openRates()" style="cursor:pointer"><div class="ic" data-ico="arrow-left-right"></div><div class="mid"><div class="n">汇率</div><div class="s">外币记账按当时汇率锁定，改表不动旧账</div></div><div class="v" style="font-size:12px;color:var(--dim)">›</div></div>
+          <div class="rowline" onclick="openArchive()" style="cursor:pointer"><div class="ic" data-ico="archive"></div><div class="mid"><div class="n">月度归档</div><div class="s">每月 1 号自动落一份 · 只留汇总，逐笔不入库</div></div><div class="v" style="font-size:12px;color:var(--dim)" id="archN">›</div></div>
+          <div class="rowline" onclick="openYear()" style="cursor:pointer"><div class="ic" data-ico="bar-chart"></div><div class="mid"><div class="n">年度报告</div><div class="s" id="profYear">10 个月连起来看 · 花了多少、剩下多少</div></div><div class="v" style="font-size:12px;color:var(--gold)">›</div></div>
+          <div class="rowline" onclick="openRules()" style="cursor:pointer"><div class="ic" data-ico="ruler"></div><div class="mid"><div class="n">数字口径</div><div class="s">净值、日均成本、转账怎么算</div></div><div class="v" style="font-size:12px;color:var(--dim)">›</div></div>
+          <div class="rowline" onclick="openCats()" style="cursor:pointer"><div class="ic" data-ico="layout-grid"></div><div class="mid"><div class="n">分类管理</div><div class="s" id="profCats">13 类支出 · 改名会连历史一起改</div></div><div class="v" style="font-size:12px;color:var(--gold)">›</div></div>
+          <div class="rowline" onclick="openRemind()" style="cursor:pointer"><div class="ic" data-ico="bell"></div><div class="mid"><div class="n">提醒设置</div><div class="s" id="remindS">每天 08:00 一条汇总</div></div><div class="v" style="font-size:12px;color:var(--gold)" id="remindV">已开 ›</div></div>
+          <div class="rowline" onclick="openBooks()" style="cursor:pointer"><div class="ic" data-ico="book-open"></div><div class="mid"><div class="n">账本</div><div class="s" id="profBk">日常 / 日本行 / 装修 / 公司报销 · 一笔只归一个本</div></div><div class="v" style="font-size:12px;color:var(--gold)">›</div></div>
+          <div class="rowline" onclick="openFamily()" style="cursor:pointer"><div class="ic" data-ico="users"></div><div class="mid"><div class="n">家庭共享</div><div class="s" id="profFam">3 人 · 2 条改动等你确认</div></div><div class="v" style="font-size:12px;color:var(--gold)">›</div></div>
+          <div class="rowline" onclick="openCrypt()" style="cursor:pointer"><div class="ic" data-ico="lock"></div><div class="mid"><div class="n">本地加密</div><div class="s" id="cryptS">数据不上云，只有这台设备能读</div></div><div class="v" style="font-size:12px;color:var(--gold)" id="cryptV">已开 ›</div></div>
+          <div class="rowline" onclick="openAbout()" style="cursor:pointer"><div class="ic" data-ico="info"></div><div class="mid"><div class="n">关于有底</div><div class="s" id="aboutS">vZC001.015 · 每天扫一眼就够了</div></div><div class="v" style="font-size:12px;color:var(--gold)">›</div></div>
         </div>
         <div style="height:44px"></div>
       </div>
@@ -1902,7 +1939,7 @@ body.theme-cute .ibx-why{border-radius:14px}
         <div class="sbox" id="sbox">
           <svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
           <input id="q" autocomplete="off" spellcheck="false" placeholder="搜商户、分类、账户，或直接输金额" oninput="doSearch()">
-          <button class="clr" onclick="clearSearch()">✕</button>
+          <button class="clr" onclick="clearSearch()" data-ico="x"></button>
         </div>
         <div class="chiprow" id="qScope">
           <button data-s="all" class="on" onclick="setQScope('all')">全部</button>
@@ -2014,7 +2051,7 @@ body.theme-cute .ibx-why{border-radius:14px}
         <div class="back" onclick="back()">
           <svg class="icon" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>
         </div>
-        <div id="yrTitle" onclick="switchYear()" style="font-size:12px;color:var(--muted);cursor:pointer">2026 年度报告 ⌄</div>
+        <div id="yrTitle" onclick="switchYear()" style="font-size:12px;color:var(--muted);cursor:pointer">2026 年度报告</div>
         <div class="opt" onclick="yearWhy()" style="width:auto;font-size:12px;color:var(--gold);cursor:pointer">口径</div>
       </div>
       <div class="wrap" style="padding-top:2px" id="yearBody"></div>
@@ -2041,7 +2078,7 @@ body.theme-cute .ibx-why{border-radius:14px}
       <svg class="icon" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>该退就退</button>
   </div>
 
-  <button class="fab" onclick="fabTap()">＋</button>
+  <button class="fab" onclick="fabTap()" data-ico="plus"></button>
 
   <nav class="tabbar">
     <button class="on" data-tab="home" onclick="go('home')">
@@ -2067,7 +2104,7 @@ body.theme-cute .ibx-why{border-radius:14px}
           <span data-k="in">收入</span>
           <span data-k="move">转账</span>
         </div>
-        <div class="close" onclick="closeSheet()">✕</div>
+        <div class="close" onclick="closeSheet()" data-ico="x"></div>
       </div>
       <div class="amount"><small id="curSym">¥</small><span id="amt">0</span><span class="curbtn" id="curBtn" onclick="cycleCur()">CNY</span></div>
       <div class="fxrow" id="fxRow" style="display:none">
@@ -2086,19 +2123,19 @@ body.theme-cute .ibx-why{border-radius:14px}
       </div>
       <div class="iprev" id="instPrev"></div>
       <div class="chips" id="chips">
-        <button class="chip on" data-c="餐饮">🍜 餐饮</button>
-        <button class="chip" data-c="交通">🚕 交通</button>
-        <button class="chip" data-c="购物">🛍 购物</button>
-        <button class="chip" data-c="居家">🏠 居家</button>
-        <button class="chip" data-c="娱乐">🎬 娱乐</button>
-        <button class="chip" data-c="医疗">💊 医疗</button>
-        <button class="chip" data-c="教育">📚 教育</button>
-        <button class="chip" data-c="人情">🎁 人情</button>
-        <button class="chip" data-c="旅行">✈️ 旅行</button>
-        <button class="chip" data-c="宠物">🐱 宠物</button>
-        <button class="chip" data-c="美容">💄 美容</button>
-        <button class="chip" data-c="通讯">📱 通讯</button>
-        <button class="chip" data-c="其他">🧾 其他</button>
+        <button class="chip on" data-c="餐饮" data-ico-pre="utensils">餐饮</button>
+        <button class="chip" data-c="交通" data-ico-pre="car">交通</button>
+        <button class="chip" data-c="购物" data-ico-pre="shopping-bag">购物</button>
+        <button class="chip" data-c="居家" data-ico-pre="house">居家</button>
+        <button class="chip" data-c="娱乐" data-ico-pre="film">娱乐</button>
+        <button class="chip" data-c="医疗" data-ico-pre="pill">医疗</button>
+        <button class="chip" data-c="教育" data-ico-pre="book">教育</button>
+        <button class="chip" data-c="人情" data-ico-pre="gift">人情</button>
+        <button class="chip" data-c="旅行" data-ico-pre="plane">旅行</button>
+        <button class="chip" data-c="宠物" data-ico-pre="cat">宠物</button>
+        <button class="chip" data-c="美容" data-ico-pre="sparkles">美容</button>
+        <button class="chip" data-c="通讯" data-ico-pre="smartphone">通讯</button>
+        <button class="chip" data-c="其他" data-ico-pre="receipt">其他</button>
       </div>
       <div class="acct">账本
         <select id="sheetBk" class="pill" style="appearance:none;outline:none;cursor:pointer"></select>
@@ -2114,7 +2151,7 @@ body.theme-cute .ibx-why{border-radius:14px}
         <button onclick="key('7')">7</button><button onclick="key('8')">8</button><button onclick="key('9')">9</button>
         <button onclick="key('4')">4</button><button onclick="key('5')">5</button><button onclick="key('6')">6</button>
         <button onclick="key('1')">1</button><button onclick="key('2')">2</button><button onclick="key('3')">3</button>
-        <button onclick="key('.')">.</button><button onclick="key('0')">0</button><button onclick="key('del')">⌫</button>
+        <button onclick="key('.')">.</button><button onclick="key('0')">0</button><button onclick="key('del')" data-ico="delete"></button>
       </div>
       <button class="save" onclick="saveEntry()">保存</button>
     </div>
@@ -2127,7 +2164,7 @@ body.theme-cute .ibx-why{border-radius:14px}
       <div class="grab"></div>
       <div class="sheet-top">
         <b style="color:var(--text);font-weight:500;font-size:13px">改分类</b>
-        <div class="close" onclick="closeCat()">✕</div>
+        <div class="close" onclick="closeCat()" data-ico="x"></div>
       </div>
       <div class="catgrid" id="catGrid"></div>
       <div class="acct">改分类会同步调整预算 <span style="margin-left:auto;color:var(--dim)">不计入收支的项除外</span></div>
@@ -2142,7 +2179,7 @@ body.theme-cute .ibx-why{border-radius:14px}
       <div class="grab"></div>
       <div class="sheet-top">
         <b id="editTitle" style="color:var(--text);font-weight:500;font-size:13px">编辑</b>
-        <div class="close" onclick="closeEdit()">✕</div>
+        <div class="close" onclick="closeEdit()" data-ico="x"></div>
       </div>
       <div id="editBody"></div>
       <button class="save" onclick="saveEdit()">保存</button>
@@ -2172,7 +2209,7 @@ body.theme-cute .ibx-why{border-radius:14px}
       <div class="grab"></div>
       <div class="sheet-top">
         <b style="color:var(--text);font-weight:500;font-size:13px" id="shareTitle">分享图</b>
-        <div class="close" onclick="closeShare()">✕</div>
+        <div class="close" onclick="closeShare()" data-ico="x"></div>
       </div>
       <canvas id="shareCv" width="1080" height="1440"></canvas>
       <div style="display:flex;gap:10px;margin-top:12px">
@@ -2226,27 +2263,57 @@ function tv(n, f){
    —— 首页「最近流水」、流水页按日分组、预算页分类合计,全部由 TX 派生。
       任何一处改动都走 renderAll(),不存在「改了一处另一处没变」。
    ===================================================================== */
+
+/* =====================================================================
+   [vZC001.015] 内联 SVG 图标库（Lucide 风格）
+   —— 全站不再用 emoji 当图标：统一 ico(key)，24×24 网格、currentColor 描边，
+      线宽 / 线端由主题变量 --icon-sw / --icon-cap / --icon-join 控制；
+      旧快照里存的 emoji 图标由 normIco() 自动映射，不用手动迁移。
+   ===================================================================== */
+const ICO_D = {"plus":"<path d=\"M12 5v14M5 12h14\"/>","x":"<path d=\"M6 6l12 12M18 6L6 18\"/>","check":"<path d=\"M20 7L9 18l-5-5\"/>","chevron-down":"<path d=\"M6 9l6 6 6-6\"/>","chevron-up":"<path d=\"M6 15l6-6 6 6\"/>","arrow-up":"<path d=\"M12 19V5M6 11l6-6 6 6\"/>","arrow-down":"<path d=\"M12 5v14M6 13l6 6 6-6\"/>","arrow-left-right":"<path d=\"M8 3L4 7l4 4\"/><path d=\"M4 7h16\"/><path d=\"M16 21l4-4-4-4\"/><path d=\"M20 17H4\"/>","repeat":"<path d=\"M17 2l4 4-4 4\"/><path d=\"M3 11V9a4 4 0 014-4h14\"/><path d=\"M7 22l-4-4 4-4\"/><path d=\"M21 13v2a4 4 0 01-4 4H3\"/>","search":"<circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"M20 20l-3.5-3.5\"/>","delete":"<path d=\"M20 5H9l-7 7 7 7h11a2 2 0 002-2V7a2 2 0 00-2-2z\"/><path d=\"M18 9l-6 6M12 9l6 6\"/>","shield":"<path d=\"M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z\"/>","lock":"<rect x=\"4\" y=\"11\" width=\"16\" height=\"10\" rx=\"2\"/><path d=\"M8 11V7a4 4 0 018 0v4\"/><path d=\"M12 15v2\"/>","bell":"<path d=\"M18 8a6 6 0 00-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9\"/><path d=\"M10 21a2 2 0 004 0\"/>","calculator":"<rect x=\"5\" y=\"3\" width=\"14\" height=\"18\" rx=\"2\"/><path d=\"M8 7h8\"/><path d=\"M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01\"/>","calendar":"<rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M3 10h18M8 3v4M16 3v4\"/>","calendar-clock":"<path d=\"M21 11V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2h6\"/><path d=\"M3 10h18M8 3v4M16 3v4\"/><circle cx=\"17\" cy=\"17\" r=\"4\"/><path d=\"M17 15.2V17l1.3 1\"/>","trending-up":"<path d=\"M3 17l6-6 4 4 7-8\"/><path d=\"M14 7h6v6\"/>","bar-chart":"<path d=\"M4 20V10M10 20V4M16 20v-7M2 20h20\"/>","receipt":"<path d=\"M6 3h12v18l-3-2-3 2-3-2-3 2z\"/><path d=\"M9 8h6M9 12h6\"/>","archive":"<rect x=\"3\" y=\"4\" width=\"18\" height=\"4\" rx=\"1\"/><path d=\"M5 8v11a1 1 0 001 1h12a1 1 0 001-1V8\"/><path d=\"M10 12h4\"/>","layout-grid":"<rect x=\"4\" y=\"4\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"13\" y=\"4\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"4\" y=\"13\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"13\" y=\"13\" width=\"7\" height=\"7\" rx=\"1.5\"/>","ruler":"<path d=\"M3 16L16 3l5 5L8 21z\"/><path d=\"M7 12l2 2M10 9l2 2M13 6l2 2\"/>","book-open":"<path d=\"M12 6c-2-1.5-4.5-2-8-2v14c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2V4c-3.5 0-6 .5-8 2z\"/><path d=\"M12 6v14\"/>","users":"<path d=\"M16 20v-1.5a4 4 0 00-4-4H6a4 4 0 00-4 4V20\"/><circle cx=\"9\" cy=\"7\" r=\"3.5\"/><path d=\"M22 20v-1.5a4 4 0 00-3-3.85\"/><path d=\"M16 3.6a3.5 3.5 0 010 6.8\"/>","user":"<circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21c0-4.2 3.6-6 8-6s8 1.8 8 6\"/>","info":"<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 11v6M12 7.6v.6\"/>","link":"<path d=\"M10 13a5 5 0 007.5.5l2-2a5 5 0 00-7-7l-1 1\"/><path d=\"M14 11a5 5 0 00-7.5-.5l-2 2a5 5 0 007 7l1-1\"/>","undo-2":"<path d=\"M9 14L4 9l5-5\"/><path d=\"M4 9h10.5a5.5 5.5 0 010 11H11\"/>","inbox":"<path d=\"M22 12h-6l-2 3h-4l-2-3H2\"/><path d=\"M5.5 5.5L2 12v6a2 2 0 002 2h16a2 2 0 002-2v-6l-3.5-6.5A2 2 0 0016.7 4H7.3a2 2 0 00-1.8 1.5z\"/>","download":"<path d=\"M12 4v11M7 10l5 5 5-5M4 20h16\"/>","file-text":"<path d=\"M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z\"/><path d=\"M14 3v5h5M9 13h6M9 17h4\"/>","eye":"<path d=\"M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z\"/><circle cx=\"12\" cy=\"12\" r=\"2.6\"/>","triangle-alert":"<path d=\"M10.3 4.3L2.6 17a2 2 0 001.7 3h15.4a2 2 0 001.7-3L13.7 4.3a2 2 0 00-3.4 0z\"/><path d=\"M12 9v4M12 17v.01\"/>","lightbulb":"<path d=\"M9 18h6M10 21h4\"/><path d=\"M12 3a6 6 0 00-4 10.6c.7.7 1 1.5 1 2.4h6c0-.9.3-1.7 1-2.4A6 6 0 0012 3z\"/>","credit-card":"<rect x=\"2.5\" y=\"5\" width=\"19\" height=\"14\" rx=\"2.5\"/><path d=\"M2.5 10h19\"/><path d=\"M6 15h4\"/>","landmark":"<path d=\"M12 3L3 8h18z\"/><path d=\"M5 18v-7M10 18v-7M14 18v-7M19 18v-7\"/><path d=\"M3 21h18\"/>","ticket":"<path d=\"M3 7a2 2 0 012-2h14a2 2 0 012 2v3a2 2 0 000 4v3a2 2 0 01-2 2H5a2 2 0 01-2-2v-3a2 2 0 000-4z\"/><path d=\"M15 6v2M15 11v2M15 16v2\"/>","package":"<path d=\"M12 3l8 4.5v9L12 21l-8-4.5v-9z\"/><path d=\"M4 7.5l8 4.5 8-4.5M12 12v9M8 5.2l8 4.5\"/>","smile":"<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M8.5 14.5c1.8 2 5.2 2 7 0\"/><path d=\"M9 9.5h.01M15 9.5h.01\"/>","message-circle":"<path d=\"M21 11.5a8.5 8.5 0 01-8.5 8.5 8.6 8.6 0 01-3.8-.9L3 21l1.9-5.7A8.5 8.5 0 1121 11.5z\"/>","utensils":"<path d=\"M4 3v6a2 2 0 002 2h2a2 2 0 002-2V3M7 3v18\"/><path d=\"M19 15V3a4 4 0 00-4 4v5a2 2 0 002 2h2zm0 0v6\"/>","soup":"<path d=\"M3 11h18a9 9 0 01-18 0z\"/><path d=\"M8 21h8M9 7.5c0-1 .8-1.5.8-2.5M13.5 7.5c0-1 .8-1.5.8-2.5\"/>","coffee":"<path d=\"M4 9h12v6a5 5 0 01-5 5H9a5 5 0 01-5-5z\"/><path d=\"M16 10h1.5a2.5 2.5 0 010 5H16\"/><path d=\"M7 3.5c0 1 .8 1.2.8 2.5M11 3.5c0 1 .8 1.2.8 2.5\"/>","cake":"<path d=\"M20 21v-8a2 2 0 00-2-2H6a2 2 0 00-2 2v8\"/><path d=\"M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1\"/><path d=\"M2 21h20M7 8v3M12 8v3M17 8v3M7 5h.01M12 5h.01M17 5h.01\"/>","beer":"<path d=\"M5 8h11v11a2 2 0 01-2 2H7a2 2 0 01-2-2z\"/><path d=\"M16 10h2a2 2 0 012 2v2a2 2 0 01-2 2h-2\"/><path d=\"M8 5c0-1 1-1 1-2M12 5c0-1 1-1 1-2\"/>","apple":"<path d=\"M12 8c-1.5-1.5-5-1.5-6 2-1 3.5 1 10 4 10 1 0 1.5-.6 2-.6s1 .6 2 .6c3 0 5-6.5 4-10-1-3.5-4.5-3.5-6-2z\"/><path d=\"M12 8c0-2 1-3.5 3-4\"/>","egg":"<path d=\"M12 3c3 0 5.5 4 5.5 8.5S15 20 12 20s-5.5-4-5.5-8.5S9 3 12 3z\"/><circle cx=\"12\" cy=\"12\" r=\"2.4\"/>","cup":"<path d=\"M6 8h12l-1.2 11a2 2 0 01-2 1.8H9.2a2 2 0 01-2-1.8z\"/><path d=\"M5 8h14M12 3v5\"/>","sunrise":"<path d=\"M12 3v5M5.6 9.6L4.2 8.2M18.4 9.6l1.4-1.4M2 18h3M19 18h3M8 18a4 4 0 018 0M8 21h8\"/>","car":"<path d=\"M5 17h14v-5l-2-5H7l-2 5z\"/><path d=\"M5 12h14\"/><circle cx=\"7.5\" cy=\"17\" r=\"1.5\"/><circle cx=\"16.5\" cy=\"17\" r=\"1.5\"/>","bus":"<rect x=\"5\" y=\"3\" width=\"14\" height=\"15\" rx=\"2\"/><path d=\"M5 10h14M8 6h8M8 18v2.5M16 18v2.5\"/><path d=\"M8.5 14.5h.01M15.5 14.5h.01\"/>","train":"<rect x=\"5\" y=\"3\" width=\"14\" height=\"14\" rx=\"3\"/><path d=\"M5 10h14M9 7h6M9 17l-2 4M15 17l2 4\"/><path d=\"M9 13.5h.01M15 13.5h.01\"/>","plane":"<path d=\"M17.8 19.2L16 11l3.5-3.5a2.1 2.1 0 00-3-3L13 8 4.8 6.2a1 1 0 00-.9 1.7l5.8 3.6-2.6 2.6-2.2-.4a.8.8 0 00-.7 1.3l1.8 1.8 1.8 1.8a.8.8 0 001.3-.7l-.4-2.2 2.6-2.6 3.6 5.8a1 1 0 001.7-.9z\"/>","bike":"<circle cx=\"6\" cy=\"17\" r=\"3\"/><circle cx=\"18\" cy=\"17\" r=\"3\"/><path d=\"M6 17l4-8h4l4 8M10 9l4 8M9 5h4\"/>","fuel":"<path d=\"M4 21V5a2 2 0 012-2h6a2 2 0 012 2v16\"/><path d=\"M2 21h14M14 9h2a2 2 0 012 2v4a1.5 1.5 0 003 0V8l-3-3\"/>","parking":"<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M9.5 17V7.5h3.2a2.7 2.7 0 010 5.4H9.5\"/>","ship":"<path d=\"M3 15l1.8-5h14.4L21 15\"/><path d=\"M5 10V6h14v4M12 3v3\"/><path d=\"M2 19c2 1 4 1 5.5 0s3.5-1 5 0 3.5 1 5 0 2.5-1 4.5 0\"/>","shopping-bag":"<path d=\"M6 8h12l1 12a1 1 0 01-1 1H6a1 1 0 01-1-1z\"/><path d=\"M9 8V6a3 3 0 016 0v2\"/>","cart":"<circle cx=\"9\" cy=\"20\" r=\"1.4\"/><circle cx=\"18\" cy=\"20\" r=\"1.4\"/><path d=\"M2 3h3l2.4 12.2a1.5 1.5 0 001.5 1.2h9.6a1.5 1.5 0 001.5-1.2L21 7H6\"/>","shirt":"<path d=\"M16 2a4 4 0 01-8 0L3.6 3.5a2 2 0 00-1.3 2.2l.6 3.5a1 1 0 001 .8H6V20a2 2 0 002 2h8a2 2 0 002-2V10h2.1a1 1 0 001-.8l.6-3.5a2 2 0 00-1.3-2.2z\"/>","watch":"<circle cx=\"12\" cy=\"12\" r=\"5\"/><path d=\"M12 10v2l1.5 1M9 2.5h6l.5 4.5M9 21.5h6l.5-4.5\"/>","headphones":"<path d=\"M4 14v-2a8 8 0 0116 0v2\"/><rect x=\"3\" y=\"14\" width=\"4\" height=\"6\" rx=\"1.5\"/><rect x=\"17\" y=\"14\" width=\"4\" height=\"6\" rx=\"1.5\"/>","camera":"<path d=\"M4 8a2 2 0 012-2h1.5l1.2-2h6.6l1.2 2H18a2 2 0 012 2v10a2 2 0 01-2 2H6a2 2 0 01-2-2z\"/><circle cx=\"12\" cy=\"13\" r=\"3.4\"/>","laptop":"<rect x=\"4\" y=\"4\" width=\"16\" height=\"11\" rx=\"2\"/><path d=\"M2 19h20l-1.5-4H3.5z\"/>","smartphone":"<rect x=\"6\" y=\"2.5\" width=\"12\" height=\"19\" rx=\"2.5\"/><path d=\"M10.5 18.5h3\"/>","gem":"<path d=\"M6 3h12l4 6-10 12L2 9z\"/><path d=\"M2 9h20M9 3l-3 6 6 12 6-12-3-6\"/>","gamepad":"<rect x=\"2.5\" y=\"7\" width=\"19\" height=\"11\" rx=\"4\"/><path d=\"M7 10v4M5 12h4\"/><path d=\"M15.5 11h.01M18 13.5h.01\"/>","house":"<path d=\"M4 10.5L12 4l8 6.5V20a1 1 0 01-1 1h-5v-6h-4v6H5a1 1 0 01-1-1z\"/>","sofa":"<path d=\"M5 11V8a2 2 0 012-2h10a2 2 0 012 2v3\"/><path d=\"M3 13a2 2 0 012-2h14a2 2 0 012 2v4H3z\"/><path d=\"M6 17v2M18 17v2\"/>","bed":"<path d=\"M3 20V6M3 15h18v5M21 15v-3a3 3 0 00-3-3h-7v6\"/><circle cx=\"7\" cy=\"11.5\" r=\"1.6\"/>","shower":"<path d=\"M4 20V9a5 5 0 015-5h1\"/><path d=\"M10 4h8v5h-8z\"/><path d=\"M12 12v.01M15 12v.01M13.5 15v.01M16.5 15v.01M12 18v.01M15 18v.01\"/>","plug":"<path d=\"M9 3v5M15 3v5\"/><path d=\"M6 8h12v3a6 6 0 01-12 0z\"/><path d=\"M12 17v4\"/>","sparkles":"<path d=\"M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z\"/><path d=\"M19 15v4M17 17h4\"/>","plant":"<path d=\"M12 21v-8\"/><path d=\"M12 13c0-4-3-6-7-6 0 4 3 6 7 6z\"/><path d=\"M12 10c0-3.5 2.5-5.5 6-5.5 0 3.5-2.5 5.5-6 5.5z\"/><path d=\"M8 21h8\"/>","key":"<circle cx=\"8\" cy=\"15\" r=\"4\"/><path d=\"M11 12l9-9M17 6l2.5 2.5M14.5 8.5L17 11\"/>","washer":"<rect x=\"4\" y=\"3\" width=\"16\" height=\"18\" rx=\"2\"/><circle cx=\"12\" cy=\"14\" r=\"4\"/><path d=\"M8 7h.01M11 7h.01\"/>","film":"<rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4\"/>","music":"<path d=\"M9 18V5l11-2v13\"/><circle cx=\"6\" cy=\"18\" r=\"3\"/><circle cx=\"17\" cy=\"16\" r=\"3\"/>","mic":"<rect x=\"9\" y=\"3\" width=\"6\" height=\"11\" rx=\"3\"/><path d=\"M5 11a7 7 0 0014 0M12 18v3M9 21h6\"/>","dice":"<rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"3\"/><path d=\"M9 9h.01M15 9h.01M12 12h.01M9 15h.01M15 15h.01\"/>","palette":"<path d=\"M12 3a9 9 0 100 18h1.5a2 2 0 001.6-3.2 2 2 0 011.6-3.2H19a2 2 0 002-2A9 9 0 0012 3z\"/><path d=\"M7.5 10.5h.01M10.5 7.5h.01M15 7.5h.01\"/>","ball":"<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7l4 3-1.5 4.5h-5L8 10z\"/><path d=\"M12 3v4M8 10l-4-1M16 10l4-1M9.5 14.5L7 20M14.5 14.5L17 20\"/>","dumbbell":"<path d=\"M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12\"/>","target":"<circle cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"12\" cy=\"12\" r=\"5\"/><circle cx=\"12\" cy=\"12\" r=\"1.2\"/>","pill":"<path d=\"M10.5 20.5a6 6 0 01-8.5-8.5l9-9a6 6 0 018.5 8.5z\"/><path d=\"M8.5 8.5l7 7\"/>","hospital":"<rect x=\"4\" y=\"4\" width=\"16\" height=\"17\" rx=\"2\"/><path d=\"M9 21v-4h6v4\"/><path d=\"M12 7v6M9 10h6\"/>","stethoscope":"<path d=\"M5 3v6a5 5 0 0010 0V3M5 3H3M15 3h-2M10 14v3a4 4 0 008 0v-3\"/><circle cx=\"18\" cy=\"11\" r=\"2\"/>","syringe":"<path d=\"M18 2l4 4M17 3l4 4M19 7l-9 9-4 1 1-4 9-9z\"/><path d=\"M11 11l-5 5M9 9l3 3\"/>","glasses":"<circle cx=\"6.5\" cy=\"15\" r=\"3.5\"/><circle cx=\"17.5\" cy=\"15\" r=\"3.5\"/><path d=\"M10 15h4M3 13l2-5h4M21 13l-2-5h-4\"/>","heart":"<path d=\"M12 20s-7-4.5-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.5-7 10-7 10z\"/>","graduation-cap":"<path d=\"M2 9l10-5 10 5-10 5z\"/><path d=\"M6 11.5V17c2 2 10 2 12 0v-5.5M22 9v6\"/>","pencil":"<path d=\"M4 20l1-5L16 4l4 4L9 19z\"/><path d=\"M14 6l4 4\"/>","book":"<path d=\"M4 5a2 2 0 012-2h13v18H6a2 2 0 01-2-2z\"/><path d=\"M4 17a2 2 0 012-2h13\"/>","notebook":"<rect x=\"5\" y=\"3\" width=\"15\" height=\"18\" rx=\"2\"/><path d=\"M9 3v18M3 8h4M3 12h4M3 16h4\"/>","flask":"<path d=\"M9 3h6M10 3v6L4.5 18.5A2 2 0 006.2 21h11.6a2 2 0 001.7-2.5L14 9V3\"/><path d=\"M8 15h8\"/>","clipboard":"<rect x=\"5\" y=\"4\" width=\"14\" height=\"17\" rx=\"2\"/><path d=\"M9 4a2 2 0 012-2h2a2 2 0 012 2v1H9z\"/><path d=\"M9 11h6M9 15h4\"/>","school":"<path d=\"M3 21h18M5 21V9l7-5 7 5v12\"/><path d=\"M10 21v-5h4v5\"/><path d=\"M12 4v3M9.5 9h5\"/>","gift":"<rect x=\"3\" y=\"8\" width=\"18\" height=\"5\" rx=\"1\"/><path d=\"M5 13v7a1 1 0 001 1h12a1 1 0 001-1v-7M12 8v13\"/><path d=\"M12 8c-1.5-3-5-3.5-5-1.5S9.5 8 12 8zM12 8c1.5-3 5-3.5 5-1.5S14.5 8 12 8z\"/>","flower":"<circle cx=\"12\" cy=\"10\" r=\"2.1\"/><path d=\"M12 7.9V4.8M14 9l2.6-1.8M13.8 11.6l2.5 2M10.2 11.6l-2.5 2M10 9L7.4 7.2\"/><path d=\"M12 14v7M12 18c1.7 0 3-.7 3.7-2M12 20c-1.7 0-3-.7-3.7-2\"/>","mail-heart":"<path d=\"M22 10V6a2 2 0 00-2-2H4a2 2 0 00-2 2v12a2 2 0 002 2h8\"/><path d=\"M2 7l10 7 10-7\"/><path d=\"M19 13.5c-.6-1-2.2-1-2.8 0-.5.9.2 1.8 2.8 3.5 2.6-1.7 3.3-2.6 2.8-3.5-.6-1-2.2-1-2.8 0z\"/>","party":"<path d=\"M4 20l5-14 9 9z\"/><path d=\"M14 4c.5 1.5 1.5 2.5 3 3M18 9c.3.9.9 1.5 1.8 1.8M16 2l.5 2M21 6l-2 .5M13 7l-2-2\"/>","baby":"<circle cx=\"12\" cy=\"9\" r=\"5\"/><path d=\"M10 8h.01M14 8h.01M10 11c1.2.8 2.8.8 4 0M9 14l-2 3M15 14l2 3M8 20h8\"/>","luggage":"<rect x=\"6\" y=\"7\" width=\"12\" height=\"13\" rx=\"2\"/><path d=\"M9 7V4h6v3M9 11v5M15 11v5M8 21v-1M16 21v-1\"/>","umbrella":"<path d=\"M12 3v18a2 2 0 004 0\"/><path d=\"M3 12a9 9 0 0118 0z\"/>","mountain":"<path d=\"M3 20l7-12 4 7 2-3 5 8z\"/><path d=\"M10 8l2 2.5\"/>","map":"<path d=\"M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z\"/><path d=\"M9 4v14M15 6v14\"/>","globe":"<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M3 12h18M12 3a14 14 0 000 18 14 14 0 000-18z\"/>","hotel":"<rect x=\"5\" y=\"3\" width=\"14\" height=\"18\" rx=\"1.5\"/><path d=\"M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2M10 21v-3h4v3\"/>","backpack":"<path d=\"M6 11a6 6 0 0112 0v8a2 2 0 01-2 2H8a2 2 0 01-2-2z\"/><path d=\"M9 11V8a3 3 0 016 0v3M9 17h6\"/>","paw":"<path d=\"M8 15c0-2.2 1.8-3.5 4-3.5s4 1.3 4 3.5c0 2.5-2 4.5-4 4.5s-4-2-4-4.5z\"/><circle cx=\"7\" cy=\"9\" r=\"1.6\"/><circle cx=\"12\" cy=\"6.5\" r=\"1.6\"/><circle cx=\"17\" cy=\"9\" r=\"1.6\"/>","cat":"<path d=\"M5 10L4 4l5 3h6l5-3-1 6v4a6 6 0 01-6 6h-2a6 6 0 01-6-6z\"/><path d=\"M9.5 12h.01M14.5 12h.01M10.5 15.5c1 .8 2 .8 3 0\"/>","fish":"<path d=\"M3 12c3-4 8-5 12-3l5-3v12l-5-3c-4 2-9 1-12-3z\"/><path d=\"M8 12h.01\"/>","bird":"<path d=\"M15 5a2.5 2.5 0 00-5 0v5c-3 0-6 1.5-7 4l4-.5 1.5 4.5 3-4h2.5a5 5 0 005-5V8h2z\"/><path d=\"M12 5h.01\"/>","banknote":"<rect x=\"2.5\" y=\"6\" width=\"19\" height=\"12\" rx=\"2\"/><circle cx=\"12\" cy=\"12\" r=\"2.5\"/><path d=\"M6 9.5h.01M18 14.5h.01\"/>","coins":"<circle cx=\"9\" cy=\"9\" r=\"6\"/><path d=\"M15 6.3a6 6 0 11-8.7 8.7\"/>","briefcase":"<rect x=\"3\" y=\"7\" width=\"18\" height=\"13\" rx=\"2\"/><path d=\"M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2M3 13h18\"/>","trophy":"<path d=\"M8 4h8v5a4 4 0 01-8 0z\"/><path d=\"M8 6H5a2 2 0 000 4h3M16 6h3a2 2 0 010 4h-3M12 13v4M9 20h6M10 17h4v3h-4z\"/>","pin":"<path d=\"M12 21s7-5.5 7-11a7 7 0 10-14 0c0 5.5 7 11 7 11z\"/><circle cx=\"12\" cy=\"10\" r=\"2.5\"/>","bookmark":"<path d=\"M6 4h12v17l-6-4-6 4z\"/>","settings":"<circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M12 2v3M12 19v3M4.9 4.9L7 7M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1\"/>","wrench":"<path d=\"M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94z\"/>","star":"<path d=\"M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z\"/>","help-circle":"<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M9.2 9.2a2.8 2.8 0 015.5.8c0 1.8-2.7 2.3-2.7 4M12 17.5v.01\"/>","hammer":"<path d=\"M14 5l5 5M4 20l8.5-8.5M11 4l9 9-2.5 2.5-9-9z\"/>"};
+const ICO_EMOJI = {"🍜":"utensils","🍚":"soup","🍔":"utensils","🍕":"utensils","🍣":"utensils","🍲":"soup","🍗":"utensils","🥗":"soup","☕":"coffee","☕️":"coffee","🧋":"cup","🍰":"cake","🍺":"beer","🥤":"cup","🍎":"apple","🥛":"cup","🍳":"egg","🥐":"sunrise","🚕":"car","🚌":"bus","🚇":"train","🚄":"train","✈":"plane","✈️":"plane","🚗":"car","🛵":"bike","🚲":"bike","⛽":"fuel","🅿":"parking","🅿️":"parking","🚢":"ship","🛫":"plane","🚙":"car","🚐":"bus","🛍":"shopping-bag","🛒":"cart","👕":"shirt","👟":"shirt","👜":"shopping-bag","💄":"sparkles","📱":"smartphone","💻":"laptop","⌚":"watch","🎧":"headphones","📷":"camera","🎮":"gamepad","📚":"book","💍":"gem","🏠":"house","🛋":"sofa","🛏":"bed","🚿":"shower","💡":"lightbulb","🔌":"plug","🧹":"sparkles","🧺":"washer","🪴":"plant","🔑":"key","🎬":"film","🎵":"music","🎤":"mic","🎲":"dice","🎪":"ticket","🎨":"palette","⚽":"ball","🏀":"ball","🏋":"dumbbell","🏋️":"dumbbell","🧘":"heart","🎯":"target","🎫":"ticket","💊":"pill","🏥":"hospital","🩺":"stethoscope","💉":"syringe","🦷":"smile","👓":"glasses","🧴":"pill","🩹":"heart","🧬":"flask","❤":"heart","❤️":"heart","✏":"pencil","✏️":"pencil","🎓":"graduation-cap","📖":"book","🧮":"calculator","🔬":"flask","📝":"notebook","🏫":"school","📋":"clipboard","🎁":"gift","💝":"heart","💐":"flower","🧧":"mail-heart","🎊":"party","🎉":"party","💌":"mail-heart","🤝":"users","👶":"baby","👨‍👩‍👧":"users","👨":"users","👩":"users","👧":"users","🧳":"luggage","🏖":"umbrella","🏔":"mountain","🗾":"map","🌏":"globe","🏨":"hotel","🎒":"backpack","🗺":"map","🐱":"cat","🐶":"paw","🐾":"paw","🐹":"paw","🐰":"paw","🦜":"bird","🐠":"fish","🦮":"paw","💰":"banknote","💵":"banknote","💴":"banknote","💳":"credit-card","🏆":"trophy","📈":"trending-up","📊":"bar-chart","🧰":"briefcase","💼":"briefcase","📄":"file-text","🔁":"repeat","↩":"undo-2","↩️":"undo-2","🧾":"receipt","📌":"pin","🔖":"bookmark","📦":"package","⚙":"settings","⚙️":"settings","🔧":"wrench","🗂":"archive","📅":"calendar","⭐":"star","✨":"sparkles","❓":"help-circle","🛡":"shield","📥":"download","📮":"inbox","🔍":"search","📐":"ruler","🔐":"lock","🐚":"info","🔒":"lock","🧠":"lightbulb","⚠":"triangle-alert","👁":"eye","🔗":"link","💱":"arrow-left-right","💬":"message-circle","🏦":"landmark","🙂":"smile","🐋":"user","📒":"notebook","＋":"plus","✓":"check","✕":"x","⌫":"delete"};
+function normIco(v, def){
+  if(typeof v === 'string' && v){
+    if(ICO_D[v]) return v;
+    if(ICO_EMOJI[v]) return ICO_EMOJI[v];
+    const plain = v.replace(/\ufe0f/g, '');
+    if(ICO_D[plain]) return plain;
+    if(ICO_EMOJI[plain]) return ICO_EMOJI[plain];
+  }
+  return def || 'receipt';
+}
+function ico(v, cls){
+  const k = normIco(v);
+  return '<svg class="icon' + (cls ? ' ' + cls : '') + '" viewBox="0 0 24 24" aria-hidden="true">' + ICO_D[k] + '</svg>';
+}
+/* 静态 HTML 里的占位图标：data-ico=整格图标 / data-ico-pre=行内前缀小图标 */
+function bootIco(){
+  document.querySelectorAll('[data-ico]').forEach(el => { el.innerHTML = ico(el.dataset.ico); });
+  document.querySelectorAll('[data-ico-pre]').forEach(el => { el.insertAdjacentHTML('afterbegin', ico(el.dataset.icoPre, 'ico-i')); });
+}
+
 const TODAY = 25, TODAY_MK = '2026-11';
 /* ========== [vZC001.013] 全站分类唯一真源 ==========
    支出 / 收入两类，每类：名称 + 图标 + 预算额度(0)。
    记一笔、预算页、分类管理、编辑弹层、图标显示全部从这里派生，
    改名 / 合并 / 新增只改这一处，各处同步生效。 */
+/* [vZC001.015] 图标改为内联 SVG 的 key（见 ICO_D），旧快照里的 emoji 由 normIco() 映射 */
 const CAT_SRC = {
   out: [
-    {n:'餐饮', e:'🍜', b:0}, {n:'交通', e:'🚕', b:0}, {n:'购物', e:'🛍', b:0},
-    {n:'居家', e:'🏠', b:0}, {n:'娱乐', e:'🎬', b:0}, {n:'医疗', e:'💊', b:0},
-    {n:'教育', e:'📚', b:0}, {n:'人情', e:'🎁', b:0}, {n:'旅行', e:'✈️', b:0},
-    {n:'宠物', e:'🐱', b:0}, {n:'美容', e:'💄', b:0}, {n:'通讯', e:'📱', b:0},
-    {n:'其他', e:'🧾', b:0}
+    {n:'餐饮', e:'utensils', b:0}, {n:'交通', e:'car', b:0}, {n:'购物', e:'shopping-bag', b:0},
+    {n:'居家', e:'house', b:0}, {n:'娱乐', e:'film', b:0}, {n:'医疗', e:'pill', b:0},
+    {n:'教育', e:'book', b:0}, {n:'人情', e:'gift', b:0}, {n:'旅行', e:'plane', b:0},
+    {n:'宠物', e:'cat', b:0}, {n:'美容', e:'sparkles', b:0}, {n:'通讯', e:'smartphone', b:0},
+    {n:'其他', e:'receipt', b:0}
   ],
   in: [
-    {n:'工资', e:'💰'}, {n:'奖金', e:'🏆'}, {n:'兼职', e:'🧰'},
-    {n:'理财', e:'📈'}, {n:'投资收益', e:'📊'}, {n:'红包', e:'🧧'},
-    {n:'礼金', e:'💝'}, {n:'退款', e:'↩️'}, {n:'报销', e:'📄'}, {n:'其他', e:'🧾'}
+    {n:'工资', e:'banknote'}, {n:'奖金', e:'trophy'}, {n:'兼职', e:'briefcase'},
+    {n:'理财', e:'trending-up'}, {n:'投资收益', e:'bar-chart'}, {n:'红包', e:'mail-heart'},
+    {n:'礼金', e:'heart'}, {n:'退款', e:'undo-2'}, {n:'报销', e:'file-text'}, {n:'其他', e:'receipt'}
   ]
 };
 const CAT_NAMES = k => CAT_SRC[k].map(x => x.n);
-const CAT_ICON_OF = (() => { const m = {}; CAT_SRC.out.concat(CAT_SRC.in).forEach(x => m[x.n] = x.e); m['转账'] = '🔁'; return m; })();
+const CAT_ICON_OF = (() => { const m = {}; CAT_SRC.out.concat(CAT_SRC.in).forEach(x => m[x.n] = x.e); m['转账'] = 'repeat'; return m; })();
 /* [vZC001.013] 幽灵分类防护：内部自动生成的流水若引用了已被删除/改名的分类，
    自动回退到真源里仍存在的一类。正常情况（分类都在）原样返回，行为不变。 */
 function safeCat(c){
@@ -2336,7 +2403,7 @@ const BASE_BY_MONTH = {};   // [vZC001.013] 月度存量已清空
    只有 out(支出)与利息才动净值。这是整个记账引擎的地基,不是装饰。 */
 const ACCTS = [];   // [vZC001.013] 账户数据已清空
 
-const acctOf   = id => ACCTS.find(a => a.id === id) || {id:id, n:'未指定', bal:0, cls:'asset', kind:'', e:'💳', sub:''};   // [vZC001.013] 空数据兜底
+const acctOf   = id => ACCTS.find(a => a.id === id) || {id:id, n:'未指定', bal:0, cls:'asset', kind:'', e:'credit-card', sub:''};   // [vZC001.013] 空数据兜底
 const acctName = id => { const a = acctOf(id); return a ? a.n : '未指定'; };
 const sumCls   = c  => ACCTS.filter(a => a.cls === c).reduce((a, x) => a + x.bal, 0);
 const cardPool = () => sumCls('prepaid');
@@ -2362,7 +2429,7 @@ const ROLE_TXT = {owner:'管理员', edit:'可记', read:'只读'};
    按「只读」处理，记一笔会被「你没有可记账的账户」拦住，导入也成了唯一入账途径。 */
 function ensureOwner(){
   if(MEMBERS.length) return;
-  MEMBERS.push({id:'joe', n:'我', e:'🙂', role:'owner', note:'本机管理员', since:'—'});
+  MEMBERS.push({id:'joe', n:'我', e:'smile', role:'owner', note:'本机管理员', since:'—'});
 }
 
 /* vis: joint 共同可见 / private 仅本人可见
@@ -2371,7 +2438,7 @@ const VIS = {};   // [vZC001.013] 账户权限已清空
 
 /* 当前以谁的视角看这本账。joe 是本人,xiao 用来演示「同一本账,两个人看到的不一样」 */
 let viewAs = 'joe';
-const memberOf = id => MEMBERS.find(m => m.id === id) || {id:id, n:'未知', e:'🙂', role:'read', note:'暂无备注', since:'—'};   // [vZC001.013] 空数据兜底
+const memberOf = id => MEMBERS.find(m => m.id === id) || {id:id, n:'未知', e:'smile', role:'read', note:'暂无备注', since:'—'};   // [vZC001.013] 空数据兜底
 const visOf    = id => VIS[id] || {vis:'joint', w:['joe']};
 const canSee   = (aid, who) => {
   const v = visOf(aid);
@@ -2412,7 +2479,7 @@ const AUDIT = [];   // [vZC001.013] 审计留痕已清空
 const BOOKS = [];   // [vZC001.013] 账本数据已清空
 /* 当前账本:'all' 是审计视角,不写账 */
 let BK = 'main';
-const bookOf = id => BOOKS.find(b => b.id === id) || BOOKS[0] || {id:'main', n:'日常', e:'🏠', from:'2000-01-01', to:null, budget:null, carry:0, members:[], color:'#8A919C', sys:true, note:'', closed:null};   // [vZC001.013] 空数据兜底
+const bookOf = id => BOOKS.find(b => b.id === id) || BOOKS[0] || {id:'main', n:'日常', e:'house', from:'2000-01-01', to:null, budget:null, carry:0, members:[], color:'#8A919C', sys:true, note:'', closed:null};   // [vZC001.013] 空数据兜底
 const bkOf   = t => t.bk || 'main';
 const inBk   = (t, id) => !id || id === 'all' || bkOf(t) === id;
 /* 本月前 20 天的存量只属于日常账本 —— 别的账本没有这段糊涂账 */
@@ -2807,19 +2874,19 @@ function doSearch(){
 
 function hitHTML(t, kw, field){
   const isIn = t.type === 'in', isMv = t.type === 'move';
-  const icon = t.plan ? '📅' : isMv ? '🔁' : (CAT_ICON[t.cat] || '🧾');
+  const icon = t.plan ? 'calendar' : isMv ? 'repeat' : (CAT_ICON[t.cat] || 'receipt');
   const sign = isIn ? '+' : isMv ? '' : '−';
   const cat  = isMv ? '转账' : t.cat;
   const route = isMv ? acctName(t.aid) + ' → ' + acctName(t.to) : acctName(t.aid);
   /* 搜索跨全部账本,所以每条都得说清「这在哪个本里」,否则两笔 386 分不出谁是谁 */
   const bb = bkOf(t) !== 'main' ? bookOf(bkOf(t)) : null;
-  const sub = [mdLabel(t.ym, t.d), t.pnote || cat, route, bb ? bb.e + ' ' + bb.n : ''].filter(Boolean).join(' · ');
+  const sub = [mdLabel(t.ym, t.d), t.pnote || cat, route, bb ? bb.n : ''].filter(Boolean).join(' · ');
   const f = t.future ? '<small>未入账</small>' : '';
   /* 搜的是金额,就得在金额上高亮 —— 不然结果里明明有 386,你却看不出哪里对上了 */
   const shown = (!t.future && isOutTx(t)) ? netOut(t) : t.amt;
   const side = sign + '¥' + fmt(shown);
   return '<div class="hit' + (t.future ? ' fut' : '') + '" onclick="locateTx(\'' + t.ym + '\',\'' + String(t.id).replace(/'/g, '') + '\')">' +
-    '<div class="av">' + icon + '</div>' +
+    '<div class="av">' + ico(icon) + '</div>' +
     '<div class="mid"><div class="n">' + mark(t.name, kw) + '</div>' +
     '<div class="s">' + (kw ? mark(sub, kw) : qEsc(sub)) + '</div></div>' +
     '<div class="amt' + (isIn ? ' in' : isMv ? ' mv' : '') + '">' +
@@ -2904,7 +2971,7 @@ function renderSearch(){
     box.innerHTML =
       '<div class="card" style="padding:24px 16px">' +
         '<div class="qempty" style="padding:6px">' +
-          '<div class="e">🔍</div>' +
+          '<div class="e">' + ico('search') + '</div>' +
           '<div class="t">没找到「' + qEsc(Q.s.replace(/[<>]/g, '')) + '」</div>' +
           '<div class="s">这个月一共 ' + flowOf(VIEW, 'all').length + ' 笔，跨月的一共 ' + allFlow().length + ' 笔。<br>' +
             '换个更短的词试试，或者只输金额。</div>' +
@@ -2987,7 +3054,7 @@ function renderSearch(){
 }
 
 function shopHTML(arr, total, clickable){
-  if(!arr.length) return '<div class="card"><div class="qempty"><div class="e">🧾</div><div class="t">这一类里还没有支出</div></div></div>';
+  if(!arr.length) return '<div class="card"><div class="qempty"><div class="e">' + ico('receipt') + '</div><div class="t">这一类里还没有支出</div></div></div>';
   const max = arr.reduce((a, x) => Math.max(a, x.sum), 1);
   return '<div class="card">' + arr.map(x => {
     const nm = String(x.name).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
@@ -3067,10 +3134,10 @@ function renderRecon(){
   if(!list.some(a => a.id === RC.aid)) RC.aid = list.length ? list[0].id : null;
   if(chips) chips.innerHTML = list.map(a =>
     '<button class="' + (a.id === RC.aid ? 'on' : '') + '" onclick="pickReconAcct(\'' + a.id + '\')">' +
-    a.e + ' ' + a.n + '</button>').join('');
+    ico(a.e) + ' ' + a.n + '</button>').join('');
   const a = rcAccts().some(x => x.id === RC.aid) ? acctOf(RC.aid) : null;
   if(!a){
-    box.innerHTML = '<div class="card"><div class="qempty"><div class="e">🔒</div>' +
+    box.innerHTML = '<div class="card"><div class="qempty"><div class="e">' + ico('lock') + '</div>' +
       '<div class="t">没有你可以核对的账户</div><div class="s">只读角色的余额不能动，核对也就没有意义</div></div></div>';
     return;
   }
@@ -3092,10 +3159,10 @@ function renderRecon(){
         qEsc(RC.actual) + '" oninput="rcType(this.value)"></div>' +
       '<div class="rc-diff ' + (d ? (d.ok ? 'ok' : 'bad') : '') + '">' +
         '<span class="k">差额</span><span class="v">' +
-          (d ? (d.ok ? '✓ 0' : (d.diff > 0 ? '+' : '−') + '¥' + money(Math.abs(d.diff))) : '填一下才知道') +
+          (d ? (d.ok ? ico('check','ico-i') + ' 0' : (d.diff > 0 ? '+' : '−') + '¥' + money(Math.abs(d.diff))) : '填一下才知道') +
         '</span></div>' +
       (d ? (d.ok
-              ? '<div class="rc-note" style="color:rgba(var(--down-rgb),.92)">✓ ' + d.txt + '，这个账户可以放下了</div>'
+              ? '<div class="rc-note" style="color:rgba(var(--down-rgb),.92)">' + ico('check','ico-i') + ' ' + d.txt + '，这个账户可以放下了</div>'
               : '<div class="rc-note">' + d.txt + '</div>')
           : '<div class="rc-note">差额 = 实际 − 账面。负债账户反过来：欠得多是花了钱，欠得少是还了钱。</div>') +
     '</div>' +
@@ -3117,7 +3184,7 @@ function renderRecon(){
             (isIn ? '+' : isMv ? '' : '−') + '¥' + fmt(t.amt) + '</span></div>' +
         '<div class="sub">' + (isMv ? '转账' : t.cat) + (t.imp ? ' · 导入' : '') + (t.adj ? ' · 对账调整' : '') + '</div>' +
         '<div class="ops"><button onclick="rcCheck(\'' + t.id + '\')">' +
-          (on ? '已核对 ✓' : '这笔没问题') + '</button></div></div>';
+          (on ? '已核对' + ico('check','ico-i') : '这笔没问题') + '</button></div></div>';
     }).join('') : '<div class="qempty" style="padding:16px"><div class="s">这个账户还没有流水</div></div>') + '</div>';
 
   const cnt = document.getElementById('rcCount');
@@ -3318,17 +3385,17 @@ function applyTx(t, dir){
 function txHTML(t, tag){
   const isIn = t.type === 'in', isMv = t.type === 'move';
   const cat  = isMv ? '转账' : t.cat;
-  const icon = t.plan ? '📅' : (isMv ? '🔁' : (CAT_ICON[t.cat] || '🧾'));
+  const icon = t.plan ? 'calendar' : (isMv ? 'repeat' : (CAT_ICON[t.cat] || 'receipt'));
   const amtCls = isIn ? ' in' : (isMv ? ' mv' : '');
   const sign = isIn ? '+' : (isMv ? '' : '−');
   const route = isMv ? (acctName(t.aid) + ' → ' + acctName(t.to)) : acctName(t.aid);
   const link = t.item
-    ? '<button class="txi" title="查看关联物品" onclick="event.stopPropagation();openItem(\'' + t.item + '\')">🔗</button>' : '';
+    ? '<button class="txi" title="查看关联物品" onclick="event.stopPropagation();openItem(\'' + t.item + '\')">' + ico('link') + '</button>' : '';
   const from = t.imp ? ' · <span style="color:var(--gold);opacity:.8">导入</span>' : '';
   /* 账本标签:只有「全部」视图或搜索里才挂,日常账本不挂 —— 默认的东西不用天天提醒 */
   const b = bkOf(t) !== 'main' ? bookOf(bkOf(t)) : null;
   const btag = (b && (tag || BK === 'all'))
-    ? '<span class="bktag" style="color:' + b.color + ';border-color:' + b.color + '55">' + b.e + ' ' + b.n + '</span>' : '';
+    ? '<span class="bktag" style="color:' + b.color + ';border-color:' + b.color + '55">' + ico(b.e) + ' ' + b.n + '</span>' : '';
   /* [vZC001.014] 净支出口径的标记与金额：AA 自付 / 已退已报 / 预付 / 回款核销 */
   let tags = '', shown = t.amt;
   const bits = [];
@@ -3374,13 +3441,13 @@ function txHTML(t, tag){
   return '<div class="tx"' + (t.plan ? ' data-plan="' + t.plan + '"' : '') +
     (t.prepayOf ? ' data-pp="' + t.prepayOf + '"' : '') +
     (other ? ' data-own="1"' : '') + ' data-id="' + t.id +
-    '"><div class="av">' + icon +
+    '"><div class="av">' + ico(icon) +
     '</div><div class="mid"><div class="n">' + t.name + adj + postT + owner + btag + tags + '</div><div class="s">' + sub +
     '</div></div>' + link + '<div class="amt' + amtCls + '">' + du + sign + '¥' + fmt(shown) + '</div></div>';
 }
 
 function emptyHTML(title, sub){
-  return '<div class="empty"><div class="ei">🧾</div><div class="et">' + title +
+  return '<div class="empty"><div class="ei">' + ico('receipt') + '</div><div class="et">' + title +
     '</div><div class="es">' + sub + '</div><div class="ea" onclick="openSheet(\'\')">补记一笔</div></div>';
 }
 
@@ -3666,7 +3733,7 @@ function acctRow(a){
     ? '<div class="v" style="color:var(--up)">−¥' + fmt0(a.bal) + (a.limit ? '<small>额度 ¥' + fmt0(a.limit) + '</small>' : '') + '</div>'
     : '<div class="v">¥' + fmt0(a.bal) + '</div>';
   return '<div class="rowline" data-acct="' + a.id + '" style="cursor:pointer">' +
-    '<div class="ic">' + a.e + '</div><div class="mid"><div class="n">' + a.n +
+    '<div class="ic">' + ico(a.e) + '</div><div class="mid"><div class="n">' + a.n +
     '</div><div class="s">' + sub + '</div></div>' + v + '</div>';
 }
 function renderAccounts(){
@@ -3726,7 +3793,7 @@ function renderAccounts(){
   const pl = document.getElementById('preList');
   if(pl){
     pl.innerHTML = ACCTS.filter(a => a.cls === 'prepaid').map(a =>
-      '<div class="rowline" data-acct="' + a.id + '" style="cursor:pointer"><div class="ic">' + a.e + '</div>' +
+      '<div class="rowline" data-acct="' + a.id + '" style="cursor:pointer"><div class="ic">' + ico(a.e) + '</div>' +
       '<div class="mid"><div class="n">' + a.n + '</div><div class="s">' + (a.sub || a.kind) +
       (a.exp ? ' · ' + a.exp + ' 到期' : '') + '</div></div><div class="v">¥' + fmt0(a.bal) + '</div></div>').join('');
     set('cardSum', '卡券权益 · ¥' + fmt0(cardPool()) + ' 待消耗');
@@ -3840,7 +3907,7 @@ function renderYear(){
   const box = document.getElementById('yearBody');
   if(!box) return;
   const ttl = document.getElementById('yrTitle');
-  if(ttl) ttl.textContent = YR_YEAR + ' 年度报告 ⌄';
+  if(ttl) ttl.innerHTML = YR_YEAR + ' 年度报告 ' + ico('chevron-down','ico-i');
 
   /* 一年还没走完一个月,就别做年报 —— 12 个空格本身就是答案 */
   const doneM = MONTH_KEYS.filter(k => mkY(k) === YR_YEAR && k < TODAY_MK);
@@ -3966,7 +4033,7 @@ function renderYear(){
       '。剩下的 ' + s.ks.filter(k => !hasTx(k)).length + ' 个完整月只有汇总 —— ' +
       '所以下面这份榜单，' +
       '只能叫「这 ' + txm.length + ' 个月里」，不能叫「这一年」。</div>' +
-    catList.map((x, i) => '<div class="yr-rank"><span class="rc">' + (CAT_ICON[x.c] || '🧾') + ' ' + x.c + '</span>' +
+    catList.map((x, i) => '<div class="yr-rank"><span class="rc">' + ico(CAT_ICON[x.c] || 'receipt') + ' ' + x.c + '</span>' +
       '<span class="rb2"><i style="width:' + Math.max(4, x.pct * 100).toFixed(0) +
         '%;background:' + (CAT_COLORS()[i % 5]) + '"></i></span>' +
       '<span class="rv">¥' + money(x.v) + '<em>' + Math.round(x.pct * 100) + '%</em></span></div>').join('') +
@@ -3998,7 +4065,7 @@ function renderYear(){
     '<div style="display:flex;justify-content:space-between;align-items:center">' +
       '<div class="yr-t" style="margin:0">10 个月，逐月</div>' +
       '<span style="font-size:10.5px;color:var(--gold);cursor:pointer" onclick="yrTblToggle()">' +
-        (yrTblOpen ? '收起' : '展开') + ' ' + (yrTblOpen ? '⌃' : '⌄') + '</span></div>' +
+        (yrTblOpen ? '收起 ' + ico('chevron-up','ico-i') : '展开 ' + ico('chevron-down','ico-i')) + '</span></div>' +
     (yrTblOpen
       ? '<table class="yr-tb" style="margin-top:10px"><tr><th>月</th><th>支出</th><th>收入</th>' +
         '<th>存下</th><th>月末净值</th></tr>' +
@@ -4083,8 +4150,8 @@ function bkChipsHTML(){
       '<i style="background:var(--text)"></i>全部</button>' +
     myBooks().map(b =>
       '<button class="bkc' + (BK === b.id ? ' on' : '') + '" onclick="setBk(\'' + b.id + '\')">' +
-      '<i style="background:' + b.color + '"></i>' + b.e + ' ' + b.n + '</button>').join('') +
-    '<button class="bkc add" onclick="openBooks()">＋ 账本</button>' +
+      '<i style="background:' + b.color + '"></i>' + ico(b.e) + ' ' + b.n + '</button>').join('') +
+    '<button class="bkc add" onclick="openBooks()">' + ico('plus','ico-i') + ' 账本</button>' +
   '</div>';
 }
 function renderBkBar(){
@@ -4102,7 +4169,7 @@ function setBk(id){
   if(cur === 'books') renderBooks();
   else if(cur === 'budget') renderBudget();
   if(id === 'all') toast('全部账本 · 本月 ¥' + money(monthTotalM(TODAY_MK, 'all')) + ' · 余额不重复计');
-  else toast(b.e + ' ' + b.n + ' · ' + (b.budget ? '预算 ¥' + fmt0(b.budget) : '不设预算'));
+  else toast(b.n + ' · ' + (b.budget ? '预算 ¥' + fmt0(b.budget) : '不设预算'));
 }
 
 function openBooks(){ renderBooks(); go('books'); }
@@ -4163,7 +4230,7 @@ function bookCard(b){
 
   let h = '<div class="bookcard' + (open ? ' on' : '') + (b.arch ? ' arch' : '') + '"' +
     (bkEdit ? ' onclick="editBook(\'' + b.id + '\')"' : ' onclick="openBook(\'' + b.id + '\')"') + '>' +
-    '<div class="bhead"><span class="be">' + b.e + '</span>' +
+    '<div class="bhead"><span class="be">' + ico(b.e) + '</span>' +
       '<div class="bn">' + b.n + '<span class="bst">' + st + '</span></div>' +
       (bkEdit && !b.arch
         ? '<div class="bkord">' +
@@ -4302,7 +4369,7 @@ function renderBooks(){
       : '<div class="warn">正好等于「全部」里的 ¥' + money(allSum) + '，一分不差 —— ' +
           '因为一笔流水只属于一个账本。账户是另一套口径：卡只有一份余额，被三个本共用也不会变成三份。</div>') +
   '</div>' +
-  '<div class="card addbook" onclick="newBook()">＋ 新建账本</div>' +
+  '<div class="card addbook" onclick="newBook()">' + ico('plus','ico-i') + ' 新建账本</div>' +
   '<div style="height:44px"></div>';
   box.innerHTML = h;
 }
@@ -4401,7 +4468,7 @@ function renderClose(){
   const who   = (b.members || []).map(m => (memberOf(m) || {}).e || '').join(' ');
 
   let h = '<div class="cl-head">' +
-    '<span class="ce">' + b.e + '</span>' +
+    '<span class="ce">' + ico(b.e) + '</span>' +
     '<div><div class="cn">' + b.n + '<span class="cst' + (c ? ' done' : '') + '">' + bkState(b) + '</span></div>' +
     '<div class="cs">' + bkRange(b) + ' · ' + (days ? days + ' 天' : '长期') + ' · ' +
       (b.members || []).length + ' 人 · ' + bkFlow(b.id).length + ' 笔</div></div></div>';
@@ -4444,7 +4511,7 @@ function renderClose(){
     h += '<div class="card cl-sec"><div class="cl-t">花在哪</div>';
     cats.forEach(x => {
       h += '<div class="cl-row">' +
-        '<span class="cl-ic">' + (CAT_ICON[x.c] || '🧾') + '</span>' +
+        '<span class="cl-ic">' + ico(CAT_ICON[x.c] || 'receipt') + '</span>' +
         '<span class="cl-nm">' + x.c + '</span>' +
         '<span class="cl-bar"><i style="width:' + (x.v / catMax * 100).toFixed(1) + '%;background:' + b.color + '"></i></span>' +
         '<span class="cl-v">¥' + money(x.v) + '</span></div>';
@@ -4456,7 +4523,7 @@ function renderClose(){
   if(accts.length){
     h += '<div class="card cl-sec"><div class="cl-t">钱从哪出</div>';
     accts.forEach(x => {
-      h += '<div class="cl-row acct"><span class="cl-ic">' + acctIcon(x.aid) + '</span>' +
+      h += '<div class="cl-row acct"><span class="cl-ic">' + ico(acctIcon(x.aid)) + '</span>' +
         '<span class="cl-nm">' + acctName(x.aid) + '</span>' +
         '<span class="cl-v" style="margin-left:auto">¥' + money(x.v) + '</span></div>';
     });
@@ -4467,7 +4534,7 @@ function renderClose(){
   /* 还悬着的 */
   h += '<div class="card cl-sec"><div class="cl-t">还悬着的</div>';
   if(!pend.length){
-    h += '<div class="cl-ok">✓ 没有待收的钱，也没有没扣完的分期 —— 这个数就是最终数</div>';
+    h += '<div class="cl-ok">' + ico('check','ico-i') + ' 没有待收的钱，也没有没扣完的分期 —— 这个数就是最终数</div>';
   } else {
     pend.forEach(p => {
       h += '<div class="cl-pend"><div class="pl">' + p.t + '</div>' +
@@ -4497,7 +4564,7 @@ function renderClose(){
   } else {
     const byN = (memberOf(c.by) || {}).n || '我';
     h += '<div class="card cl-rope done">' +
-      '<div class="rt">✓ ' + c.at + ' 由 ' + byN + ' 封账</div>' +
+      '<div class="rt">' + ico('check','ico-i') + ' ' + c.at + ' 由 ' + byN + ' 封账</div>' +
       '<div class="rs">这趟的账停在 ¥' + money(c.total) + '，共 ' + c.n + ' 笔。' +
         '再往里记的账会标成「封账后补记」，并和这个数对比 —— 不会悄悄改掉它。</div>' +
       '<div class="rrow">' +
@@ -4511,7 +4578,7 @@ function renderClose(){
 
 function acctIcon(aid){
   const a = acctOf(aid);
-  return (a && a.e) || '💳';
+  return (a && a.e) || 'credit-card';
 }
 
 let closeId = null;
@@ -4559,7 +4626,23 @@ function closeAddPost(id){
 }
 
 
-const BOOK_ICONS = ['🏠','🗾','🔨','💼','✈️','🎓','🎁','🏥','📒','🐾','🚗','🏗'];
+const BOOK_ICONS = ['house', 'map', 'hammer', 'briefcase', 'plane', 'graduation-cap', 'gift', 'hospital', 'notebook', 'paw', 'car', 'school'];
+
+/* [vZC001.015] 分类图标选择池：按语义分组（与图标库同源，全部为 ICO_D key） */
+const ICON_GROUPS = [
+  ['餐饮', ['utensils', 'soup', 'coffee', 'cake', 'beer', 'apple', 'egg', 'cup']],
+  ['交通', ['car', 'bus', 'train', 'plane', 'bike', 'fuel', 'parking', 'ship']],
+  ['购物', ['shopping-bag', 'cart', 'shirt', 'watch', 'headphones', 'camera', 'laptop', 'smartphone', 'gem', 'gamepad']],
+  ['居家', ['house', 'sofa', 'bed', 'shower', 'lightbulb', 'plug', 'sparkles', 'plant', 'key', 'washer']],
+  ['娱乐', ['film', 'music', 'mic', 'dice', 'palette', 'ball', 'dumbbell', 'target', 'ticket']],
+  ['医疗', ['pill', 'hospital', 'stethoscope', 'syringe', 'glasses', 'heart']],
+  ['教育', ['graduation-cap', 'pencil', 'book', 'notebook', 'calculator', 'flask', 'clipboard', 'school']],
+  ['人情', ['gift', 'heart', 'flower', 'mail-heart', 'party', 'baby', 'users']],
+  ['旅行', ['plane', 'luggage', 'umbrella', 'mountain', 'map', 'globe', 'hotel', 'backpack']],
+  ['宠物', ['paw', 'cat', 'fish', 'bird']],
+  ['收入', ['banknote', 'coins', 'credit-card', 'trophy', 'trending-up', 'bar-chart', 'briefcase', 'receipt', 'repeat', 'gift']],
+  ['其他', ['receipt', 'pin', 'bookmark', 'package', 'settings', 'wrench', 'calendar', 'star', 'sparkles', 'help-circle', 'archive']],
+];
 
 function logBook(what){
   AUDIT.unshift({at: mkM(TODAY_MK) + '.' + TODAY + ' ' + nowHM(),
@@ -4570,7 +4653,7 @@ function bookFormBody(b, pre){
   pre = pre || {};
   const g = (k, d) => (pre[k] !== undefined ? pre[k] : d);
   const nm   = g('n', b ? b.n : '');
-  const icon = g('e', b ? b.e : '📒');
+  const icon = normIco(g('e', b ? b.e : 'notebook'));
   const bud  = g('budget', b && b.budget ? b.budget : '');
   const from = g('from', b ? b.from : TODAY_S());
   const to   = g('to', b && b.to ? b.to : '');
@@ -4579,8 +4662,8 @@ function bookFormBody(b, pre){
   return '<div class="card" style="padding:2px 16px">' +
     '<div class="vrow"><span class="k">名称</span><input data-k="n" placeholder="如 北海道 / 婚礼" value="' + qEsc(nm) + '"></div>' +
     '<div class="vrow" style="display:block"><div class="k" style="margin-bottom:8px">图标</div>' +
-      '<div class="fchips" data-k="e" style="grid-template-columns:repeat(6,1fr)">' +
-        BOOK_ICONS.map(x => '<button data-v="' + x + '" class="' + (icon === x ? 'on' : '') + '" style="font-size:15px">' + x + '</button>').join('') +
+      '<div class="fchips ico-grid" data-k="e" style="grid-template-columns:repeat(6,1fr)">' +
+        BOOK_ICONS.map(x => '<button data-v="' + x + '" class="' + (icon === x ? 'on' : '') + '">' + ico(x) + '</button>').join('') +
       '</div></div>' +
     (sys
       ? '<div class="vrow"><span class="k">预算</span><span style="font-size:11px;color:var(--dim)">日常的月度预算在「预算」页按分类改</span></div>'
@@ -4589,7 +4672,7 @@ function bookFormBody(b, pre){
     '<div class="vrow"><span class="k">结束</span><input data-k="to" placeholder="留空 = 长期" value="' + to + '"></div>' +
     '<div class="vrow" style="display:block"><div class="k" style="margin-bottom:8px">谁能看</div>' +
       '<div class="fchips" data-k="members" data-multi="1" style="grid-template-columns:repeat(3,1fr)">' +
-        MEMBERS.map(m => '<button data-v="' + m.id + '" class="' + (mem.indexOf(m.id) > -1 ? 'on' : '') + '">' + m.e + ' ' + m.n + '</button>').join('') +
+        MEMBERS.map(m => '<button data-v="' + m.id + '" class="' + (mem.indexOf(m.id) > -1 ? 'on' : '') + '">' + ico(m.e, 'ico-i') + ' ' + m.n + '</button>').join('') +
       '</div></div>' +
   '</div>' +
   '<div style="font-size:11px;color:var(--dim);padding:12px 4px 0;line-height:1.75">' +
@@ -4612,7 +4695,7 @@ function readBookForm(v, b){
   }
   const ms = (Array.isArray(v.members) ? v.members : []).filter(Boolean);
   if(ms.indexOf(viewAs) < 0) ms.push(viewAs);   // 把自己踢出去会让这个本当场消失,不让
-  return {n: n, e: v.e || (b ? b.e : '📒'), from: from, to: to, bud: bud, ms: ms};
+  return {n: n, e: normIco(v.e || (b ? b.e : 'notebook')), from: from, to: to, bud: bud, ms: ms};
 }
 
 function newBook(pre){
@@ -4809,7 +4892,7 @@ function planCard(p){
 
   const head =
     '<div class="plrow" onclick="openPlan(\'' + p.id + '\')">' +
-      '<div class="pi">' + (p.icon || '📅') + '</div>' +
+      '<div class="pi">' + ico(p.icon || 'calendar') + '</div>' +
       '<div class="pm"><div class="n">' + p.name + ' ' + badge + '</div>' +
         '<div class="s">' + (p.note || (p.n + ' 期 · ' + acctName(p.aid))) + '</div></div>' +
       '<div class="pv">¥' + money(full ? p.total : rem) +
@@ -4894,7 +4977,7 @@ function renderPlans(){
   html += '<div class="sec-title"><h2>计划</h2><span>' + PLANS.length + ' 笔</span></div>';
   html += PLANS.length
     ? '<div>' + PLANS.map(planCard).join('') + '</div>'
-    : '<div class="card"><div class="empty"><div class="ei">📅</div><div class="et">还没有分期</div>' +
+    : '<div class="card"><div class="empty"><div class="ei">' + ico('calendar') + '</div><div class="et">还没有分期</div>' +
       '<div class="es">记一笔时选「12 期」，就不会把总价砸进这个月的预算</div></div></div>';
 
   html += '<div class="card" style="margin-top:10px;font-size:11px;color:var(--dim);line-height:1.8">' +
@@ -5365,7 +5448,7 @@ function setKind(k){
   const list = k === 'in' ? INCOME_CATS : OUT_CATS;
   box.innerHTML = list.map((c, i) =>
     '<button class="chip' + (i === 0 ? ' on' : '') + '" data-c="' + c + '">' +
-    CAT_ICON_OF[c] + ' ' + c + '</button>').join('');
+    ico(CAT_ICON_OF[c]) + ' ' + c + '</button>').join('');
   /* 分期只对支出有意义 —— 收入分期是贷款,是另一回事 */
   const opt = document.getElementById('instOpt');
   if(opt) opt.style.display = k === 'out' ? 'flex' : 'none';
@@ -5460,7 +5543,7 @@ function openSheet(tag, forPost){
   const sbk = document.getElementById('sheetBk');
   if(sbk){
     const pool = myBooks().filter(x => !x.closed || x.id === postBook);
-    sbk.innerHTML = pool.map(x => '<option value="' + x.id + '">' + x.e + ' ' + x.n +
+    sbk.innerHTML = pool.map(x => '<option value="' + x.id + '">' + x.n +
       (x.closed ? ' · 补记' : '') + '</option>').join('');
     sbk.value = (postBook && pool.some(x => x.id === postBook)) ? postBook
       : (BK === 'all' || !pool.some(x => x.id === BK)) ? 'main' : BK;
@@ -5645,7 +5728,7 @@ function openCatSheet(tx){
   const s = tx.querySelector('.mid .s').textContent.split('·')[0].trim();
   catPick = s;
   const grid = document.getElementById('catGrid');
-  grid.innerHTML = CAT_LIST.map(c => '<button class="cat" data-c="' + c + '"><span class="e">' + (CAT_ICON_OF[c] || '🧾') + '</span>' + c + '</button>').join('');
+  grid.innerHTML = CAT_LIST.map(c => '<button class="cat" data-c="' + c + '"><span class="e">' + ico(CAT_ICON_OF[c]) + '</span>' + c + '</button>').join('');
   document.querySelectorAll('#catGrid .cat').forEach(b => b.classList.toggle('on', b.dataset.c === s));
   closeAllSwipes();
   document.getElementById('catSheet').classList.add('on');
@@ -5831,7 +5914,7 @@ function logTask(t){
   const day = evs[TODAY] = evs[TODAY] || [];
   const late = t.abs < ABS_TODAY ? ' · 逾期 ' + (ABS_TODAY - t.abs) + ' 天补办' : '';
   const orig = t.abs !== ABS_TODAY ? ' · 原定 ' + dueLabel(t.abs) : '';
-  day.push({i:'✓', t:t.t, s:'已办 ' + nowHM() + orig + late, v:t.v || '', c:'g', log:t.key});
+  day.push({i:'check', t:t.t, s:'已办 ' + nowHM() + orig + late, v:t.v || '', c:'g', log:t.key});
 }
 function unlogTask(key){
   Object.keys(EVS).forEach(k => Object.keys(EVS[k]).forEach(d => {
@@ -5905,7 +5988,7 @@ function pickDay(d){
   document.getElementById('dayCount').textContent = list.length ? list.length + ' 项' : '无事项';
   const box = document.getElementById('dayList');
   if(!list.length){
-    box.innerHTML = '<div class="empty" style="padding:18px 10px 10px"><div class="ei">📅</div>' +
+    box.innerHTML = '<div class="empty" style="padding:18px 10px 10px"><div class="ei">' + ico('calendar') + '</div>' +
       '<div class="et">这天没有安排</div><div class="es">还款、续费、作废日会自动出现在这里</div>' +
       (VIEW === TODAY_MK ? '<div class="ea" onclick="addEvent(' + d + ')">手动加一条</div>' : '') + '</div>';
     return;
@@ -5923,7 +6006,7 @@ function renderMonthEvents(){
   }));
   box.innerHTML = rows.length ? rows.map(r =>
       '<div class="rowline" onclick="pickDay(' + r.d + ')" style="cursor:pointer">' +
-      '<div class="ic">' + r.e.i + '</div><div class="mid"><div class="n">' + r.e.t +
+      '<div class="ic">' + ico(r.e.i) + '</div><div class="mid"><div class="n">' + r.e.t +
       '</div><div class="s">' + mkM(VIEW) + '.' + r.d + ' · ' + r.e.s + '</div></div>' +
       '<div class="v" style="font-size:12px;color:' + (VC[r.e.c] || 'var(--dim)') + '">' + (r.e.v || '') + '</div></div>'
     ).join('')
@@ -5936,7 +6019,7 @@ function addEvent(d){
   if(VIEW !== TODAY_MK){ toast('归档月不再加提醒'); return; }
   const evs = evm();
   if(!evs[d]) evs[d] = [];
-  evs[d].push({i:'🔔', t:'新提醒', s:'点开改成你要记的事', v:'', c:'a'});
+  evs[d].push({i:'bell', t:'新提醒', s:'点开改成你要记的事', v:'', c:'a'});
   pickDay(d); renderMonthEvents();
   editEvent(d, evs[d].length - 1);
 }
@@ -6099,8 +6182,8 @@ function editExtraOut(t){
     h += '<div class="edx-s">还没有关联。退款、报销、AA 回款到账后关联进来，净支出会自动减掉；不关联的话它只算一笔收入。</div>';
   }
   h += '<div class="edx-row edx-acts">' +
-    '<button type="button" class="edx-add" onclick="openLinkPicker(' + t.id + ')">＋ 关联已有的回款</button>' +
-    '<button type="button" class="edx-add" onclick="openRefundForm(' + t.id + ')">＋ 记一笔退款 / 报销</button>' +
+    '<button type="button" class="edx-add" onclick="openLinkPicker(' + t.id + ')">' + ico('plus','ico-i') + ' 关联已有的回款</button>' +
+    '<button type="button" class="edx-add" onclick="openRefundForm(' + t.id + ')">' + ico('plus','ico-i') + ' 记一笔退款 / 报销</button>' +
     '</div></div>';
   return h;
 }
@@ -6113,7 +6196,7 @@ function editExtraIn(t){
       '<div class="edx-s">关联后它不再算收入：先冲那笔支出的代付应收，超过代付的部分（退款、报销）直接减净支出。</div>';
   } else {
     h += '<div class="edx-s">还没关联。退款、报销、AA 回款关联到原支出后，不再算收入，改为冲减那笔支出。</div>' +
-      '<div class="edx-row edx-acts"><button type="button" class="edx-add" onclick="openInLinkPicker(' + t.id + ')">＋ 选择原支出</button></div>';
+      '<div class="edx-row edx-acts"><button type="button" class="edx-add" onclick="openInLinkPicker(' + t.id + ')">' + ico('plus','ico-i') + ' 选择原支出</button></div>';
   }
   h += '</div>';
   return h;
@@ -6134,7 +6217,7 @@ function openLinkPicker(outId){
   if(list.length) list.unshift({cls:'tip', label:'选一笔到账的回款，关联到「' + qEsc(o.name) + '」−¥' + money(o.amt) +
     '。关联后它不再算收入，改为冲减这笔支出。'});
   else list.push({cls:'tip', label:'还没有未关联的回款。可以点下面「记一笔新的退款 / 报销」。'});
-  list.push({label: '<b>＋ 记一笔新的退款 / 报销</b>', fn(){ openRefundForm(outId); }});
+  list.push({label: '<b>' + ico('plus','ico-i') + ' 记一笔新的退款 / 报销</b>', fn(){ openRefundForm(outId); }});
   list.push({label: '取消', cls: 'cancel'});
   openAct(list);
 }
@@ -6262,7 +6345,7 @@ function openAcctForm(){
       const cls = v.cls || 'asset';
       const n = (v.n || '').trim();
       if(!n){ toast('先给账户起个名字'); return; }
-      const icon = cls === 'liability' ? '💳' : (cls === 'prepaid' ? '🎫' : '🏦');
+      const icon = cls === 'liability' ? 'credit-card' : (cls === 'prepaid' ? 'ticket' : 'landmark');
       ensureOwner();
       ACCTS.push({ id: 'a' + (++acctSeq), n: n, e: icon, kind: v.kind || '储蓄卡',
                    cls: cls, bal: Math.abs(parseFloat(v.bal) || 0) });
@@ -6548,7 +6631,7 @@ function bannerHTML(){
   if(viewAs === 'joe') return '';
   const m = memberOf(viewAs);
   const hidden = visAccts('joe').length - visAccts(viewAs).length;
-  return '<div class="viewbar"><span class="vb-i">👁</span><span>现在是<b>' + m.n + '</b>的视角' +
+  return '<div class="viewbar"><span class="vb-i">' + ico('eye') + '</span><span>现在是<b>' + m.n + '</b>的视角' +
     (hidden ? '：' + hidden + ' 个私密账户看不到，' : '：') +
     '别人的流水右滑只能提议修改</span>' +
     '<button onclick="exitViewAs()">退出</button></div>';
@@ -6566,7 +6649,7 @@ function renderFamily(){
   const nwAll = netWorth(), nwX = netFor('xiao'), gap = r2(nwAll - nwX);
 
   const memRow = MEMBERS.map(m =>    '<div class="mem' + (m.id === meId ? ' on' : '') + '" onclick="openMember(\'' + m.id + '\')">' +
-      '<div class="me">' + m.e + '</div>' +
+      '<div class="me">' + ico(m.e) + '</div>' +
       '<div class="mn">' + m.n + '</div>' +
       '<div class="mr' + (m.role === 'owner' ? ' g' : '') + '">' + ROLE_TXT[m.role] + '</div>' +
     '</div>').join('');
@@ -6576,7 +6659,7 @@ function renderFamily(){
     const tag = v.vis === 'private' ? '<span class="tag p">私密</span>'
               : (canWrite(a.id) ? '<span class="tag j">可记</span>' : '<span class="tag">只读</span>');
     return '<div class="perm" onclick="openAcctPerm(\'' + a.id + '\')">' +
-      '<div class="pe">' + a.e + '</div>' +
+      '<div class="pe">' + ico(a.e) + '</div>' +
       '<div class="pn">' + a.n + '<small>' + a.kind + '</small></div>' +
       '<div class="tags">' + tag + wr.map(w =>
         '<span class="ava ' + avaCls(w) + '">' + shortOf(memberOf(w)) + '</span>').join('') + '</div>' +
@@ -6603,7 +6686,7 @@ function renderFamily(){
       ? '<s>¥' + fmt(t.amt) + '</s> → 作废'
       : (e.kind === 'cat' ? '<s>' + t.cat + '</s> → <b style="color:var(--gold);font-weight:500">' + e.to + '</b>'
                           : '¥' + fmt(e.from) + ' → <b style="color:var(--gold);font-weight:500">¥' + fmt(e.to) + '</b>');
-    return '<div class="pend"><div class="pa">' + who.e + '</div><div class="pm">' +
+    return '<div class="pend"><div class="pa">' + ico(who.e) + '</div><div class="pm">' +
       '<div class="t1">' + title + '</div>' +
       '<div class="t2">' + e.why + '</div>' +
       '<div class="t3">' + body + ' · ' + e.at + '</div>' +
@@ -6683,7 +6766,7 @@ function renderFamily(){
     '</div>' +
 
     '<div class="card" style="margin-top:10px;text-align:center;cursor:pointer" onclick="toast(\'邀请链接已复制 · 24 小时内有效\')">' +
-      '<div style="font-size:13px;color:var(--gold)">＋ 邀请家人</div>' +
+      '<div style="font-size:13px;color:var(--gold)">' + ico('plus','ico-i') + ' 邀请家人</div>' +
       '<div style="font-size:11px;color:var(--dim);margin-top:5px">默认只读。想看什么，你一个账户一个账户放开</div>' +
     '</div>' +
     '<div style="font-size:10.5px;color:var(--dim);line-height:1.9;padding:14px 4px 0">' +
@@ -6739,7 +6822,7 @@ function openMember(id){
     title: m.n,
     body:
       '<div class="card" style="padding:14px 16px;margin-bottom:12px;display:flex;gap:12px;align-items:center">' +
-        '<div style="width:42px;height:42px;border-radius:50%;background:var(--surface3);display:flex;align-items:center;justify-content:center;font-size:20px">' + m.e + '</div>' +
+        '<div class="av-me" style="width:42px;height:42px">' + ico(m.e) + '</div>' +
         '<div><div style="font-size:13px">' + m.n + ' · ' + m.note + '</div>' +
         '<div style="font-size:10.5px;color:var(--dim);margin-top:3px">' + m.since + ' 加入 · 能看见 ' + visAccts(id).length + ' 个账户</div></div>' +
       '</div>' +
@@ -6949,7 +7032,7 @@ function renderItems(){
       : '<span class="badge" style="background:' + (it.status === 'sold' ? 'rgba(var(--violet-rgb),.16)' : 'rgba(var(--line-rgb),.06)') +
         ';color:' + (it.status === 'sold' ? ST_COLOR.sold : 'var(--dim)') + '">' + ST_TXT[it.status] + '</span>';
     return '<div class="it" data-status="' + it.status + '" onclick="openItem(\'' + it.id + '\')">' +
-      '<div class="top"><div class="e">' + it.e + '</div>' + badge + '</div>' +
+      '<div class="top"><div class="e">' + ico(it.e) + '</div>' + badge + '</div>' +
       '<div class="nm">' + it.name + '</div>' +
       '<div class="cost">' + (it.noCost ? '¥' + fmtN(it.price) : '¥' + d2(dailyOf(it)) + '<i>/天</i>') + '</div>' +
       '<div class="meta">' + meta + '</div>' +
@@ -6984,7 +7067,7 @@ function renderItemDetail(){
   const d = dailyOf(it), h = ymd(pd(it.date), endDate(it));
 
   document.getElementById('itemHero').innerHTML =
-    '<div class="e">' + it.e + '</div><h2>' + it.name + '</h2>' +
+    '<div class="e">' + ico(it.e) + '</div><h2>' + it.name + '</h2>' +
     (it.noCost
       ? '<div class="big">¥' + fmtN(it.price) + '</div><div class="sub">' + it.note + '</div>'
       : '<div class="big">¥' + d2(d) + '<i> /天</i></div><div class="sub">' +
@@ -7031,7 +7114,7 @@ function renderItemDetail(){
   document.getElementById('maintList').innerHTML = recs.length
     ? '<div class="tl">' + recs.map((r, i) =>
         '<div class="row' + (i === 0 ? ' hot' : '') + '" data-kind="' + r.kind + '" data-idx="' + r.idx + '">' +
-        '<div class="n">' + r.t + (r.tx ? ' <span style="font-size:10px;color:var(--gold)">🔗 已记流水</span>' : '') +
+        '<div class="n">' + r.t + (r.tx ? ' <span style="font-size:10px;color:var(--gold)">' + ico('link','ico-i') + ' 已记流水</span>' : '') +
         '</div><div class="s">' + r.d.replace(/-/g, '.') + ' · ' +
         (r.amt < 0 ? '＋¥' + fmtN(-r.amt) : '¥' + fmtN(r.amt)) + ' · ' + r.c + '</div></div>'
       ).join('') + '</div>'
@@ -7245,7 +7328,7 @@ function openMaintForm(mode, rec, kind, idx){
         '<button data-v="maint" class="' + (isR ? '' : 'on') + '">成本维护</button>' +
         '<button data-v="recycle" class="' + (isR ? 'on' : '') + '">成本回收</button></div>' +
       '<div class="card" style="padding:14px 16px;margin-bottom:12px;display:flex;align-items:center;gap:12px">' +
-        '<div style="font-size:22px">' + it.e + '</div><div>' +
+        '<div class="ic-18">' + ico(it.e) + '</div><div>' +
         '<div style="font-size:13px">' + it.name + '</div>' +
         '<div style="font-size:10px;color:var(--dim);margin-top:3px">购买日期：' + it.date.replace(/-/g, '.') + '</div></div></div>' +
       '<div class="card" style="padding:2px 16px">' +
@@ -7256,7 +7339,7 @@ function openMaintForm(mode, rec, kind, idx){
           MAINT_CATS.map(c =>
             '<button data-v="' + c + '" class="' + (rec && rec.c === c ? 'on' : '') + '">' + c + '</button>').join('') +
           '</div>' +
-          '<div onclick="addMaintCat(1)" style="font-size:11px;color:var(--gold);padding-top:10px;cursor:pointer">＋ 自定义分类</div>' +
+          '<div onclick="addMaintCat(1)" style="font-size:11px;color:var(--gold);padding-top:10px;cursor:pointer">' + ico('plus','ico-i') + ' 自定义分类</div>' +
           '</div>' +
         '<div class="vrow"><span class="k">' + (isR ? '回收金额' : '维护费用') + '</span>' +
           '<input data-k="amt" inputmode="decimal" placeholder="0.00" value="' + (rec ? rec.amt : '') + '">' +
@@ -7346,7 +7429,7 @@ function openSoldForm(){
     title: '售出',
     body:
       '<div class="card" style="padding:14px 16px;margin-bottom:12px;display:flex;align-items:center;gap:12px">' +
-        '<div style="font-size:22px">' + it.e + '</div><div>' +
+        '<div class="ic-18">' + ico(it.e) + '</div><div>' +
         '<div style="font-size:13px">' + it.name + '</div>' +
         '<div style="font-size:10px;color:var(--dim);margin-top:3px">原价：¥' + fmtN(it.price) + '</div></div></div>' +
       '<div class="card" style="padding:2px 16px">' +
@@ -7379,7 +7462,7 @@ function openRetireForm(){
     title: '退役',
     body:
       '<div class="card" style="padding:14px 16px;margin-bottom:12px;display:flex;align-items:center;gap:12px">' +
-        '<div style="font-size:22px">' + it.e + '</div><div>' +
+        '<div class="ic-18">' + ico(it.e) + '</div><div>' +
         '<div style="font-size:13px">' + it.name + '</div>' +
         '<div style="font-size:10px;color:var(--dim);margin-top:3px">当前状态：' + ST_TXT[it.status] + '</div></div></div>' +
       '<div class="card" style="padding:2px 16px">' +
@@ -7447,7 +7530,7 @@ function openNewItemForm(){
         '只填名称和价格就能建档,其余可以以后再补——物品一多,表单越长越没人填。</div>',
     onOk(v){
       if(!v.name){ toast('先填个名称'); return; }
-      const it = { id: 'n' + (++newSeq), e: '📦', name: v.name, cat: v.cat || '其他',
+      const it = { id: 'n' + (++newSeq), e: 'package', name: v.name, cat: v.cat || '其他',
         price: Math.max(0, parseFloat(v.price) || 0), date: v.date || '2026-11-25',
         channel: v.channel || '未填', status: 'active' };
       ITEMS.unshift(it);
@@ -7682,9 +7765,9 @@ document.querySelectorAll('#statusChips button').forEach(b => b.onclick = () => 
       转账类(还款 / 提现)按 move 落账:余额动,收支不动。
    ===================================================================== */
 const IMP_SRC = {
-  wechat: {n:'微信支付', short:'微信',  e:'💬', hint:'我 → 服务 → 钱包 → 账单 → 常见问题 → 下载账单', sample:'WECHAT'},
-  alipay: {n:'支付宝',   short:'支付宝', e:'📱', hint:'我的 → 账单 → 右上角 ⋯ → 开具交易流水证明', sample:'ALIPAY'},
-  bank:   {n:'银行流水', short:'银行',  e:'🏦', hint:'手机银行 → 流水明细 → 导出 CSV', sample:'BANK'}
+  wechat: {n:'微信支付', short:'微信',  e:'message-circle', hint:'我 → 服务 → 钱包 → 账单 → 常见问题 → 下载账单', sample:'WECHAT'},
+  alipay: {n:'支付宝',   short:'支付宝', e:'smartphone', hint:'我的 → 账单 → 右上角 ⋯ → 开具交易流水证明', sample:'ALIPAY'},
+  bank:   {n:'银行流水', short:'银行',  e:'landmark', hint:'手机银行 → 流水明细 → 导出 CSV', sample:'BANK'}
 };
 
 /* 示例账单:真实导出的字段结构,金额带 ¥、带千分位、含转账与重复项 */
@@ -8199,10 +8282,10 @@ function impPickHTML(){
     '<div class="sec-title"><h2>账单来自</h2><span>这三家覆盖 95% 的消费</span></div>' +
     '<div class="imp-src">' + Object.keys(IMP_SRC).map(k =>
       '<button class="' + (k === impSrc ? 'on' : '') + '" onclick="impSetSrc(\'' + k + '\')">' +
-      '<span class="e">' + IMP_SRC[k].e + '</span>' + IMP_SRC[k].short + '</button>').join('') + '</div>' +
+      '<span class="e">' + ico(IMP_SRC[k].e) + '</span>' + IMP_SRC[k].short + '</button>').join('') + '</div>' +
     '<div class="card" style="margin-top:10px">' +
       '<div class="imp-drop" onclick="document.getElementById(\'impFile\').click()">' +
-        '<div class="e">📄</div><div class="t">选择账单文件</div>' +
+        '<div class="e">' + ico('file-text') + '</div><div class="t">选择账单文件</div>' +
         '<div class="s">.csv / .txt / .zip / .pdf · 只在这台手机上解析，不上传</div>' +
       '</div>' +
       '<input type="file" id="impFile" accept=".csv,.txt,.zip,.pdf,text/csv,application/pdf" style="display:none" onchange="readImpFile(this)">' +
@@ -8217,7 +8300,7 @@ function impPickHTML(){
         SAMPLE[IMP_SRC[impSrc].sample].split('\n').filter(l => /^20\d\d-\d\d-\d\d[ T]/.test(l.trim())).length + ' 笔</button>' +
     '</div>' +
     '<div class="card" style="margin-top:10px;display:flex;align-items:center;gap:10px;cursor:pointer" onclick="openImpRules()">' +
-      '<div style="font-size:18px">🧠</div>' +
+      '<div class="ic-18">' + ico('lightbulb') + '</div>' +
       '<div style="flex:1"><div style="font-size:12px">已学会 <b style="color:var(--gold)">' + LEARNED.length + '</b> 条归类规则</div>' +
       '<div style="font-size:10.5px;color:var(--dim);margin-top:3px">内置 ' +
         AUTO_RULES.reduce((a, r) => a + r.k.length, 0) + ' 个商户关键词，改过的优先</div></div>' +
@@ -8374,7 +8457,7 @@ function impRowHTML(r, i){
   const other = r.ym !== TODAY_MK;
   return '<div class="imp-row' + (r.checked ? ' on' : '') + (isSkip ? ' skip' : '') +
       '" data-i="' + i + '" onclick="impToggle(' + i + ')">' +
-      '<div class="ck">✓</div>' +
+      '<div class="ck">' + ico('check') + '</div>' +
       '<div class="m"><div class="n">' + r.name + '</div>' +
         '<div class="s"><span' + (other ? ' style="color:var(--amber)"' : '') + '>' +
         mkM(r.ym) + '.' + r.d + '</span><span>' + route + '</span>' + badge + '</div>' +
@@ -8521,13 +8604,13 @@ function impDoneHTML(){
   const multi = I.byMonth && I.byMonth.length > 1;
   const susN = I.sus || 0;
   return '<div class="imp-hero">' +
-      '<div class="ring">✓</div>' +
+      '<div class="ring">' + ico('check') + '</div>' +
       '<div class="h">' + (I.n ? '导入完成' : '已放进收件箱') + '</div>' +
       '<div class="s">' + (I.n ? '补上 ' + I.n + ' 笔流水，' + spendLine : '这批都是存疑流水，还没有入账 —— 确认后余额和支出才会动') +
         (susN ? (I.n ? '<br>' : '') + susN + ' 笔存疑流水放进了收件箱，等你确认' : '') + '</div>' +
     '</div>' +
     (susN ? '<div class="card" onclick="openInbox()" style="cursor:pointer;margin-top:10px;border-color:rgba(var(--amber-rgb),.35);padding:13px 16px;display:flex;align-items:center;gap:11px">' +
-      '<div style="font-size:18px">📥</div>' +
+      '<div class="ic-18">' + ico('inbox') + '</div>' +
       '<div style="flex:1"><div style="font-size:12.5px">收件箱 · ' + susN + ' 笔存疑待确认</div>' +
       '<div style="font-size:10.5px;color:var(--dim);margin-top:3px">不确认就不入账，也不会动余额</div></div>' +
       '<div style="font-size:12px;color:var(--amber)">去确认 ›</div></div>' : '') +
@@ -8549,7 +8632,7 @@ function impDoneHTML(){
     '<div class="card" style="padding:6px 16px">' + deltas.map(a => {
       const d = a.bal - I.before[a.id];
       const bad = a.cls === 'liability' ? d > 0 : d < 0;
-      return '<div class="imp-delt"><div class="n">' + a.e + ' ' + a.n + '</div>' +
+      return '<div class="imp-delt"><div class="n">' + ico(a.e, 'ico-i') + ' ' + a.n + '</div>' +
         '<div class="b">' + money(I.before[a.id]) + '</div><div class="ar">→</div>' +
         '<div class="a">' + money(a.bal) + '</div>' +
         '<div class="a" style="min-width:70px;color:' + (bad ? 'var(--up)' : 'var(--down)') + '">' +
@@ -8561,7 +8644,7 @@ function impDoneHTML(){
       '<b style="color:var(--muted);font-weight:400">账单只覆盖电子支付</b>，现金和同事代付还得在首页手记一笔。' +
     '</div>' +
     '<div class="card" style="margin-top:10px;display:flex;align-items:center;gap:11px;cursor:pointer" onclick="toggleImpRemind()">' +
-      '<div style="font-size:17px">🔔</div>' +
+      '<div class="ic-18">' + ico('bell') + '</div>' +
       '<div style="flex:1"><div style="font-size:12px">每月 1 号提醒导入上月账单</div>' +
       '<div style="font-size:10.5px;color:var(--dim);margin-top:3px">不靠记性，靠日历</div></div>' +
       '<div class="sw' + (impRemindOn ? ' on' : '') + '"></div>' +
@@ -8608,7 +8691,7 @@ function renderInbox(){
   const cnt = document.getElementById('inboxCount');
   if(cnt) cnt.textContent = INBOX.length ? INBOX.length + ' 笔待确认' : '空';
   if(!INBOX.length){
-    box.innerHTML = '<div class="card"><div class="qempty"><div class="e">📥</div>' +
+    box.innerHTML = '<div class="card"><div class="qempty"><div class="e">' + ico('inbox') + '</div>' +
       '<div class="t">收件箱是空的</div>' +
       '<div class="s">导入账单时，大额（≥¥100）且 3 天内出现过同额的另一笔，会先放进这里（标为「存疑」）——<br>' +
       '不确认就不入账，也不动余额。确认后才写进账本。</div>' +
@@ -8635,7 +8718,7 @@ function inboxItemHTML(x){
         '<div class="s">' + mdLabel(x.ym, x.d) + ' · ' + (isMv ? '转账' : (x.cat || '其他')) + ' · ' + route + '</div></div>' +
       '<div class="amt' + (isIn ? ' in' : '') + '">' + amt + '</div>' +
     '</div>' +
-    '<div class="ibx-why">⚠ ' + qEsc(x.why || '疑似重复') + '。确认不是重复再入账。</div>' +
+    '<div class="ibx-why">' + ico('triangle-alert','ico-i') + ' ' + qEsc(x.why || '疑似重复') + '。确认不是重复再入账。</div>' +
     '<div class="ibx-ops">' +
       '<button class="ibx-ign" onclick="inboxIgnore(\'' + x.id + '\')">忽略</button>' +
       '<button class="ibx-ok" onclick="inboxConfirm(\'' + x.id + '\')">确认入账</button>' +
@@ -8709,7 +8792,7 @@ function dayRows(d, list){
   return list.map((e, i) => {
     if(e.log){
       return '<div class="rowline log" style="cursor:default">' +
-        '<div class="ic">✓</div>' +
+        '<div class="ic">' + ico('check') + '</div>' +
         '<div class="mid"><div class="n">' + e.t + '</div>' +
         '<div class="s">' + e.s + '</div></div>' +
         '<div class="v">' + (e.v || '') + '</div></div>';
@@ -8718,7 +8801,7 @@ function dayRows(d, list){
       ? '<button class="ck' + (e.done ? ' on' : '') + '" onclick="event.stopPropagation();toggleTask(\'ev:' + VIEW + ':' + d + ':' + i + '\')"></button>'
       : '';
     return '<div class="rowline' + (e.done ? ' done' : '') + '" data-day="' + d + '" data-idx="' + i + '" style="cursor:pointer">' +
-      '<div class="ic">' + (e.done ? '✓' : e.i) + '</div>' +
+      '<div class="ic">' + ico(e.done ? 'check' : e.i) + '</div>' +
       '<div class="mid"><div class="n">' + e.t + '</div><div class="s">' + (e.done ? '<span style="color:rgba(var(--down-rgb),.85)">已办 ' + (e.doneAt || '') + '</span> · ' + e.s : e.s) +
       '</div></div><div class="v" style="color:' + VC[e.c] + '">' + e.v + '</div>' + ck + '</div>';
   }).join('');
@@ -8772,6 +8855,13 @@ function loadState(){
     pArr(EDITS, s.edits); pArr(AUDIT, s.audit); pArr(Q_HIST, s.hist); pArr(CAT_EXTRA, s.extra);
     pArr(LEARNED, s.learned);
     pArr(INBOX, s.inbox); if(s.s5) inboxSeq = s.s5;
+    /* [vZC001.015] 旧快照里存的 emoji 图标统一映射成 SVG key，之后全站按 key 渲染 */
+    ACCTS.forEach(a => { a.e = a.e ? normIco(a.e) : 'credit-card'; });
+    BOOKS.forEach(b => { b.e = b.e ? normIco(b.e) : 'house'; });
+    ITEMS.forEach(it => { it.e = it.e ? normIco(it.e) : 'package'; });
+    MEMBERS.forEach(m => { m.e = m.e ? normIco(m.e) : 'smile'; });
+    CAT_EXTRA.forEach(c => { c.e = c.e ? normIco(c.e) : 'receipt'; });
+    PLANS.forEach(p => { if(p.icon) p.icon = normIco(p.icon); });
     /* [vZC001.013] 恢复分类真源与派生清单，刷新后不改名的分类不会回退 */
     if(s.catSrc && Array.isArray(s.catSrc.out) && Array.isArray(s.catSrc.in)){
       CAT_SRC.out.length = 0; s.catSrc.out.forEach(x => CAT_SRC.out.push(x));
@@ -8780,7 +8870,7 @@ function loadState(){
       INCOME_CATS.length = 0; CAT_NAMES('in').forEach(c => INCOME_CATS.push(c));
       CAT_LIST.length = 0; CAT_NAMES('out').concat(CAT_NAMES('in')).concat(['转账']).forEach(c => { if(CAT_LIST.indexOf(c)<0) CAT_LIST.push(c); });
       Object.keys(CAT_ICON_OF).forEach(k => delete CAT_ICON_OF[k]);
-      CAT_SRC.out.concat(CAT_SRC.in).forEach(x => CAT_ICON_OF[x.n] = x.e); CAT_ICON_OF['转账'] = '🔁';
+      CAT_SRC.out.concat(CAT_SRC.in).forEach(x => { x.e = normIco(x.e); CAT_ICON_OF[x.n] = x.e; }); CAT_ICON_OF['转账'] = 'repeat';
     }
     if(Array.isArray(s.archMix) && s.archMix.length){ ARCH_MIX.length = 0; s.archMix.forEach(p => ARCH_MIX.push(p)); }
     if(Array.isArray(s.maintCats)){ MAINT_CATS.length = 0; s.maintCats.forEach(c => MAINT_CATS.push(c)); }
@@ -9035,14 +9125,14 @@ const catTotal = n => r2(TX.filter(t => t.cat === n && (t.type === 'out' || !t.t
 function openCats(){
   const rows = expCats().map(n =>
     '<div class="catrow" onclick="catEdit(\'' + n + '\')">' +
-      '<span class="ce">' + (CAT_ICON[n] || '🧾') + '</span>' +
+      '<span class="ce">' + ico(CAT_ICON[n] || 'receipt') + '</span>' +
       '<span class="cn">' + n + '</span>' +
       '<span class="cv">' + catCount(n) + ' 笔 · ¥' + money(catTotal(n)) + '</span>' +
       '<span class="cg">›</span></div>').join('');
   openForm({
     title: '分类管理',
     body: '<div class="card" style="padding:4px 16px">' + rows + '</div>' +
-      '<button class="btn2" style="width:100%;margin-top:10px" onclick="catEdit()">＋ 新增分类</button>' +
+      '<button class="btn2" style="width:100%;margin-top:10px" onclick="catEdit()">' + ico('plus','ico-i') + ' 新增分类</button>' +
       '<div style="font-size:11px;color:var(--dim);padding:12px 4px 0;line-height:1.8">' +
         '改名字会连历史一起改：' + TX.length + ' 笔流水、' + mkShort(TODAY_MK) + ' 的预算、' +
         '归档月里那一栏，都跟着走。合并是把两半拼回去，不是删掉一半。' +
@@ -9055,24 +9145,8 @@ function openCats(){
 
 function catEdit(n){
   const isNew = !n;
-  /* 内置图标库:按语义分组,覆盖常见收支场景,新增分类时可挑 */
-  const EMOJI_GROUPS = [
-    ['餐饮','🍜','🍚','🍔','🍕','🍣','🍲','🍗','🥗','☕','🧋','🍰','🍺','🥤','🍎','🥛','🍳','🍜'],
-    ['交通','🚕','🚌','🚇','🚄','✈️','🚗','🛵','🚲','⛽','🅿️','🚢','🛫'],
-    ['购物','🛍','🛒','👕','👟','👜','💄','📱','💻','⌚','🎧','📷','🎮','📚','💍'],
-    ['居家','🏠','🛋','🛏','🚿','💡','🔌','🧹','🧺','🪴','🔑','🏠'],
-    ['娱乐','🎬','🎵','🎤','🎮','🎲','🎪','🎨','⚽','🏀','🏋️','🧘','🎯','🎫'],
-    ['医疗','💊','🏥','🩺','💉','🦷','👓','🧴','🩹','🧬','❤️'],
-    ['教育','📚','✏️','🎓','📖','🧮','🔬','📝','🏫','📋','💡'],
-    ['人情','🎁','💝','💐','🧧','🎊','🎉','💌','🤝','👶','👨‍👩‍👧'],
-    ['旅行','✈️','🧳','🏖','🏔','🗾','🌏','🏨','🎒','🗺','🚐'],
-    ['宠物','🐱','🐶','🐾','🐹','🐰','🦜','🐠','🦮','🏥'],
-    ['收入','💰','💵','💳','🏆','📈','💼','🧰','📄','🧧','💝','🔁','🎁','💴'],
-    ['其他','🧾','📌','🔖','📦','⚙️','🔧','🗂','📅','⭐','✨','❓'],
-  ];
-  const emojis = [];
-  EMOJI_GROUPS.forEach(g => g.slice(1).forEach(e => { if(emojis.indexOf(e) < 0) emojis.push(e); }));
-  const cur = isNew ? '🧾' : (CAT_ICON[n] || '🧾');
+  /* [vZC001.015] 图标选择池改为内联 SVG（ICON_GROUPS，来自图标库） */
+  const cur = isNew ? 'receipt' : normIco(CAT_ICON[n] || 'receipt');
   openForm({
     title: isNew ? '新增分类' : '「' + n + '」',
     body:
@@ -9083,9 +9157,9 @@ function catEdit(n){
       '<div class="card" style="padding:14px 16px;margin-top:10px">' +
         '<div style="font-size:11px;color:var(--dim);margin-bottom:9px">图标 <span style="opacity:.6">（点选，可滚动）</span></div>' +
         '<div class="emoji-pick" data-k="e">' +
-          EMOJI_GROUPS.map(g =>
-            '<div class="emoji-grp"><div class="emoji-grp-t">' + g[0] + '</div><div class="fchips">' +
-            g.slice(1).map(e => '<button data-v="' + e + '"' + (e === cur ? ' class="on"' : '') + '>' + e + '</button>').join('') +
+          ICON_GROUPS.map(g =>
+            '<div class="emoji-grp"><div class="emoji-grp-t">' + g[0] + '</div><div class="fchips ico-grid">' +
+            g[1].map(e => '<button type="button" data-v="' + e + '"' + (e === cur ? ' class="on"' : '') + '>' + ico(e) + '</button>').join('') +
             '</div></div>').join('') +
         '</div>' +
       '</div>' +
@@ -9102,7 +9176,7 @@ function catEdit(n){
       const nm = (v.n || '').trim();
       if(!nm){ toast('给个名字'); return; }
       if(nm.length > 6){ toast('六个字以内'); return; }
-      const emo = v.e || '🧾';
+      const emo = normIco(v.e);
       if(isNew){
         if(expCats().indexOf(nm) > -1){ toast('已经有这个分类'); return; }
         CAT_EXTRA.push({n: nm, e: emo});
@@ -9123,6 +9197,7 @@ function catEdit(n){
       } else {
         CAT_ICON[n] = emo;
         const ex = CAT_EXTRA.find(c => c.n === n); if(ex) ex.e = emo;
+        ['out','in'].forEach(k => { const sx = CAT_SRC[k].find(y => y.n === n); if(sx) sx.e = emo; });
         toast('图标换了');
       }
       renderAll(); save(); openCats();
@@ -9143,11 +9218,11 @@ function renameCat(a, b, emo){
   });
   ARCH_MIX.forEach(p => { if(p[0] === a) p[0] = b; });
   const ex = CAT_EXTRA.find(c => c.n === a); if(ex) ex.n = b;
-  CAT_ICON[b] = emo || CAT_ICON[a] || '🧾';
+  CAT_ICON[b] = normIco(emo || CAT_ICON[a]);
   if(a !== b) delete CAT_ICON[a];
   const i = CAT_LIST.indexOf(a); if(i > -1) CAT_LIST[i] = b;
   /* [vZC001.013] 同步到真源与派生清单，记一笔 / 预算 / 分类管理一起改名 */
-  ['out','in'].forEach(k => { const x = CAT_SRC[k].find(y => y.n === a); if(x) x.n = b; });
+  ['out','in'].forEach(k => { const x = CAT_SRC[k].find(y => y.n === a); if(x){ x.n = b; x.e = CAT_ICON[b] || x.e; } });
   const oi = OUT_CATS.indexOf(a); if(oi > -1) OUT_CATS[oi] = b;
   const ii = INCOME_CATS.indexOf(a); if(ii > -1) INCOME_CATS[ii] = b;
   if(CAT_ICON_OF[a] !== undefined){ CAT_ICON_OF[b] = CAT_ICON_OF[a]; delete CAT_ICON_OF[a]; }
@@ -9163,7 +9238,7 @@ function catPickMerge(a){
     title: '把「' + a + '」并到哪',
     body: '<div class="card" style="padding:4px 16px">' + others.map(c =>
         '<div class="catrow" onclick="catMerge(\'' + a + '\',\'' + c + '\')">' +
-          '<span class="ce">' + (CAT_ICON[c] || '🧾') + '</span>' +
+          '<span class="ce">' + ico(CAT_ICON[c] || 'receipt') + '</span>' +
           '<span class="cn">' + c + '</span>' +
           '<span class="cv">' + catCount(c) + ' 笔</span><span class="cg">›</span></div>').join('') +
       '</div>' +
@@ -9311,7 +9386,7 @@ function openAbout(){
     body:
       '<div class="card" style="padding:16px">' +
         '<div style="font-size:15px">有底 · 资产管家</div>' +
-        '<div style="font-size:11px;color:var(--dim);margin-top:4px">vZC001.014 · 2026.12 · 测试版 · 净支出 / 收件箱 / 加密备份</div>' +
+        '<div style="font-size:11px;color:var(--dim);margin-top:4px">vZC001.015 · 2026.12 · 测试版 · 全站线性图标 / 净支出 / 收件箱</div>' +
         '<div style="font-size:12px;color:var(--muted);margin-top:10px;line-height:1.8">' +
           '钱花在哪、东西值多少、下个月还不还得上 —— 心里有底。</div>' +
       '</div>' +
@@ -9331,7 +9406,7 @@ function openAbout(){
       '<div style="font-size:11px;color:var(--dim);padding:12px 4px 0;line-height:1.8">' +
         '本应用没有任何网络请求:所有数字由本地这一份数据算出来,' +
         '刷新、关页面、明天再开,都是同一份账。</div>',
-    onOk(){ toast('有底 vZC001.014'); }
+    onOk(){ toast('有底 vZC001.015'); }
   });
   const ok = document.querySelector('#formSheet .form-top .ok');
   if(ok) ok.textContent = '知道了';
@@ -9394,6 +9469,7 @@ loadState();
 ensureOwner();   // [vZC001.014] 旧快照 / 干净账本没有成员时补上本机管理员，保证可记账
 applyTheme(getTheme(), false);   // 先套主题 class，再首屏渲染，图表取色才正确
 
+bootIco();
 buildCal();
 pickDay(TODAY);
 renderAll();
