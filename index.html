@@ -10406,6 +10406,13 @@ function openData(){
         '<button class="btn2" style="flex:1;padding:12px 0" onclick="exportCsvAssets()">导出资产 CSV</button>' +
       '</div>' +
       '<div style="font-size:10.5px;color:var(--dim);margin-bottom:10px;line-height:1.7">CSV 带 BOM，Excel / WPS 直接打开不乱码；只导出汇总口径的流水与资产，不含照片（照片只存在本机浏览器里）。</div>' +
+      /* [vZC001.016] 安卓端专属：另存为（系统文件选择器）/ 分享最近一次导出；浏览器里不显示 */
+      (window.YdAndroid && window.YdAndroid.shareText ?
+        '<div style="display:flex;gap:8px;margin-bottom:8px">' +
+          '<button class="btn2" style="flex:1;padding:12px 0" onclick="window.__ydSaveAsLast&&window.__ydSaveAsLast()">另存为…</button>' +
+          '<button class="btn2" style="flex:1;padding:12px 0" onclick="window.__ydShareLast&&window.__ydShareLast()">分享导出</button>' +
+        '</div>' +
+        '<div style="font-size:10.5px;color:var(--dim);margin-bottom:10px;line-height:1.7">安卓端：先导出一次（明文 / 加密 / CSV），再点「另存为」存到指定位置，或「分享导出」发给别的 App。</div>' : '') +
       '<input type="file" id="bkpFile" accept=".json,.ydbk,application/json,text/plain" style="display:none" onchange="readBackupFile(this)">' +
       '<div class="card" style="padding:12px 16px;margin-top:4px;font-size:10.5px;color:var(--dim);line-height:1.8">' +
         '「恢复备份」支持明文 JSON 和加密备份（.ydbk），会<b style="color:var(--up);font-weight:var(--fw-strong)">覆盖本机现有数据</b>，' +
